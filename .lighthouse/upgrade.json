@@ -34,10 +34,10 @@
     "harness": "1",
     "sdlc": "1"
   },
-  "lastAppliedMigration": "foundation-init-1",
+  "lastAppliedMigration": "upgrade-0.16.0",
   "files": {
     "LIGHTHOUSE.md": {
-      "hash": "4260ac4a3f2cc896349ca828675a438067a67fa9881643795f6a3f6eb852ef2f",
+      "hash": "7ddb62ebe61f97b3af9a7d9c131727718a9360b4a06d19844fa54e7dcc15a938",
       "scope": "harness"
     },
     "scripts/lighthouse-guard.mjs": {
