@@ -1,6 +1,6 @@
 # Initialization and review evidence
 
-Local review on 18 December 2026, Windows, Node.js 26.15.1 and npm 11.21.3. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) defines the scope. No service, endpoint or deployment was exercised.
+Local review on 18 December 2026, Windows, Node.js 26.15.1 and npm 11.21.3. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) defines the scope. The initialization review exercised no service, endpoint or deployment. The first engine came later; [Engine verification](#engine-verification) records its checks.
 
 ## Setup record
 
@@ -68,7 +68,7 @@ Two limits follow:
 
 The raw `prodshape citations verify --provider openspec` still exits 1 on an unresolved citation. Only `npm run citations` follows this policy.
 
-The workflow has not run because nothing is pushed, and there is nothing to check yet: no accepted artifacts and no citations. A warning that nobody reads changes nothing, and replacing a digest without re-reading the artifact defeats the check. No tool can detect either.
+The workflow passed on the pull request that applied `CHG-INITIAL` and on `main` after its merge. Neither run had a citation to check. The [retrieval service change](../openspec/changes/add-retrieval-service/proposal.md) is the first with citations. A warning that nobody reads changes nothing, and replacing a digest without re-reading the artifact defeats the check. No tool can detect either.
 
 ## Exemptions for tasks.md
 
@@ -79,6 +79,38 @@ On 2026-12-18 the owner chose a standing approval: "B, menos ruido y riesgo medi
 Unmodified `npm run verify` exited 1 here. Lighthouse 0.16.0 imports a resolved Windows drive path as an ESM URL (`ERR_UNSUPPORTED_ESM_URL_SCHEME`). Converting that path to a file URL exposed a second issue: `spawnSync npm ENOENT` because the Windows npm entry points are scripts. `npm run markdownlint` itself passed.
 
 For this run a process-local Node resolver converted absolute drive paths to file URLs. A temporary native `npm.exe` on that process's `PATH` forwarded the original arguments, streams and exit status to the installed Node `npm-cli.js`. Lighthouse caught inline HTML in the README through that launcher and exited 1. After switching to Markdown image syntax the same check passed. Neither adaptation altered an installed file or changed a check. The default Windows command still needs upstream support. The Linux CI workflow was not run.
+
+## Engine verification
+
+On 18 December 2026 the first engine was checked on Windows with Rust 1.100.1, Docker 29.10.2 and a local `pgvector/pgvector:pg17` container. It implements the [retrieval service change](../openspec/changes/add-retrieval-service/proposal.md). No real embeddings endpoint, token issuer or Linux runner was involved; the [Rust workflow](../.github/workflows/rust.yml) runs the same commands on Linux once the branch is pushed.
+
+| Check | Observed result |
+| --- | --- |
+| `cargo fmt --all --check` | Exit 0 |
+| `cargo clippy --locked --all-targets -- -D warnings` | Exit 0 |
+| `cargo test --locked -- --include-ignored` with `DATABASE_URL` set | 32 unit tests and 9 integration tests passed. The integration tests took 5.99 seconds. |
+| `docker build -f infra/Dockerfile -t yaker:dev .` | Built. The release compile took about 58 seconds. |
+| Image started without settings | Exit code 2 and the log line `refusing to start: YAKER_AUTH_JWKS_URL or YAKER_AUTH_JWKS_FILE must be set, but not both` |
+| Image started with settings against a scratch database | `/health/live` and `/health/ready` answered `200`. A search without a token answered `401 unauthenticated`. With the embeddings endpoint unreachable, it logged a warning and still started. `docker stop` ended it with exit code 0. |
+| `docker compose -f infra/compose.yaml config --quiet` with copies of the example settings | Exit 0 |
+
+The integration tests start the real service in-process against PostgreSQL, a fake embeddings endpoint and locally signed tokens. Each test uses its own database. They map to the scenario anchors that the [specification](../openspec/changes/add-retrieval-service/specs/retrieval/spec.md) cites:
+
+| Test | Scenarios |
+| --- | --- |
+| `access_is_scoped_and_checked_before_anything_changes` | Read access cannot change state; colliding keys stay apart |
+| `input_is_bounded_utf8_text` | Default size boundary; unsupported input |
+| `replacement_is_idempotent_and_atomic` | Identical retry; failed replacement; stale precondition |
+| `withdrawal_stops_a_replacement_in_flight` | Withdrawal during replacement |
+| `withdrawal_survives_a_restored_backup` | Restore after withdrawal |
+| `withdrawn_text_is_erased_only_when_a_period_is_set` | Period elapsed; no period |
+| `results_are_bounded_and_traceable` | Default limits; trace a result |
+| `only_compatible_vectors_are_stored_or_compared` | Wrong length; other model; a new profile rebuilds the index |
+| `text_search_survives_an_embeddings_outage` | Outage |
+
+Two mutation checks tested the tests. With the journal replay disabled, `withdrawal_survives_a_restored_backup` failed, so the suite catches that regression. With the fence and lease check removed from the final publication step, every test still passed. A withdrawal deletes the pending job, so the worker stops at its next lease extension before it reaches that step. The fence is a second defense against a race that no test reproduces deterministically. Both mutations were reverted.
+
+These results show that the engine meets its specification against a fake endpoint. They say nothing about relevance, latency, a real model's behavior or a production token issuer.
 
 ## Visual evidence and limits
 
@@ -92,4 +124,4 @@ The two PNGs matched the original Git blobs. The favicon retained all 34 SVG pat
 | Hover label and inline chevron | 9.93:1 | 11.00:1 |
 | Focus outline on panel | 6.74:1 | 10.08:1 |
 
-These observations cover a sample, not finished screens or a WCAG audit. There is no application visual suite, Rust build, relevance benchmark or live embeddings contract test yet. Those results cannot be inferred from repository checks.
+These observations cover a sample, not finished screens or a WCAG audit. There is no application visual suite, relevance benchmark or live embeddings contract test yet. Those results cannot be inferred from repository checks.
