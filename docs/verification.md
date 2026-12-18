@@ -20,16 +20,16 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 | --- | --- |
 | `prodshape doctor`, `prodshape integration check`, `prodshape integration update --check` | Healthy configuration and OpenSpec integration. No managed integration drift. |
 | `prodshape validate` | Zero errors or warnings across **zero accepted artifacts**. |
-| `prodshape change validate CHG-INITIAL`, `prodshape change list` | One proposed change, 16 additions, zero errors or warnings. |
+| `prodshape change validate CHG-INITIAL`, `prodshape change list` | One approved change, 16 additions, zero errors and one warning: `PRODUCT108`, because the approved change still lists its three open questions. The owner approved it as written. |
 | `arcshape validate --links --citations` | 12 sections, no diagnostics. Zero canonical citations. Architecture links point to the proposal, not an accepted baseline. |
 | `arcshape site build --out <temporary-file>` | Rendered 12 sections and one diagram locally. After adding the diagram's accessible title, the renderer needed a browser. Set `PUPPETEER_EXECUTABLE_PATH` to installed Edge because bundled Chrome was absent. No publication. |
 | `openspec schema validate product-change` and `openspec schema validate product-recovery` | Both schemas valid. |
 | `openspec validate --all --strict --no-interactive --json` | Exit 0, zero changes and zero specs. No delivery behavior was validated. |
-| `prodshape citations verify --provider openspec --format json` | Exit 0, zero documents and zero citations. No real dependency has been verified. |
+| `prodshape citations verify --provider openspec --format json`, `npm run citations` | Exit 0, zero documents and zero citations. No real dependency has been verified. |
 | `npm run markdownlint`, `node scripts/lighthouse-guard.mjs verify` | Passed. The pinned 0.23.3 Markdown tool checked 48 files. |
 | `lighthouse verify --format json` | With the Windows launch adaptations below: exit 0, nine passed, two not applicable, two recommended checks unconfigured, no blockers. Capability adoption and delivery evidence remain unconfigured. Standalone CSS scanning and the GitHub profile are not enabled. |
 
-For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently. Review stale citations even though the current policy treats them as warnings. Do not cite the proposed files as accepted facts.
+For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently, and run `npm run citations` before merging. A stale citation blocks it; see [Stale citations](#stale-citations). Do not cite the proposed files as accepted facts.
 
 ## OpenSpec intake rule
 
@@ -37,7 +37,20 @@ For future specifications, first inspect an accepted artifact with `prodshape in
 
 ProductShape's managed rule that asks for a read of the whole model stays. Removing it made `prodshape integration check` exit 1 with `PDaC rules missing for: proposal`, and `integration update` would restore it. The project rule therefore narrows that step by instruction and cannot enforce it. In the same copy it survived `integration check`, `integration update` and `doctor`, and the file grew from 8,740 to 9,542 characters. Whether agents follow it, and whether it lowers their reading cost, has not been measured. A lasting fix needs a change in ProductShape.
 
-The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule. The owner has not decided the stale-citation policy.
+The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule.
+
+## Stale citations
+
+A citation records the digest of a product artifact when a specification was written. If the artifact changes, the citation is stale: the specification may no longer say what the product says. ProductShape reports this as warning `PRODUCT061`.
+
+The owner leaned toward a hard rule ("si es fuente de verdad, es fuente de verdad") and asked whether a pre-commit hook should enforce it. The repository now blocks stale citations in current OpenSpec changes through `npm run citations` ([the script](../scripts/pdac-citations.mjs)) and the [pull request workflow](../.github/workflows/pdac-citations.yml). The script exits 1 for a stale citation and for any error ProductShape reports, such as an unresolved citation or an unclassified document. In a disposable copy it failed on a stale citation, passed once the digest was refreshed, failed on an unresolved ID and failed on a `tasks.md` without a scope declaration. Tampered citations were not tested. Archived changes are not scanned.
+
+Two choices differ from the first idea:
+
+- The gate is a script instead of `validation.warnings-as-errors: true`. With that setting and `CHG-INITIAL` approved, `prodshape validate`, `change validate`, `change apply --dry-run` and `citations verify` all exited 1 on the open-questions warning, even with zero documents. The script blocks only citation defects.
+- No pre-commit hook is installed. A commit that changes an artifact makes every citation of it stale, so the hook would force that commit and the re-review of its consumers into one commit. It runs locally and `--no-verify` skips it. The workflow gives the same result at merge time. This is a recommendation the owner has not confirmed.
+
+The workflow has not run because nothing is pushed. Nothing is enforced today: there are no accepted artifacts and no citations. A stale warning means someone has to re-read the artifact. Replacing the digest without reading it defeats the check, and no tool can detect that.
 
 ## Exemptions for tasks.md
 

@@ -4,7 +4,7 @@
 
 **Yet Another Knowledge Engine In Rust** is a proposal for a standalone search service. A publisher supplies a document. A reader searches by words or meaning and gets a passage, its source, revision and line range. The calling application decides how to present the evidence.
 
-There is no engine to run yet. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) stops at product and architecture review.
+There is no engine to run yet. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) stops at product and architecture review. The owner approved the first Product Change, `CHG-INITIAL`, with its three open questions still open. Nobody has applied it, so the accepted product model is empty.
 
 ## Review the proposal
 
@@ -26,7 +26,7 @@ npm ci --ignore-scripts
 npx --no-install prodshape change validate CHG-INITIAL
 npx --no-install arcshape validate --links --citations
 npx --no-install openspec validate --all --strict --no-interactive
-npx --no-install prodshape citations verify --provider openspec
+npm run citations
 npm run markdownlint
 npm run verify
 ```
