@@ -1,0 +1,43 @@
+# A single-host YAKER with its own PostgreSQL. From the repository root:
+#   cp infra/config/yaker.example.env infra/config/yaker.env
+#   cp infra/config/grants.example.toml infra/config/grants.toml
+#   POSTGRES_PASSWORD=... docker compose -f infra/compose.yaml up --build
+name: yaker
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: yaker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: yaker
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yaker -d yaker"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  yaker:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    env_file: config/yaker.env
+    environment:
+      YAKER_DATABASE_URL: postgres://yaker:${POSTGRES_PASSWORD}@postgres:5432/yaker
+      YAKER_GRANTS_FILE: /etc/yaker/grants.toml
+    volumes:
+      - ./config/grants.toml:/etc/yaker/grants.toml:ro
+      # The journal re-applies withdrawals after a database restore, so it must not share the database's backups.
+      - journal:/var/lib/yaker
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres:
+  journal:

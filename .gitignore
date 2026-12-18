@@ -7,3 +7,7 @@ node_modules
 
 # Rust build output
 /target
+
+# Operator settings created from the examples in infra/config
+/infra/config/yaker.env
+/infra/config/grants.toml

@@ -1,0 +1,20 @@
+# Which clients may read or write which domains.
+# `id` is the value of the token claim named by YAKER_AUTH_CLIENT_CLAIM (default: sub).
+# `consumer` names the application that owns the collection. Clients of the same consumer
+# share its collections; another consumer never sees them, even for the same domain name.
+
+[[clients]]
+id = "notes-app-indexer"
+consumer = "notes-app"
+
+[[clients.grants]]
+domain = "handbook"
+actions = ["read", "write"]
+
+[[clients]]
+id = "notes-app-web"
+consumer = "notes-app"
+
+[[clients.grants]]
+domain = "handbook"
+actions = ["read"]
