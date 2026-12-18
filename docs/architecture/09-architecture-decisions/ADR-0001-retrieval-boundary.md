@@ -1,12 +1,12 @@
 # Keep publication and retrieval in one service
 
-Status: Proposed, 2026-12-18. Traces to [FR-SOURCE-LIFECYCLE](../../product/model/requirements/functional/fr-source-lifecycle.md) and [FR-TRACEABLE-SEARCH](../../product/model/requirements/functional/fr-traceable-search.md).
+Status: Accepted, 2026-12-18. Traces to [FR-SOURCE-LIFECYCLE](../../product/model/requirements/functional/fr-source-lifecycle.md) and [FR-TRACEABLE-SEARCH](../../product/model/requirements/functional/fr-traceable-search.md).
 
 ## Context
 
 Corrections and withdrawals affect both search modes. Sentra's [separate worker and query server](../04-solution-strategy/README.md) address heavy model dependencies. Remote embeddings change that tradeoff.
 
-## Proposal
+## Decision
 
 Try a Rust service with Axum handling the versioned API and Tokio scheduling bounded background work. Use SQLx for explicit PostgreSQL transactions. Keep publication state, jobs, text search and pgvector data in the same database. For the trial, use exact scoped search and one active generation per collection. Confirm extension support for the selected dimensions and distance operator.
 
