@@ -57,6 +57,7 @@ impl Running {
             tracing::warn!("background work did not stop within 30 seconds");
             self.tasks.abort_all();
         }
+        self.engine.store.pool().close().await;
     }
 }
 
