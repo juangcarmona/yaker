@@ -37,20 +37,30 @@ For future specifications, first inspect an accepted artifact with `prodshape in
 
 ProductShape's managed rule that asks for a read of the whole model stays. Removing it made `prodshape integration check` exit 1 with `PDaC rules missing for: proposal`, and `integration update` would restore it. The project rule therefore narrows that step by instruction and cannot enforce it. In the same copy it survived `integration check`, `integration update` and `doctor`, and the file grew from 8,740 to 9,542 characters. Whether agents follow it, and whether it lowers their reading cost, has not been measured. A lasting fix needs a change in ProductShape.
 
-The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule.
+The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty.
+
+## Architecture and design pointer
+
+The owner decided that OpenSpec should not reference ArcShape. It only needs to know that the architecture documentation, the designs and the technical decisions are in one organized place. [The configuration](../openspec/config.yaml) therefore carries a project-owned paragraph after the managed context block and one rule under `rules.design`. They name the [arc42 index](architecture/README.md), the ADR folder with its status table, and the `docs/design` files. They tell an agent to link to a section or ADR in plain Markdown, never to cite or copy architecture, to rely only on accepted ADRs, and to name the ADR to add or revise in a proposal instead of settling a structural choice in `design.md`.
+
+The paragraph points at the index and the ADR folder, not at individual sections, so renaming a section in ArcShape does not make it wrong. `arcshape validate --links --citations` reports 12 valid sections, which is the only evidence for "organized" here; both ADRs are still proposed. The rule does not tell an agent how to declare a `design.md` that only links architecture. The standing approval covers `tasks.md` only, so such a file needs a human-approved exemption or no `design.md` at all. `integration check`, `integration update --check` and `doctor` still exit 0.
 
 ## Stale citations
 
-A citation records the digest of a product artifact when a specification was written. If the artifact changes, the citation is stale: the specification may no longer say what the product says. ProductShape reports this as warning `PRODUCT061`.
+A citation records the digest of a product artifact when a specification was written. If the artifact changes, the citation is stale: the specification may no longer say what the product says. ProductShape reports this as warning `PRODUCT061`. If the product removes the artifact, the citation no longer resolves, which ProductShape reports as error `PRODUCT060`.
 
-Product and code move at different speeds. Someone can change the product in a pull request while a feature is still being built, and the implementation then diverges from the intended behavior. The owner asked for that divergence to stay visible without stopping delivery: "debe quedar el warning pero no debería impedirme entregar la funcionalidad en la que estoy trabajando". This replaces the earlier lean toward a hard rule and a pre-commit hook.
+Product and code move at different speeds. Someone can change the product in a pull request while a feature is still being built, and the implementation then diverges from the intended behavior. The owner asked for that divergence to stay visible without stopping delivery: "debe quedar el warning pero no debería impedirme entregar la funcionalidad en la que estoy trabajando". This replaces the earlier lean toward a hard rule and a pre-commit hook. The owner then agreed that a citation to a removed artifact should be a separate warning ("warning aparte").
 
-`npm run citations` ([the script](../scripts/pdac-citations.mjs)) and the [pull request workflow](../.github/workflows/pdac-citations.yml) therefore report a stale citation and exit 0. Under GitHub Actions the script also writes a `::warning` annotation on the cited file and line, so a green job does not hide it. The script still exits 1 for errors in the document itself: an unresolved citation or a document without a scope declaration. In a disposable copy it passed with a warning on a stale citation, passed with no warning on a current one, failed on an unresolved ID and failed on a `tasks.md` without a scope declaration. Tampered citations were not tested. Archived changes are not scanned.
+`npm run citations` ([the script](../scripts/pdac-citations.mjs)) and the [pull request workflow](../.github/workflows/pdac-citations.yml) therefore report a stale citation and an unresolved one as two distinct warnings and exit 0. Under GitHub Actions the script also writes a `::warning` annotation on the cited file and line, so a green job does not hide them. The script still exits 1 for any other error in the document, such as a missing scope declaration. In a disposable copy it passed without warnings on a current citation, passed with a stale warning, passed with an unresolved warning, passed with both in one document and failed on a `tasks.md` without a scope declaration. Tampered citations were not tested. Archived changes are not scanned.
 
-Two limits follow from that choice:
+The managed `apply` and `archive` guidance in the OpenSpec configuration says to fix every stale or unresolved citation and to archive only when every citation is current. That contradicts this policy, so each list starts with a project-owned override: report them in the final message, refresh a digest only after re-reading the artifact, and keep fixing tampered citations, unclassified documents, bound documents without citations and exemptions without a reason. The managed lines stay, so the override works by instruction only. In a disposable copy `integration update` restored a deleted managed archive line and kept the override; `integration check` did not notice the deletion.
+
+Two limits follow:
 
 - `validation.warnings-as-errors` stays `false`. With `true` and `CHG-INITIAL` approved, `prodshape validate`, `change validate`, `change apply --dry-run` and `citations verify` all exited 1 on the open-questions warning, even with zero documents.
-- An unresolved citation blocks, but the product can cause it by removing an artifact that a specification cites. The script cannot tell that apart from a typo. Whether removal should also only warn is open.
+- A mistyped ID now only warns, because the script cannot tell it apart from a removed artifact. Citations come from `prodshape cite`, which makes a typo unlikely, but nothing prevents one.
+
+The raw `prodshape citations verify --provider openspec` still exits 1 on an unresolved citation. Only `npm run citations` follows this policy.
 
 The workflow has not run because nothing is pushed, and there is nothing to check yet: no accepted artifacts and no citations. A warning that nobody reads changes nothing, and replacing a digest without re-reading the artifact defeats the check. No tool can detect either.
 
