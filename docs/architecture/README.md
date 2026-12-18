@@ -1,6 +1,6 @@
 # YAKER architecture
 
-This [arc42](https://arc42.org/) set describes how YAKER serves the [initial product change](../product/changes/completed/chg-initial/change.md). No engine exists yet. Start with the [comparison with Sentra](04-solution-strategy/README.md) and follow a [source through publication and withdrawal](06-runtime-view/README.md).
+This [arc42](https://arc42.org/) set describes how YAKER serves the [initial product change](../product/changes/completed/chg-initial/change.md). The first engine, in [src/engine](../../src/engine/), implements it. Start with the [comparison with Sentra](04-solution-strategy/README.md) and follow a [source through publication and withdrawal](06-runtime-view/README.md).
 
 ## Sections
 
@@ -17,4 +17,4 @@ This [arc42](https://arc42.org/) set describes how YAKER serves the [initial pro
 11. [Risks and technical debt](11-risks-and-technical-debt/README.md)
 12. [Glossary](12-glossary/README.md)
 
-Product links point to the applied [product model](../product/model/), which becomes the accepted baseline when its pull request merges. Both [decisions](09-architecture-decisions/README.md) are accepted. The constraints, quality checks and risks still name what nobody has measured or chosen.
+Product links point to the accepted [product model](../product/model/). Both [decisions](09-architecture-decisions/README.md) are accepted. The constraints, quality checks and risks still name what nobody has measured or chosen, and [section 11](11-risks-and-technical-debt/README.md) lists the debt and the implementation choices that await the owner.
