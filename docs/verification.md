@@ -37,7 +37,11 @@ For future specifications, first inspect an accepted artifact with `prodshape in
 
 ProductShape's managed rule that asks for a read of the whole model stays. Removing it made `prodshape integration check` exit 1 with `PDaC rules missing for: proposal`, and `integration update` would restore it. The project rule therefore narrows that step by instruction and cannot enforce it. In the same copy it survived `integration check`, `integration update` and `doctor`, and the file grew from 8,740 to 9,542 characters. Whether agents follow it, and whether it lowers their reading cost, has not been measured. A lasting fix needs a change in ProductShape.
 
-The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule. The owner has not decided the stale-citation policy or who approves exemptions for `tasks.md`.
+The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule. The owner has not decided the stale-citation policy.
+
+## Exemptions for tasks.md
+
+On 2026-12-18 the owner chose a standing approval: "B, menos ruido y riesgo medio, si y solo si es necesario intervención humana se pide". A second project-owned rule, under `rules.tasks` in [the same configuration](../openspec/config.yaml), lets a `tasks.md` that only lists work items declare `pdac-scope: none` with a fixed reason and no further approval. If a task restates product behavior or a business rule parameter, such as a limit or a threshold, the document cites that artifact instead. An agent asks a human only when a task needs behavior the product definition does not describe or contradicts it. The verifier checks that a reason exists, not that it is true, so the risk is that a task list hides a product dependency. Review exempt files when a change is reviewed.
 
 ## Windows verification
 
