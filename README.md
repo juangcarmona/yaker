@@ -8,9 +8,9 @@ There is no engine to run yet. [Issue #1](https://github.com/juangcarmona/yaker/
 
 ## Review the proposal
 
-Start with [the returns handbook example](docs/product/changes/active/chg-initial/proposed/journeys/jrn-find-evidence.md). A reader looks up a policy, the publisher corrects it, and then the owner withdraws it. Which revision should a reader see if the correction fails?
+Start with [the returns handbook example](docs/product/model/journeys/jrn-find-evidence.md). A reader looks up a policy, the publisher corrects it, and then the owner withdraws it. Which revision should a reader see if the correction fails?
 
-- [Minimum Coherent Viable Product](docs/product/changes/active/chg-initial/change.md): who needs this, what the first version covers and how to judge the results.
+- [Minimum Coherent Viable Product](docs/product/changes/completed/chg-initial/change.md): who needs this, what the first version covers and how to judge the results.
 - [Architecture](docs/architecture/README.md): the proposed API, [comparison with Sentra Brain](docs/architecture/04-solution-strategy/README.md) and [two decisions for review](docs/architecture/09-architecture-decisions/README.md).
 - [Visual direction](docs/design/yaker.md): the original mark, navigation and Lighthouse theme for future interfaces.
 - [Setup and verification](docs/verification.md): pinned tools, checks, Windows limitations and what has not been tested.

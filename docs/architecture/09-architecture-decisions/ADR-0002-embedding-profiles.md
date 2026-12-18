@@ -1,6 +1,6 @@
 # Bind embeddings to an immutable index profile
 
-Status: Proposed, 2026-12-18. Traces to [BR-COMPATIBLE-VECTORS](../../product/changes/active/chg-initial/proposed/business-rules/br-compatible-vectors.md) and [CON-INDEPENDENCE](../../product/changes/active/chg-initial/proposed/requirements/constraints/con-independence.md).
+Status: Proposed, 2026-12-18. Traces to [BR-COMPATIBLE-VECTORS](../../product/model/business-rules/br-compatible-vectors.md) and [CON-INDEPENDENCE](../../product/model/requirements/constraints/con-independence.md).
 
 ## Context
 

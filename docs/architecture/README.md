@@ -1,6 +1,6 @@
 # YAKER architecture proposal
 
-This [arc42](https://arc42.org/) proposal describes how YAKER could serve the [initial product change](../product/changes/active/chg-initial/change.md). No engine exists yet. Start with the [comparison with Sentra](04-solution-strategy/README.md) and follow a [source through publication and withdrawal](06-runtime-view/README.md).
+This [arc42](https://arc42.org/) proposal describes how YAKER could serve the [initial product change](../product/changes/completed/chg-initial/change.md). No engine exists yet. Start with the [comparison with Sentra](04-solution-strategy/README.md) and follow a [source through publication and withdrawal](06-runtime-view/README.md).
 
 ## Sections
 

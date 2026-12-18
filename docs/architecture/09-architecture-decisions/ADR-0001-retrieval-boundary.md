@@ -1,6 +1,6 @@
 # Keep publication and retrieval in one service
 
-Status: Proposed, 2026-12-18. Traces to [FR-SOURCE-LIFECYCLE](../../product/changes/active/chg-initial/proposed/requirements/functional/fr-source-lifecycle.md) and [FR-TRACEABLE-SEARCH](../../product/changes/active/chg-initial/proposed/requirements/functional/fr-traceable-search.md).
+Status: Proposed, 2026-12-18. Traces to [FR-SOURCE-LIFECYCLE](../../product/model/requirements/functional/fr-source-lifecycle.md) and [FR-TRACEABLE-SEARCH](../../product/model/requirements/functional/fr-traceable-search.md).
 
 ## Context
 
