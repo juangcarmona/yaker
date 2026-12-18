@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "markdownlint": "npx -y markdownlint-cli2@0.23.3",
+    "citations": "node scripts/pdac-citations.mjs",
     "verify": "lighthouse verify"
   },
   "devDependencies": {
