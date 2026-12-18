@@ -11,6 +11,7 @@
     "@juangcarmona/lighthouse-sdlc": "0.34.1",
     "@juangcarmona/lighthouse-ui": "0.2.2",
     "@prodshape/cli": "0.26.1",
+    "lucide-static": "0.525.0",
     "markdownlint-cli2": "0.23.3"
   }
 }

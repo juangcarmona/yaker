@@ -1,0 +1,20 @@
+@import "@juangcarmona/lighthouse-ui";
+
+:root {
+  --lh-canvas: light-dark(#f4f4f7, #161625);
+  --lh-surface: light-dark(var(--lh-white), #1e1e2f);
+  --lh-text: light-dark(#1e1e2f, #f4f4f4);
+  --lh-border-strong: light-dark(#65728a, #a3cfff);
+  --lh-action: light-dark(#005da6, #4b9fff);
+  --lh-on-action: light-dark(var(--lh-white), #161625);
+  --lh-action-hover: light-dark(#154475, #a3cfff);
+  --lh-focus: light-dark(#005da6, #a3cfff);
+  --yaker-mark-background: #1e1e2f;
+}
+
+.yaker-mark {
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--lh-radius-control);
+  background: var(--yaker-mark-background);
+}
