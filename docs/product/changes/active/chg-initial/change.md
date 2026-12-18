@@ -38,7 +38,7 @@ Start with [the handbook journey](proposed/journeys/jrn-find-evidence.md). It en
 
 ## Rationale
 
-[Issue #1](https://github.com/juangcarmona/yaker/issues/1) asks for reusable retrieval. Sentra's [search and context operations](https://github.com/juangcarmona/sentra-platform/blob/14bf8c9a0602d9c0d7a897207b069ce9182b148d/services/sentra-rag-server/README.md) and [source-labelled excerpts](https://github.com/juangcarmona/sentra-platform/blob/14bf8c9a0602d9c0d7a897207b069ce9182b148d/core/sentra-rag/sentra_rag/services/rag_service.py) show an existing consumer need for passages before prompt assembly. A handbook tests both precise identifiers and ordinary questions without requiring a chat system. It is a proposed evaluation case, not a confirmed pilot or evidence of demand from a second consumer.
+[Issue #1](https://github.com/juangcarmona/yaker/issues/1) asks for reusable retrieval. Sentra's [search and context operations](https://github.com/juangcarmona/sentra-platform/blob/14bf8c9a0602d9c0d7a897207b069ce9182b148d/services/sentra-rag-server/README.md) and [source-labelled excerpts](https://github.com/juangcarmona/sentra-platform/blob/14bf8c9a0602d9c0d7a897207b069ce9182b148d/core/sentra-rag/sentra_rag/services/rag_service.py) show an existing consumer need for passages before prompt assembly. A handbook tests both precise identifiers and ordinary questions without requiring a chat system. The returns handbook is an illustration. The first trial uses the PDaC.dev and ProductShape documentation, which the owner can label. It tests the mechanism, not demand from a second consumer.
 
 ## Affected Product Areas
 
@@ -48,7 +48,6 @@ Start with [the handbook journey](proposed/journeys/jrn-find-evidence.md). It en
 
 ## Open Questions
 
-- Which consumer can supply a representative handbook, real questions and a reviewer to label acceptable passages? Is English sufficient for that trial?
 - Can all readers in a domain see the same documents? Who grants access and who may send text to an embedding endpoint?
 - Are the proposed size limits and quality thresholds useful? What retention period applies to withdrawn content, including backups?
 
