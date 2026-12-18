@@ -36,4 +36,4 @@ A stale request must not delete a newer revision. If withdrawal cannot be confir
 
 ## Postconditions
 
-Subsequent searches cannot return the source. Physical erasure and backup expiry are separate from search visibility.
+Subsequent searches cannot return the source, even after a backup is restored. Physical erasure and backup expiry are separate from search visibility. The operator of each deployment may set how long withdrawn content is kept before erasure and when backups expire. Without a set period, nothing expires and the content stays hidden.

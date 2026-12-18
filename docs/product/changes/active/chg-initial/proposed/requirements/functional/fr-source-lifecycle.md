@@ -11,6 +11,10 @@ verification:
     scenario: Replay the first submission twice and observe one operation. Fail a replacement and observe only the first revision in both search modes.
   - id: WITHDRAW
     scenario: Withdraw during replacement, finish the old work and repeat withdrawal. Neither mode returns any passage from that source.
+  - id: RESTORE
+    scenario: Withdraw a source, restore a backup taken before the withdrawal and search. Neither mode returns the source.
+  - id: RETAIN
+    scenario: With an erasure period set, the withdrawn text and its vectors are gone once it elapses. Without one, they stay stored and never appear in a search.
   - id: DENY
     scenario: With read access alone, attempts to publish, inspect status or withdraw cannot change state or disclose source details.
 ---

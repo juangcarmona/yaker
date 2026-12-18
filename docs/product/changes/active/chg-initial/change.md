@@ -48,7 +48,7 @@ Start with [the handbook journey](proposed/journeys/jrn-find-evidence.md). It en
 
 ## Open Questions
 
-- What retention period applies to withdrawn content, including backups?
+None.
 
 ## Product Acceptance
 

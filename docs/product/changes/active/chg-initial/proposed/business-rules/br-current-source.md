@@ -17,7 +17,7 @@ Mixing excerpts from different revisions can present a policy that never existed
 
 ## Examples
 
-A pending or failed replacement leaves the previous revision searchable. A late result from a withdrawn publication cannot restore the source.
+A pending or failed replacement leaves the previous revision searchable. A late result from a withdrawn publication cannot restore the source. Neither can restoring a backup taken before the withdrawal.
 
 ## Exceptions
 
