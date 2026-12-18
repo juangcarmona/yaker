@@ -5,3 +5,4 @@ pub mod error;
 pub mod journal;
 pub mod source;
 pub mod split;
+pub mod store;
