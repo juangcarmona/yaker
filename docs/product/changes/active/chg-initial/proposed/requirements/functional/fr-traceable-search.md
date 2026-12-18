@@ -1,0 +1,24 @@
+---
+id: FR-TRACEABLE-SEARCH
+type: functional-requirement
+title: Return verifiable evidence to independent consumers
+status: draft
+derived-from: [UC-SEARCH, BR-ISOLATION, BR-COMPATIBLE-VECTORS, CON-INDEPENDENCE]
+verification:
+  - id: SCOPE
+    scenario: Run two independent clients with colliding keys across two consumers and two domains each. No result, count or operation status crosses a grant.
+  - id: LIMIT
+    scenario: Accept 2,000 code points and 20 results. Reject 2,001 code points, zero results and 21 results.
+  - id: PROFILE
+    scenario: Reject same-length vectors from another profile and wrong-length vectors from the right profile on ingestion and search. No incompatible comparison or publication occurs.
+  - id: OUTAGE
+    scenario: During an embedding outage, semantic requests report failure and explicit text search still finds a known current identifier.
+---
+
+## Requirement
+
+YAKER must return only authorized, current excerpts with enough information to locate them in the original revision, using the same contract for every consumer.
+
+## Rationale
+
+Readers need to distinguish evidence they can check from an unavailable search or an unrelated result.
