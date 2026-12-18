@@ -6,6 +6,7 @@
   },
   "devDependencies": {
     "@arcshape/cli": "0.4.0",
+    "@fission-ai/openspec": "1.11.0",
     "@juangcarmona/lighthouse": "0.16.0",
     "@juangcarmona/lighthouse-sdlc": "0.34.1",
     "@juangcarmona/lighthouse-ui": "0.2.2",
