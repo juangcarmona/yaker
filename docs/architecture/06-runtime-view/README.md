@@ -14,7 +14,7 @@ description: Runtime behavior and important interactions between building blocks
 2. Lease the job for a bounded interval. Split at line boundaries where possible, using the passage size and overlap configured for the source format, and record original byte spans and line numbers. Reject an unsplittable input that exceeds the endpoint limit with a specific failure. Embed outside the transaction. Store validated batches against the candidate revision and index generation only.
 3. In one transaction, check the lease, source generation, expected predecessor, profile, dimensions and complete passage count. Publish the revision for both modes and mark the operation ready. A failed first publication stays hidden; a failed replacement leaves the previous revision visible.
 4. Authorize the reader. Text search needs no embedding. For semantic search, capture the active profile and generation, embed the query and recheck the generation in the search snapshot. If it changed, discard the vector and retry once against the new profile or return an explicit error.
-5. Rank only authorized, active passages and project their original text and locations. For the [handbook example](../../product/changes/active/chg-initial/proposed/journeys/jrn-find-evidence.md), the reference resolves to `returns.md`, revision `r1`, line 2.
+5. Rank only authorized, active passages and project their original text and locations. For the [handbook example](../../product/model/journeys/jrn-find-evidence.md), the reference resolves to `returns.md`, revision `r1`, line 2.
 
 ### Withdraw while work is pending
 

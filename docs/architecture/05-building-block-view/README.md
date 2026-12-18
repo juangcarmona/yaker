@@ -21,4 +21,4 @@ One proposed Rust service owns the searchable copy. Only its HTTP boundary is pu
 | Storage adapter | Enforce scoped keys, atomic transitions, isolation and text/vector queries | Share a connection's previous authorization context |
 | Embeddings adapter | Build requests, enforce profile metadata, validate replies and classify failures | Choose a new model on failure or expose provider credentials |
 
-Handlers and jobs call the same lifecycle and compatibility rules. Those rules take scoped inputs and depend on storage and embedding contracts. Neither the rules nor the public API import vendor or consumer types. [BR-ISOLATION](../../product/changes/active/chg-initial/proposed/business-rules/br-isolation.md) also applies to operation polling and replay.
+Handlers and jobs call the same lifecycle and compatibility rules. Those rules take scoped inputs and depend on storage and embedding contracts. Neither the rules nor the public API import vendor or consumer types. [BR-ISOLATION](../../product/model/business-rules/br-isolation.md) also applies to operation polling and replay.

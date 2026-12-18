@@ -8,7 +8,7 @@ The [package manifest](../package.json) and [lockfile](../package-lock.json) pin
 
 1. Installed `@juangcarmona/lighthouse@0.16.0` in a temporary npm prefix with `--ignore-scripts`. Read the installed CLI guide and help. Direct `lighthouse init --name YAKER --profile visual-theme` printed its plan **and wrote the scaffold**. It did not wait for a separate apply. A subsequent explicit `--dry-run` in an empty directory matched all 150 planned paths. Use `--dry-run` first on a new repository.
 2. Reviewed [the manifest](../lighthouse.json) and [projection](../LIGHTHOUSE.md). `lighthouse authorities --dry-run` reported no collisions. `lighthouse authorities --apply` created both layouts but failed its final adoption check before recording versions. After local installation, `lighthouse authorities --adopt-existing --format json` reported both ready. `lighthouse authorities --adopt-existing --apply` recorded ProductShape 0.26.1 and ArcShape 0.4.0 without rewriting provider files. A follow-up preview reported both adopted.
-3. Created `CHG-INITIAL` with `prodshape change create`, then validated the proposed artifacts. The [accepted model](product/model/) remains empty. Authored the [arc42 proposal](architecture/README.md) against those proposed IDs. No approval, apply or merge took place.
+3. Created `CHG-INITIAL` with `prodshape change create`, then validated the proposed artifacts. Authored the [arc42 proposal](architecture/README.md) against those proposed IDs. The owner later approved the change; it was applied as described in [Apply of CHG-INITIAL](#apply-of-chg-initial).
 4. The first `prodshape integration add openspec --dry-run` required an OpenSpec workspace. Pinned OpenSpec 1.11.0 and ran `openspec init --tools none --no-copilot-cloud --no-animation`. Reviewed the second dry run, then ran `prodshape integration add openspec`. ProductShape wrote 11 files, including the [configuration](../openspec/config.yaml), two schemas and an [inactive CI example](../.product/integrations/openspec.ci.yml). No delivery spec or agent integration was added.
 5. `lighthouse profiles --format json` confirmed `visual-theme` for the proposed Rust and CSS surfaces. There is [no Rust profile](architecture/02-constraints/README.md). The same-version `lighthouse upgrade --scope harness --dry-run` identified only the regenerated projection for recording. `--apply` refreshed its ownership hash. All 86 recorded file hashes matched. The SDLC package is 0.34.1 and UI is 0.2.2. No worker or automation was enabled.
 
@@ -19,9 +19,9 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 | Check | Observed result |
 | --- | --- |
 | `prodshape doctor`, `prodshape integration check`, `prodshape integration update --check` | Healthy configuration and OpenSpec integration. No managed integration drift. |
-| `prodshape validate` | Zero errors or warnings across **zero accepted artifacts**. |
-| `prodshape change validate CHG-INITIAL`, `prodshape change list`, `prodshape change apply CHG-INITIAL --dry-run` | One approved change, 16 additions, zero errors and one warning: `PRODUCT108`, for the cross-language question the owner added when confirming the approval of the revised text. The dry run exited 0 and wrote nothing. |
-| `arcshape validate --links --citations` | 12 sections, no diagnostics. Zero canonical citations. Architecture links point to the proposal, not an accepted baseline. |
+| `prodshape validate` | Before apply: zero errors or warnings across zero accepted artifacts. After apply: zero errors or warnings across 16 artifacts. |
+| `prodshape change validate CHG-INITIAL`, `prodshape change list`, `prodshape change apply CHG-INITIAL --dry-run` | Before apply: one approved change, 16 additions, zero errors and one warning: `PRODUCT108`, for the cross-language question the owner added when confirming the approval of the revised text. The dry run exited 0 and wrote nothing. After apply, `change list` reports no live changes. |
+| `arcshape validate --links --citations` | 12 sections, no diagnostics. Zero canonical citations. After apply, architecture links point to the [product model](product/model/). |
 | `arcshape site build --out <temporary-file>` | Rendered 12 sections and one diagram locally. After adding the diagram's accessible title, the renderer needed a browser. Set `PUPPETEER_EXECUTABLE_PATH` to installed Edge because bundled Chrome was absent. No publication. |
 | `openspec schema validate product-change` and `openspec schema validate product-recovery` | Both schemas valid. |
 | `openspec validate --all --strict --no-interactive --json` | Exit 0, zero changes and zero specs. No delivery behavior was validated. |
@@ -31,19 +31,25 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 
 For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently, and run `npm run citations` before merging. A stale citation is reported but does not block; see [Stale citations](#stale-citations). Do not cite the proposed files as accepted facts.
 
+## Apply of CHG-INITIAL
+
+On 18 December 2026 the owner authorized implementation and push ("Si a todo! Dale, implementa, sube"). On branch `docs/1-apply-chg-initial`, `prodshape change apply CHG-INITIAL` added 16 artifacts under [the product model](product/model/), set the change to `applied` and moved it to [changes/completed](product/changes/completed/chg-initial/change.md). It reported a product diff of 16 added, 0 modified and 0 removed, and zero affected citations. It committed nothing; the branch carries the result. Links in the README and the architecture moved from the proposal folder to the model. `prodshape validate` and `arcshape validate --links --citations` exited 0 afterwards.
+
+The owner also accepted [ADR-0001 and ADR-0002](architecture/09-architecture-decisions/README.md) and chose to let the agent merge pull requests once CI passes. Merging this branch accepts the baseline under that delegation. Apply and merge say nothing about implementation, which follows in its own pull request.
+
 ## OpenSpec intake rule
 
 [The OpenSpec configuration](../openspec/config.yaml) has one project-owned rule under `rules.proposal`. It tells an agent to gather a proposal's starting evidence with `prodshape context <ID>... --depth 1` and to read other model files only to resolve a named uncertainty. In a disposable copy with the proposed change applied, the projection for `UC-SEARCH` was 3,917 bytes against 16,146 bytes for the 16 model files.
 
 ProductShape's managed rule that asks for a read of the whole model stays. Removing it made `prodshape integration check` exit 1 with `PDaC rules missing for: proposal`, and `integration update` would restore it. The project rule therefore narrows that step by instruction and cannot enforce it. In the same copy it survived `integration check`, `integration update` and `doctor`, and the file grew from 8,740 to 9,542 characters. Whether agents follow it, and whether it lowers their reading cost, has not been measured. A lasting fix needs a change in ProductShape.
 
-The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty.
+After the apply, `prodshape context UC-SEARCH --depth 1` printed 4,004 bytes and exited 0.
 
 ## Architecture and design pointer
 
 The owner decided that OpenSpec should not reference ArcShape. It only needs to know that the architecture documentation, the designs and the technical decisions are in one organized place. [The configuration](../openspec/config.yaml) therefore carries a project-owned paragraph after the managed context block and one rule under `rules.design`. They name the [arc42 index](architecture/README.md), the ADR folder with its status table, and the `docs/design` files. They tell an agent to link to a section or ADR in plain Markdown, never to cite or copy architecture, to rely only on accepted ADRs, and to name the ADR to add or revise in a proposal instead of settling a structural choice in `design.md`.
 
-The paragraph points at the index and the ADR folder, not at individual sections, so renaming a section in ArcShape does not make it wrong. `arcshape validate --links --citations` reports 12 valid sections, which is the only evidence for "organized" here; both ADRs are still proposed. The rule does not tell an agent how to declare a `design.md` that only links architecture. The standing approval covers `tasks.md` only, so such a file needs a human-approved exemption or no `design.md` at all. `integration check`, `integration update --check` and `doctor` still exit 0.
+The paragraph points at the index and the ADR folder, not at individual sections, so renaming a section in ArcShape does not make it wrong. `arcshape validate --links --citations` reports 12 valid sections, which is the only evidence for "organized" here. Both ADRs were accepted on 18 December 2026. The rule does not tell an agent how to declare a `design.md` that only links architecture. The standing approval covers `tasks.md` only, so such a file needs a human-approved exemption or no `design.md` at all. `integration check`, `integration update --check` and `doctor` still exit 0.
 
 ## Stale citations
 

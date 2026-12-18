@@ -6,9 +6,9 @@ description: Important architecture decisions and links to their records.
 
 # 9. Architecture decisions
 
-These records describe alternatives for owner review. Neither has been accepted.
+The owner accepted both records on 18 December 2026, when he authorized the implementation. Each keeps the conditions under which it should be revisited.
 
 | Decision | Status | Date |
 | --- | --- | --- |
-| [Bind embeddings to an immutable index profile](ADR-0002-embedding-profiles.md) | Proposed | 2026-12-18 |
-| [Keep publication and retrieval in one service](ADR-0001-retrieval-boundary.md) | Proposed | 2026-12-18 |
+| [Bind embeddings to an immutable index profile](ADR-0002-embedding-profiles.md) | Accepted | 2026-12-18 |
+| [Keep publication and retrieval in one service](ADR-0001-retrieval-boundary.md) | Accepted | 2026-12-18 |
