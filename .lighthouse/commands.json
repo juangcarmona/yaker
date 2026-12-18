@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": 1,
+  "canonicalNamespace": "/lighthouse",
+  "aliasNamespace": "/lh",
+  "packages": [
+    {
+      "name": "@juangcarmona/lighthouse",
+      "version": "0.16.0",
+      "contractVersion": 1,
+      "aliases": [
+        {
+          "alias": "/lh:init",
+          "canonical": "/lighthouse:init",
+          "asset": "skills/init/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "@juangcarmona/lighthouse-sdlc",
+      "version": "0.34.1",
+      "contractVersion": 1,
+      "aliases": [
+        {
+          "alias": "/lh:control",
+          "canonical": "/lighthouse:control-plane",
+          "asset": "commands/control-plane.md"
+        },
+        {
+          "alias": "/lh:gh-decompose",
+          "canonical": "/lighthouse:github-decompose",
+          "asset": "commands/github-decompose.md"
+        },
+        {
+          "alias": "/lh:gh-triage",
+          "canonical": "/lighthouse:github-triage",
+          "asset": "commands/github-triage.md"
+        },
+        {
+          "alias": "/lh:result",
+          "canonical": "/lighthouse:stage-result",
+          "asset": "commands/stage-result.md"
+        },
+        {
+          "alias": "/lh:e2e",
+          "canonical": "/lighthouse:browser-e2e",
+          "asset": "commands/browser-e2e.md"
+        },
+        {
+          "alias": "/lh:caps",
+          "canonical": "/lighthouse:capabilities",
+          "asset": "commands/capabilities.md"
+        },
+        {
+          "alias": "/lh:labels",
+          "canonical": "/lighthouse:reconcile-labels",
+          "asset": "commands/reconcile-labels.md"
+        },
+        {
+          "alias": "/lh:gh-labels",
+          "canonical": "/lighthouse:github-labels",
+          "asset": "commands/github-labels.md"
+        },
+        {
+          "alias": "/lh:mem",
+          "canonical": "/lighthouse:memory",
+          "asset": "commands/memory.md"
+        },
+        {
+          "alias": "/lh:impl",
+          "canonical": "/lighthouse:implement",
+          "asset": "commands/implement.md"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "/lh:init",
+      "canonical": "/lighthouse:init",
+      "asset": "skills/init/SKILL.md",
+      "owner": "@juangcarmona/lighthouse",
+      "packageVersion": "0.16.0"
+    },
+    {
+      "alias": "/lh:control",
+      "canonical": "/lighthouse:control-plane",
+      "asset": "commands/control-plane.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:gh-decompose",
+      "canonical": "/lighthouse:github-decompose",
+      "asset": "commands/github-decompose.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:gh-triage",
+      "canonical": "/lighthouse:github-triage",
+      "asset": "commands/github-triage.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:result",
+      "canonical": "/lighthouse:stage-result",
+      "asset": "commands/stage-result.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:e2e",
+      "canonical": "/lighthouse:browser-e2e",
+      "asset": "commands/browser-e2e.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:caps",
+      "canonical": "/lighthouse:capabilities",
+      "asset": "commands/capabilities.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:labels",
+      "canonical": "/lighthouse:reconcile-labels",
+      "asset": "commands/reconcile-labels.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:gh-labels",
+      "canonical": "/lighthouse:github-labels",
+      "asset": "commands/github-labels.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:mem",
+      "canonical": "/lighthouse:memory",
+      "asset": "commands/memory.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    },
+    {
+      "alias": "/lh:impl",
+      "canonical": "/lighthouse:implement",
+      "asset": "commands/implement.md",
+      "owner": "@juangcarmona/lighthouse-sdlc",
+      "packageVersion": "0.34.1"
+    }
+  ]
+}

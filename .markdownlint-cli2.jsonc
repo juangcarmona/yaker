@@ -1,0 +1,32 @@
+// ProductShape 0.26.1 owns docs/product/README.md; its template hard-wraps prose.
+// Team-authored product models, changes and architecture chapters remain under lint.
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD025": false,
+    "no-hard-wrapped-prose": true
+  },
+  "customRules": [
+    ".markdownlint-rules.cjs"
+  ],
+  "globs": [
+    "**/*.md"
+  ],
+  "ignores": [
+    "**/node_modules/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/dist/**",
+    "**/TestResults/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".agents/**",
+    "openspec/schemas/**",
+    "src/dotnet/**/AnalyzerReleases*.md",
+    "docs/product/README.md"
+  ]
+}

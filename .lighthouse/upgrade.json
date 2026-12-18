@@ -1,0 +1,384 @@
+{
+  "$schema": "./node_modules/@juangcarmona/lighthouse/assets/schemas/lighthouse-upgrade.schema.json",
+  "schemaVersion": 1,
+  "package": {
+    "name": "@juangcarmona/lighthouse",
+    "version": "0.16.0"
+  },
+  "baseline": "0.1.0",
+  "capabilities": {
+    "harness": "1",
+    "sdlc": "1"
+  },
+  "adoption": {
+    "labels": {
+      "id": "labels",
+      "status": "pending-adoption",
+      "selection": "selected-by-default",
+      "provider": "github",
+      "version": "5",
+      "catalogVersion": "0.5.0",
+      "nextAction": "lighthouse capabilities plan --id labels --provider github --repo <owner/repo> --plan-file .lighthouse/reconciliation/labels.plan.json"
+    },
+    "github-profile": {
+      "id": "github-profile",
+      "status": "available",
+      "selection": "opt-in",
+      "provider": "github",
+      "version": "1",
+      "catalogVersion": "0.5.0",
+      "nextAction": "lighthouse capabilities select --id github-profile --provider github"
+    }
+  },
+  "projections": {
+    "harness": "1",
+    "sdlc": "1"
+  },
+  "lastAppliedMigration": "foundation-init-1",
+  "files": {
+    "LIGHTHOUSE.md": {
+      "hash": "4260ac4a3f2cc896349ca828675a438067a67fa9881643795f6a3f6eb852ef2f",
+      "scope": "harness"
+    },
+    "scripts/lighthouse-guard.mjs": {
+      "hash": "6a0df51cba9f36ee3d1d6b063d4acf40cd34fe79625dd2ba84f2965cd80e94c6",
+      "scope": "harness"
+    },
+    ".husky/commit-msg": {
+      "hash": "19543eb246c4fbfd7ca3f175ded3b0e536a74456eaac5ad4c2e7a2d1c3be0c90",
+      "scope": "harness"
+    },
+    ".husky/pre-push": {
+      "hash": "05ed0725b011c8f0f093c2525dd203b95ae37ccce8c87f3003643e3b74840e29",
+      "scope": "harness"
+    },
+    ".github/workflows/lighthouse.yml": {
+      "hash": "7f0ae11c30ef0f98fa9cf72bb6ac7f6d7706adb65e952c5fa86d99251f9a6335",
+      "scope": "harness"
+    },
+    ".agents/skills/lighthouse-init/SKILL.md": {
+      "hash": "ddbb1d734cfd5a9bcae81381f7be0564b1393ca968494cb76eec64c99f66deba",
+      "scope": "harness"
+    },
+    "docs/design/DESIGN.md": {
+      "hash": "99fdb94328932878d5f1b718d7d49708167ab207bdeea8eefc74cbadf5cbe8b4",
+      "scope": "harness"
+    },
+    ".agents/skills/lighthouse-ui/SKILL.md": {
+      "hash": "4faa5291c5a00bb0eccbf4db11422201ccb2566e835acbe74b51bce91cab1100",
+      "scope": "harness"
+    },
+    ".lighthouse/skills.json": {
+      "hash": "7de620b896032470f3f7886ea0422c7066682c43d885451e3b83ded231122578",
+      "scope": "sdlc"
+    },
+    ".agents/skills/analyze-problem/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/analyze-problem/SKILL.md": {
+      "hash": "615cbc8c63fa774cdbddf83333ec8ba6c28615a7a0eb736edadd0689bfeea8a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/analyze-problem/references/interview.md": {
+      "hash": "35b20a72256fd9a57369798f33f3f82e8ac0c5113e40e27e2e8fce09e131559d",
+      "scope": "sdlc"
+    },
+    ".agents/skills/assess-readiness/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/assess-readiness/SKILL.md": {
+      "hash": "5d4691ef14d626286e8a14e3a9fec28e628ac9503fbe8797e354000d247e5a1c",
+      "scope": "sdlc"
+    },
+    ".agents/skills/assess-readiness/references/readiness.md": {
+      "hash": "a666155ec088885b82e6152b290b6820ca28a2b17118fa7a9c25cf8641f23ed7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/create-pr/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/create-pr/SKILL.md": {
+      "hash": "5a26a9fe2c82a873ff3f87b9cd7f0930ead4d53988d1ec7b6566f4e0de3286e4",
+      "scope": "sdlc"
+    },
+    ".agents/skills/create-pr/references/descriptions.md": {
+      "hash": "143a87c41abe70d68cbca8f9fb3ebf487e3f5b65495d77fc6b10ac32bc5bcdfa",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-architecture/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-architecture/SKILL.md": {
+      "hash": "0cdba36c7d1db08af279a1d25edc4f8b44ec923d92fc4445c17d784e301fe92a",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-architecture/references/arcshape.md": {
+      "hash": "896d2214874541a9ccc8709900c8e0842317f8bbb03deb56e74129bce7e0ba79",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-architecture/references/views.md": {
+      "hash": "6d0ed53721de1b55c089325e7166ce672f56d7edbb334031f869993bb3b767a4",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/SKILL.md": {
+      "hash": "67bf110d31163c2ba04c54b853c6994c81f09c2d32c6206c5f98ee4a6823df95",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/references/android.md": {
+      "hash": "f27bf193e941b537f1481dd011520d6e9e3da1f0dc8380dd07af811655322348",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/references/ios.md": {
+      "hash": "1076edda3531feb97772d6fc50f3037c4b52166f4c655ca42991b0f496278e7c",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/references/verification.md": {
+      "hash": "19f04543a2ea562bce1a3391f671472c1c3b070771f89b2fdf489271681893bf",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-interfaces/references/web.md": {
+      "hash": "7951d647069403a9cdaeeff989d8150b497f6e6720c173dc6e5c4a2f77884005",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-software/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-software/SKILL.md": {
+      "hash": "5358376448b848388561e79c477a8141af1033392372a254e26cfb5144222edb",
+      "scope": "sdlc"
+    },
+    ".agents/skills/design-software/references/decisions.md": {
+      "hash": "8d42277efdee8931d3dd0ffc7821ecab9d1a52f2036db9f1703262b8ca105883",
+      "scope": "sdlc"
+    },
+    ".agents/skills/improve-process/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/improve-process/SKILL.md": {
+      "hash": "4ee568a23656550ce2c34b3dab077467c6d73452f1ae8f0d610f3cf04597cea5",
+      "scope": "sdlc"
+    },
+    ".agents/skills/improve-process/references/retrospective.md": {
+      "hash": "396bbf23656d87a0fe2b72f963c85177f0c940d348920bf9d583fa030fc8252a",
+      "scope": "sdlc"
+    },
+    ".agents/skills/manage-product/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/manage-product/SKILL.md": {
+      "hash": "c1094371d1a5fe8ed0fc0429c76eacbb5ea13e0d187a86faa6b8ee9582aaf36d",
+      "scope": "sdlc"
+    },
+    ".agents/skills/manage-product/references/decisions.md": {
+      "hash": "1547916a35df8cbded56b2194867f2d835822250350f750192a3beccd7af9c49",
+      "scope": "sdlc"
+    },
+    ".agents/skills/manage-product/references/productshape.md": {
+      "hash": "9e22a02b0534605d2e82c099ba452589df9fae9e017e274a61892fb5b55af2a8",
+      "scope": "sdlc"
+    },
+    ".agents/skills/plan-quality/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/plan-quality/SKILL.md": {
+      "hash": "d19907245ab078cfcf863b4ea5b96e4535e6e06f6b8560556d778f7aca5fe1e4",
+      "scope": "sdlc"
+    },
+    ".agents/skills/plan-quality/references/quality.md": {
+      "hash": "af1f4d6a7df1066362198f47b88c3504c1eb601b62e8fe10dfeeebd0bc199b37",
+      "scope": "sdlc"
+    },
+    ".agents/skills/prepare-repo-for-ai/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/prepare-repo-for-ai/SKILL.md": {
+      "hash": "fb52e859540bc663f04e02f1896374613a1f35f1ba4e67dbe71103203b4bc67d",
+      "scope": "sdlc"
+    },
+    ".agents/skills/prepare-repo-for-ai/references/agent-compatibility.md": {
+      "hash": "90ac50d168cc6f24d5c13dea174fc738e5b53619308d1814d0548d2887d628aa",
+      "scope": "sdlc"
+    },
+    ".agents/skills/prepare-repo-for-ai/references/organization.md": {
+      "hash": "2a50c6193b701bbdea6f15fc732a474bf974a5f687c88ac7797d85f4a7a1d017",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/SKILL.md": {
+      "hash": "d732821351e14a11423899eeba1110d5e80f4cd245e9f77cd711ad6c163cd44e",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/references/control-contract.md": {
+      "hash": "6e2463ffdb24916526a1c447552044a0774976ce66d1c47ff72c52e1c943703c",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/references/mechanisms/ci-enforcement.md": {
+      "hash": "b3c151c03083a7c7835d2b462c164436d901763aa850d18611a579ee65a00be8",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/references/stacks/dotnet.md": {
+      "hash": "99749c7378e0e30147986e0ee32397106b85f3f26a7f2c2e7f0fa9b504227c30",
+      "scope": "sdlc"
+    },
+    ".agents/skills/propose-code-security-guardrails/references/stacks/javascript-typescript.md": {
+      "hash": "745762b6fcd69af37c1ceab11f67b1476f34185ccac6cfda15f6905dfe1c22ce",
+      "scope": "sdlc"
+    },
+    ".agents/skills/refine-backlog/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/refine-backlog/SKILL.md": {
+      "hash": "9a445ea9ac6b6022f8d72f36f58cd57eb302921cfe79f1e00fa182cba2e13f5e",
+      "scope": "sdlc"
+    },
+    ".agents/skills/refine-backlog/references/refinement.md": {
+      "hash": "a80fc5a62d3d701a26e7a753aa78e7d9bc75d38d4f2f740c0aacdadc63c45bca",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-code-security/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-code-security/SKILL.md": {
+      "hash": "8e1ca0d9e5706a5293f6c3b692edb937daa5133d3cd3c783fdf3605d07bf56dc",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-code-security/references/findings.md": {
+      "hash": "861bbe2c97150a25dace3c3d0e9b0e017c23c9a6d44fb9b0a85b3fbc79f2bfb7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-code-security/references/stacks/dotnet.md": {
+      "hash": "8ef81adf5a118e0bf2d2cd663a8dffa0d9d688fd8f9333a33a600525abced6ff",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-code-security/references/stacks/javascript-typescript.md": {
+      "hash": "b503c2f6fe91c858f0d21a567a0a1ce787b3c6581e26767010a45d239cdfd70c",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-pr/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-pr/SKILL.md": {
+      "hash": "6a30f2e699b81d9a9ab1d929553d437a6598fbf8f5369d9c2b99c6e65782b09d",
+      "scope": "sdlc"
+    },
+    ".agents/skills/review-pr/references/findings.md": {
+      "hash": "c32ae8dad879c8e47efa10b9bf9827d373452cbbd7b58369a086460a0e0deebe",
+      "scope": "sdlc"
+    },
+    ".agents/skills/verify-change/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/verify-change/SKILL.md": {
+      "hash": "5c595a428124e2836b16438656af6d07d716b3ff64a2ef01e41abc7bc00d8af7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/verify-change/references/evidence.md": {
+      "hash": "8792da9bd0f4a9533fdb472bad7f9ef2ea72974797e1efe7eb86a92014baa43a",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/SKILL.md": {
+      "hash": "bf615c96c6b5742c79406df9a7b77614e83e9eb6989b1c66a861976460b893f8",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/references/controlled-language.md": {
+      "hash": "57bf7518a19531f2693ad8e5d5d0f084c4ab8a5c3861d3e1b01663de8804b13b",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/references/examples.md": {
+      "hash": "238838936cb2f0ce3fa2a8008fd4ef3f265495f4e09a63b45f55c673c752d11b",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/references/normative-language.md": {
+      "hash": "f74cc4a4ac8df3a8f902203b9206ef5df2480a3c22e68f46c50edb9e58b069d5",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/references/preservation.md": {
+      "hash": "034d5e7292bad8dda2980eaa5978687bae241e1ff96a491096ff57bfed9239d7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-for-llms/scripts/check_text.py": {
+      "hash": "bdf1d8a47806db6555103225ac1553b014b6668c2b380b4e1fc6cdbc1750be9f",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-like-human/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-like-human/SKILL.md": {
+      "hash": "7413553c99da39b30b0014a08b5eaec45362d83f2e4e96699eedc4bde5a1efb8",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-like-human/references/examples.md": {
+      "hash": "25b58792c01c58bb2abd6c4b7c1308eefd3bbf2b9b82b4265a381cd621ae05f9",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-like-human/references/voice.md": {
+      "hash": "56f58a5fdaa9268598a9b4ea1f009bd1748733d1fdacafc181f94b2159d74c95",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-maintainable-code/LICENSE": {
+      "hash": "6bedb99ab636fdbaded9060f7939ab079c67df82d82a9261c1185e89c80b56a7",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-maintainable-code/SKILL.md": {
+      "hash": "e7d495f10bfd22fa6ef0bad3a7f6e3963fdb73c34c215dfdf1268119ed15e68b",
+      "scope": "sdlc"
+    },
+    ".agents/skills/write-maintainable-code/references/changes.md": {
+      "hash": "7cfbd6034ce5e67d5a868b31d1b10a236f27047542ce1ec1f89739dcc2ea0068",
+      "scope": "sdlc"
+    },
+    ".agents/skills/lighthouse-audience-guidance/SKILL.md": {
+      "hash": "e8fffb33d2b5d52ede60f2b2f7d116afb81f4ba6bfc230ab05ee08bb8352c51a",
+      "scope": "sdlc"
+    },
+    ".agents/skills/lighthouse-repository-preparation/SKILL.md": {
+      "hash": "cc402013178dcb7ff8795d8945438560986ed8f4c17fb0939b0263032530a35d",
+      "scope": "sdlc"
+    },
+    ".agents/skills/lighthouse-audience-guidance/sources.json": {
+      "hash": "1521cdf6f5f4a54c8f2a0722ff1e60a36b85552af68de445ae0be9d4d90e0389",
+      "scope": "sdlc"
+    },
+    ".lighthouse/sdlc.json": {
+      "hash": "b0681654c1ea562a627c6d275ae8c878a3128706af3c0a79fc3462a6f2dfa76d",
+      "scope": "sdlc"
+    },
+    ".github/workflows/lighthouse-worker-maintenance.yml": {
+      "hash": "b7d6bb27d64bdf58b2ef11711c99319082ed88a5ef9762607ce1d57fa9db5583",
+      "scope": "sdlc"
+    },
+    ".lighthouse/housekeeping.json": {
+      "hash": "ed16ddfc9a8388ac63af340ed1690a477f05039ad6f9201d011a3c3fa6f8a761",
+      "scope": "sdlc"
+    },
+    ".lighthouse/commands.json": {
+      "hash": "399f7b52954acfe64e6297b20721ecf5c50d01199efea105080883838cbda2c3",
+      "scope": "sdlc"
+    }
+  }
+}

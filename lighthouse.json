@@ -1,0 +1,131 @@
+{
+  "$schema": "./node_modules/@juangcarmona/lighthouse/assets/schemas/lighthouse-manifest.schema.json",
+  "schemaVersion": 1,
+  "baseline": "0.1.0",
+  "product": "YAKER",
+  "application": {
+    "shape": "full-stack",
+    "stacks": ["rust", "css"]
+  },
+  "profiles": [
+    "visual-theme"
+  ],
+  "integrations": {
+    "productShape": "0.26.1",
+    "arcShape": "0.4.0"
+  },
+  "packages": {
+    "sdlc": {
+      "name": "@juangcarmona/lighthouse-sdlc",
+      "version": "0.34.1"
+    },
+    "ui": {
+      "name": "@juangcarmona/lighthouse-ui",
+      "version": "0.2.2"
+    }
+  },
+  "managed": [
+    "LIGHTHOUSE.md",
+    "scripts/lighthouse-guard.mjs",
+    ".husky/commit-msg",
+    ".husky/pre-push",
+    ".github/workflows/lighthouse.yml",
+    ".lighthouse/sdlc.json",
+    ".agents/skills/lighthouse-init/SKILL.md",
+    ".lighthouse/upgrade.json",
+    ".lighthouse/commands.json",
+    ".github/workflows/lighthouse-worker-maintenance.yml",
+    ".lighthouse/housekeeping.json",
+    "docs/design/DESIGN.md",
+    ".agents/skills/lighthouse-ui/SKILL.md",
+    ".lighthouse/skills.json",
+    ".agents/skills/analyze-problem/LICENSE",
+    ".agents/skills/analyze-problem/SKILL.md",
+    ".agents/skills/analyze-problem/references/interview.md",
+    ".agents/skills/assess-readiness/LICENSE",
+    ".agents/skills/assess-readiness/SKILL.md",
+    ".agents/skills/assess-readiness/references/readiness.md",
+    ".agents/skills/create-pr/LICENSE",
+    ".agents/skills/create-pr/SKILL.md",
+    ".agents/skills/create-pr/references/descriptions.md",
+    ".agents/skills/design-architecture/LICENSE",
+    ".agents/skills/design-architecture/SKILL.md",
+    ".agents/skills/design-architecture/references/arcshape.md",
+    ".agents/skills/design-architecture/references/views.md",
+    ".agents/skills/design-interfaces/LICENSE",
+    ".agents/skills/design-interfaces/SKILL.md",
+    ".agents/skills/design-interfaces/references/android.md",
+    ".agents/skills/design-interfaces/references/ios.md",
+    ".agents/skills/design-interfaces/references/verification.md",
+    ".agents/skills/design-interfaces/references/web.md",
+    ".agents/skills/design-software/LICENSE",
+    ".agents/skills/design-software/SKILL.md",
+    ".agents/skills/design-software/references/decisions.md",
+    ".agents/skills/improve-process/LICENSE",
+    ".agents/skills/improve-process/SKILL.md",
+    ".agents/skills/improve-process/references/retrospective.md",
+    ".agents/skills/manage-product/LICENSE",
+    ".agents/skills/manage-product/SKILL.md",
+    ".agents/skills/manage-product/references/decisions.md",
+    ".agents/skills/manage-product/references/productshape.md",
+    ".agents/skills/plan-quality/LICENSE",
+    ".agents/skills/plan-quality/SKILL.md",
+    ".agents/skills/plan-quality/references/quality.md",
+    ".agents/skills/prepare-repo-for-ai/LICENSE",
+    ".agents/skills/prepare-repo-for-ai/SKILL.md",
+    ".agents/skills/prepare-repo-for-ai/references/agent-compatibility.md",
+    ".agents/skills/prepare-repo-for-ai/references/organization.md",
+    ".agents/skills/propose-code-security-guardrails/LICENSE",
+    ".agents/skills/propose-code-security-guardrails/SKILL.md",
+    ".agents/skills/propose-code-security-guardrails/references/control-contract.md",
+    ".agents/skills/propose-code-security-guardrails/references/mechanisms/ci-enforcement.md",
+    ".agents/skills/propose-code-security-guardrails/references/stacks/dotnet.md",
+    ".agents/skills/propose-code-security-guardrails/references/stacks/javascript-typescript.md",
+    ".agents/skills/refine-backlog/LICENSE",
+    ".agents/skills/refine-backlog/SKILL.md",
+    ".agents/skills/refine-backlog/references/refinement.md",
+    ".agents/skills/review-code-security/LICENSE",
+    ".agents/skills/review-code-security/SKILL.md",
+    ".agents/skills/review-code-security/references/findings.md",
+    ".agents/skills/review-code-security/references/stacks/dotnet.md",
+    ".agents/skills/review-code-security/references/stacks/javascript-typescript.md",
+    ".agents/skills/review-pr/LICENSE",
+    ".agents/skills/review-pr/SKILL.md",
+    ".agents/skills/review-pr/references/findings.md",
+    ".agents/skills/verify-change/LICENSE",
+    ".agents/skills/verify-change/SKILL.md",
+    ".agents/skills/verify-change/references/evidence.md",
+    ".agents/skills/write-for-llms/LICENSE",
+    ".agents/skills/write-for-llms/SKILL.md",
+    ".agents/skills/write-for-llms/references/controlled-language.md",
+    ".agents/skills/write-for-llms/references/examples.md",
+    ".agents/skills/write-for-llms/references/normative-language.md",
+    ".agents/skills/write-for-llms/references/preservation.md",
+    ".agents/skills/write-for-llms/scripts/check_text.py",
+    ".agents/skills/write-like-human/LICENSE",
+    ".agents/skills/write-like-human/SKILL.md",
+    ".agents/skills/write-like-human/references/examples.md",
+    ".agents/skills/write-like-human/references/voice.md",
+    ".agents/skills/write-maintainable-code/LICENSE",
+    ".agents/skills/write-maintainable-code/SKILL.md",
+    ".agents/skills/write-maintainable-code/references/changes.md",
+    ".agents/skills/lighthouse-audience-guidance/SKILL.md",
+    ".agents/skills/lighthouse-repository-preparation/SKILL.md",
+    ".agents/skills/lighthouse-audience-guidance/sources.json"
+  ],
+  "repository": {
+    "layout": [
+      "src",
+      "docs",
+      "infra",
+      "scripts"
+    ],
+    "publicSite": {
+      "enabled": true
+    },
+    "conventions": {
+      "commits": "conventional",
+      "branchPattern": "^(feat|fix|docs|refactor|test|chore|build|ci|perf|revert)/[1-9]\\d*-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    }
+  }
+}

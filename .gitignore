@@ -1,0 +1,6 @@
+# Product Definition as Code: regenerable outputs, never canonical.
+.product/generated/
+.product/cache/
+
+node_modules/
+node_modules

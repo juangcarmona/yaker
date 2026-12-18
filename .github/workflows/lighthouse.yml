@@ -1,0 +1,65 @@
+name: Lighthouse repository guardrails
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  push:
+    branches: [main]
+    paths:
+      - "lighthouse.json"
+      - "LIGHTHOUSE.md"
+      - "src/**"
+      - "docs/**"
+      - "infra/**"
+      - "scripts/**"
+      - ".husky/**"
+      - ".github/workflows/lighthouse.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  attribution:
+    name: Reject agent harness signatures
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check pull request description
+        env:
+          LIGHTHOUSE_TEXT: ${{ github.event.pull_request.body }}
+        run: node scripts/lighthouse-guard.mjs signature
+      - name: Check pull request commit messages
+        if: github.event.action != 'edited'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          status=0
+          for commit in $(git rev-list "$BASE_SHA..$HEAD_SHA"); do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            node scripts/lighthouse-guard.mjs signature "$RUNNER_TEMP/message" || { echo "Commit $commit"; status=1; }
+          done
+          exit "$status"
+  verify:
+    name: Verify Lighthouse foundation
+    if: github.event_name != 'pull_request' || github.event.action != 'edited'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: |
+          if [ -f scripts/lighthouse.mjs ]; then node scripts/lighthouse.mjs verify; else npx --no-install lighthouse verify; fi
+      - run: node scripts/lighthouse-guard.mjs verify
