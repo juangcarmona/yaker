@@ -29,7 +29,7 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 | `npm run markdownlint`, `node scripts/lighthouse-guard.mjs verify` | Passed. The pinned 0.23.3 Markdown tool checked 48 files. |
 | `lighthouse verify --format json` | With the Windows launch adaptations below: exit 0, nine passed, two not applicable, two recommended checks unconfigured, no blockers. Capability adoption and delivery evidence remain unconfigured. Standalone CSS scanning and the GitHub profile are not enabled. |
 
-For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently, and run `npm run citations` before merging. A stale citation blocks it; see [Stale citations](#stale-citations). Do not cite the proposed files as accepted facts.
+For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently, and run `npm run citations` before merging. A stale citation is reported but does not block; see [Stale citations](#stale-citations). Do not cite the proposed files as accepted facts.
 
 ## OpenSpec intake rule
 
@@ -43,14 +43,16 @@ The rule does nothing yet: `prodshape context` finds no artifacts while the acce
 
 A citation records the digest of a product artifact when a specification was written. If the artifact changes, the citation is stale: the specification may no longer say what the product says. ProductShape reports this as warning `PRODUCT061`.
 
-The owner leaned toward a hard rule ("si es fuente de verdad, es fuente de verdad") and asked whether a pre-commit hook should enforce it. The repository now blocks stale citations in current OpenSpec changes through `npm run citations` ([the script](../scripts/pdac-citations.mjs)) and the [pull request workflow](../.github/workflows/pdac-citations.yml). The script exits 1 for a stale citation and for any error ProductShape reports, such as an unresolved citation or an unclassified document. In a disposable copy it failed on a stale citation, passed once the digest was refreshed, failed on an unresolved ID and failed on a `tasks.md` without a scope declaration. Tampered citations were not tested. Archived changes are not scanned.
+Product and code move at different speeds. Someone can change the product in a pull request while a feature is still being built, and the implementation then diverges from the intended behavior. The owner asked for that divergence to stay visible without stopping delivery: "debe quedar el warning pero no debería impedirme entregar la funcionalidad en la que estoy trabajando". This replaces the earlier lean toward a hard rule and a pre-commit hook.
 
-Two choices differ from the first idea:
+`npm run citations` ([the script](../scripts/pdac-citations.mjs)) and the [pull request workflow](../.github/workflows/pdac-citations.yml) therefore report a stale citation and exit 0. Under GitHub Actions the script also writes a `::warning` annotation on the cited file and line, so a green job does not hide it. The script still exits 1 for errors in the document itself: an unresolved citation or a document without a scope declaration. In a disposable copy it passed with a warning on a stale citation, passed with no warning on a current one, failed on an unresolved ID and failed on a `tasks.md` without a scope declaration. Tampered citations were not tested. Archived changes are not scanned.
 
-- The gate is a script instead of `validation.warnings-as-errors: true`. With that setting and `CHG-INITIAL` approved, `prodshape validate`, `change validate`, `change apply --dry-run` and `citations verify` all exited 1 on the open-questions warning, even with zero documents. The script blocks only citation defects.
-- No pre-commit hook is installed. A commit that changes an artifact makes every citation of it stale, so the hook would force that commit and the re-review of its consumers into one commit. It runs locally and `--no-verify` skips it. The workflow gives the same result at merge time. This is a recommendation the owner has not confirmed.
+Two limits follow from that choice:
 
-The workflow has not run because nothing is pushed. Nothing is enforced today: there are no accepted artifacts and no citations. A stale warning means someone has to re-read the artifact. Replacing the digest without reading it defeats the check, and no tool can detect that.
+- `validation.warnings-as-errors` stays `false`. With `true` and `CHG-INITIAL` approved, `prodshape validate`, `change validate`, `change apply --dry-run` and `citations verify` all exited 1 on the open-questions warning, even with zero documents.
+- An unresolved citation blocks, but the product can cause it by removing an artifact that a specification cites. The script cannot tell that apart from a typo. Whether removal should also only warn is open.
+
+The workflow has not run because nothing is pushed, and there is nothing to check yet: no accepted artifacts and no citations. A warning that nobody reads changes nothing, and replacing a digest without re-reading the artifact defeats the check. No tool can detect either.
 
 ## Exemptions for tasks.md
 
