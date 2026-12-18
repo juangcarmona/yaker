@@ -1,0 +1,52 @@
+# Initialization and review evidence
+
+Local review on 18 December 2026, Windows, Node.js 26.15.1 and npm 11.21.3. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) defines the scope. No service, endpoint or deployment was exercised.
+
+## Setup record
+
+The [package manifest](../package.json) and [lockfile](../package-lock.json) pin the local tools. Commands below use those binaries unless noted.
+
+1. Installed `@juangcarmona/lighthouse@0.16.0` in a temporary npm prefix with `--ignore-scripts`. Read the installed CLI guide and help. Direct `lighthouse init --name YAKER --profile visual-theme` printed its plan **and wrote the scaffold**. It did not wait for a separate apply. A subsequent explicit `--dry-run` in an empty directory matched all 150 planned paths. Use `--dry-run` first on a new repository.
+2. Reviewed [the manifest](../lighthouse.json) and [projection](../LIGHTHOUSE.md). `lighthouse authorities --dry-run` reported no collisions. `lighthouse authorities --apply` created both layouts but failed its final adoption check before recording versions. After local installation, `lighthouse authorities --adopt-existing --format json` reported both ready. `lighthouse authorities --adopt-existing --apply` recorded ProductShape 0.26.1 and ArcShape 0.4.0 without rewriting provider files. A follow-up preview reported both adopted.
+3. Created `CHG-INITIAL` with `prodshape change create`, then validated the proposed artifacts. The [accepted model](product/model/) remains empty. Authored the [arc42 proposal](architecture/README.md) against those proposed IDs. No approval, apply or merge took place.
+4. The first `prodshape integration add openspec --dry-run` required an OpenSpec workspace. Pinned OpenSpec 1.11.0 and ran `openspec init --tools none --no-copilot-cloud --no-animation`. Reviewed the second dry run, then ran `prodshape integration add openspec`. ProductShape wrote 11 files, including the [configuration](../openspec/config.yaml), two schemas and an [inactive CI example](../.product/integrations/openspec.ci.yml). No delivery spec or agent integration was added.
+5. `lighthouse profiles --format json` confirmed `visual-theme` for the proposed Rust and CSS surfaces. There is [no Rust profile](architecture/02-constraints/README.md). The same-version `lighthouse upgrade --scope harness --dry-run` identified only the regenerated projection for recording. `--apply` refreshed its ownership hash. All 86 recorded file hashes matched. The SDLC package is 0.34.1 and UI is 0.2.2. No worker or automation was enabled.
+
+The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-human/SKILL.md), recorded in the [source register](../.agents/skills/lighthouse-audience-guidance/sources.json). Provider templates, instructions and version records remain under their respective tools.
+
+## Local results
+
+| Check | Observed result |
+| --- | --- |
+| `prodshape doctor`, `prodshape integration check`, `prodshape integration update --check` | Healthy configuration and OpenSpec integration. No managed integration drift. |
+| `prodshape validate` | Zero errors or warnings across **zero accepted artifacts**. |
+| `prodshape change validate CHG-INITIAL`, `prodshape change list` | One proposed change, 16 additions, zero errors or warnings. |
+| `arcshape validate --links --citations` | 12 sections, no diagnostics. Zero canonical citations. Architecture links point to the proposal, not an accepted baseline. |
+| `arcshape site build --out <temporary-file>` | Rendered 12 sections and one diagram locally. After adding the diagram's accessible title, the renderer needed a browser. Set `PUPPETEER_EXECUTABLE_PATH` to installed Edge because bundled Chrome was absent. No publication. |
+| `openspec schema validate product-change` and `openspec schema validate product-recovery` | Both schemas valid. |
+| `openspec validate --all --strict --no-interactive --json` | Exit 0, zero changes and zero specs. No delivery behavior was validated. |
+| `prodshape citations verify --provider openspec --format json` | Exit 0, zero documents and zero citations. No real dependency has been verified. |
+| `npm run markdownlint`, `node scripts/lighthouse-guard.mjs verify` | Passed. The pinned 0.23.3 Markdown tool checked 48 files. |
+| `lighthouse verify --format json` | With the Windows launch adaptations below: exit 0, nine passed, two not applicable, two recommended checks unconfigured, no blockers. Capability adoption and delivery evidence remain unconfigured. Standalone CSS scanning and the GitHub profile are not enabled. |
+
+For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently. Review stale citations even though the current policy treats them as warnings. Do not cite the proposed files as accepted facts.
+
+## Windows verification
+
+Unmodified `npm run verify` exited 1 here. Lighthouse 0.16.0 imports a resolved Windows drive path as an ESM URL (`ERR_UNSUPPORTED_ESM_URL_SCHEME`). Converting that path to a file URL exposed a second issue: `spawnSync npm ENOENT` because the Windows npm entry points are scripts. `npm run markdownlint` itself passed.
+
+For this run a process-local Node resolver converted absolute drive paths to file URLs. A temporary native `npm.exe` on that process's `PATH` forwarded the original arguments, streams and exit status to the installed Node `npm-cli.js`. Lighthouse caught inline HTML in the README through that launcher and exited 1. After switching to Markdown image syntax the same check passed. Neither adaptation altered an installed file or changed a check. The default Windows command still needs upstream support. The Linux CI workflow was not run.
+
+## Visual evidence and limits
+
+The two PNGs matched the original Git blobs. The favicon retained all 34 SVG paths after trimming trailing spaces. A temporary headless Edge 159 sample loaded the [theme](../src/brand/theme.css) with Lighthouse UI and Lucide 0.525.0. The logos and favicon decoded. At 320 and 1280 CSS pixels in light, dark and both system preferences, the sample had no horizontal overflow. Tab reached the link and button, the focus outline measured 2 px and reduced motion set the button transition to 0 seconds.
+
+| Contrast against the sampled background | Light | Dark |
+| --- | ---: | ---: |
+| Text on panel | 16.38:1 | 14.89:1 |
+| Link on panel | 6.74:1 | 6.01:1 |
+| Primary button label | 6.74:1 | 6.55:1 |
+| Hover label and inline chevron | 9.93:1 | 11.00:1 |
+| Focus outline on panel | 6.74:1 | 10.08:1 |
+
+These observations cover a sample, not finished screens or a WCAG audit. There is no application visual suite, Rust build, relevance benchmark or live embeddings contract test yet. Those results cannot be inferred from repository checks.
