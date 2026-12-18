@@ -147,7 +147,9 @@ impl Config {
             issuer: r.required("AUTH_ISSUER")?,
             audience: r.required("AUTH_AUDIENCE")?,
             keys,
-            client_claim: r.text("AUTH_CLIENT_CLAIM").unwrap_or_else(|| "sub".to_string()),
+            client_claim: r
+                .text("AUTH_CLIENT_CLAIM")
+                .unwrap_or_else(|| "sub".to_string()),
             grants_file: PathBuf::from(r.required("GRANTS_FILE")?),
         };
 
@@ -278,7 +280,12 @@ impl<F: Fn(&str) -> Option<String>> Reader<F> {
     }
 
     fn flag(&self, name: &str) -> Result<bool, ConfigError> {
-        match self.text(name).as_deref().map(str::to_ascii_lowercase).as_deref() {
+        match self
+            .text(name)
+            .as_deref()
+            .map(str::to_ascii_lowercase)
+            .as_deref()
+        {
             None | Some("false") | Some("0") => Ok(false),
             Some("true") | Some("1") => Ok(true),
             Some(_) => Err(ConfigError::new(name, "must be true or false")),
@@ -313,7 +320,12 @@ impl<F: Fn(&str) -> Option<String>> Reader<F> {
                     "must use https unless it points at this machine or YAKER_EMBEDDINGS_ALLOW_PLAINTEXT=true",
                 ));
             }
-            _ => return Err(ConfigError::new("EMBEDDINGS_BASE_URL", "must use http or https")),
+            _ => {
+                return Err(ConfigError::new(
+                    "EMBEDDINGS_BASE_URL",
+                    "must use http or https",
+                ));
+            }
         }
 
         let profile = self.required("EMBEDDINGS_PROFILE")?;
@@ -331,7 +343,10 @@ impl<F: Fn(&str) -> Option<String>> Reader<F> {
         let dimensions = match self.integer("EMBEDDINGS_DIMENSIONS")? {
             None => return Err(ConfigError::new("EMBEDDINGS_DIMENSIONS", "is required")),
             Some(n) if n <= 0 => {
-                return Err(ConfigError::new("EMBEDDINGS_DIMENSIONS", "must be greater than zero"));
+                return Err(ConfigError::new(
+                    "EMBEDDINGS_DIMENSIONS",
+                    "must be greater than zero",
+                ));
             }
             Some(n) if n as usize > MAX_DIMENSIONS => {
                 return Err(ConfigError::new(
@@ -419,7 +434,13 @@ mod tests {
         assert_eq!(cfg.limits.max_query_chars, 2_000);
         assert_eq!(cfg.limits.max_results, 20);
         assert_eq!(cfg.limits.default_results, 5);
-        assert_eq!(cfg.split_markdown, SplitProfile { size: 1200, overlap: 200 });
+        assert_eq!(
+            cfg.split_markdown,
+            SplitProfile {
+                size: 1200,
+                overlap: 200
+            }
+        );
         assert_eq!(cfg.retention.erasure_period, None);
         assert_eq!(cfg.auth.client_claim, "sub");
     }
@@ -430,9 +451,18 @@ mod tests {
             let err = refusal("YAKER_MAX_BYTES_TEXT_MARKDOWN", value);
             assert_eq!(err.setting, "YAKER_MAX_BYTES_TEXT_MARKDOWN");
         }
-        assert_eq!(refusal("YAKER_MAX_QUERY_CHARS", "0").setting, "YAKER_MAX_QUERY_CHARS");
-        assert_eq!(refusal("YAKER_MAX_RESULTS", "-5").setting, "YAKER_MAX_RESULTS");
-        assert_eq!(refusal("YAKER_ERASURE_PERIOD", "0s").setting, "YAKER_ERASURE_PERIOD");
+        assert_eq!(
+            refusal("YAKER_MAX_QUERY_CHARS", "0").setting,
+            "YAKER_MAX_QUERY_CHARS"
+        );
+        assert_eq!(
+            refusal("YAKER_MAX_RESULTS", "-5").setting,
+            "YAKER_MAX_RESULTS"
+        );
+        assert_eq!(
+            refusal("YAKER_ERASURE_PERIOD", "0s").setting,
+            "YAKER_ERASURE_PERIOD"
+        );
     }
 
     #[test]
@@ -448,7 +478,10 @@ mod tests {
         let mut vars = base();
         vars.insert("YAKER_SPLIT_TEXT_PLAIN_SIZE", "300");
         vars.insert("YAKER_SPLIT_TEXT_PLAIN_OVERLAP", "300");
-        assert_eq!(load(&vars).unwrap_err().setting, "YAKER_SPLIT_TEXT_PLAIN_OVERLAP");
+        assert_eq!(
+            load(&vars).unwrap_err().setting,
+            "YAKER_SPLIT_TEXT_PLAIN_OVERLAP"
+        );
     }
 
     #[test]
