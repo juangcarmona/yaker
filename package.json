@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "build:pages": "node scripts/build-pages.mjs",
     "markdownlint": "npx -y markdownlint-cli2@0.23.3",
     "citations": "node scripts/pdac-citations.mjs",
     "verify": "lighthouse verify"

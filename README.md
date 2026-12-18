@@ -4,6 +4,8 @@
 
 **Yet Another Knowledge Engine In Rust** is a standalone search service. A publisher sends a text document. A reader searches by words or by meaning and gets back passages with their source, revision and line range. The calling application decides how to present that evidence.
 
+Visit the [YAKER documentation site](https://juangcarmona.github.io/yaker/) for the Product Explorer and Architecture Explorer.
+
 The first version covers the [Minimum Coherent Viable Product](docs/product/changes/completed/chg-initial/change.md): publish, index, search and withdraw plain text and Markdown. Its tests pass against PostgreSQL with pgvector and a fake embeddings endpoint. It has not run against a real embeddings model, and nobody has measured its relevance yet. One product question remains open: whether search should cross between Spanish and English.
 
 ## Run it
@@ -107,6 +109,12 @@ Start with [the returns handbook example](docs/product/model/journeys/jrn-find-e
 - [Setup and verification](docs/verification.md): pinned tools, checks, test results, Windows limitations and what has not been tested.
 
 The owner approved the first trial, the access boundaries, who answers for the text sent to the embeddings endpoint, retention and the evaluation thresholds. No endpoint, hosting platform or latency target is chosen. YAKER must work without Sentra or LiteLLM.
+
+## Build the documentation site
+
+Run `npm ci --ignore-scripts`, set `PUPPETEER_EXECUTABLE_PATH` to the installed Chrome executable, then run `npm run build:pages`. To preview the site, serve `target/pages` with a static HTTP server and open `/yaker/`.
+
+The [Pages workflow](.github/workflows/pages.yml) publishes only `target/pages/yaker` on pushes to `main`. It regenerates the explorers from the accepted product model and arc42 documents; edit those sources, not the generated HTML. In GitHub Pages settings, use **GitHub Actions** as the source. GitHub Pages hosts the documentation only, not the API.
 
 ## Repository checks
 
