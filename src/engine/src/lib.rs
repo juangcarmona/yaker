@@ -1,4 +1,4 @@
-//! YAKER retrieval engine.
-
 pub mod config;
+pub mod error;
 pub mod source;
+pub mod split;
