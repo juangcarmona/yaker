@@ -24,6 +24,7 @@ rules:
   design:
     - When a design decision depends on canonical product text, cite the artifact it depends on.
   tasks:
+    - 'Standing owner approval for tasks.md (decided 2026-12-18): a tasks.md that is only a list of work items is exempt without asking. Declare it with <!-- pdac-scope: none reason="Work items only; product behavior is bound in the proposal and specs" -->. If a task restates product behavior or a business rule parameter such as a limit, threshold or retention period, cite that artifact and declare pdac-scope: cited instead of the exemption. Ask a human only when a task needs behavior the product definition does not describe or contradicts it; then record the drift marker and stop. Never use the exemption to silence a stale, tampered or unresolved citation.'
     - "A task that depends on a business rule's parameter cites the rule itself, not only the requirement derived from it: staleness follows the cited artifact's own digest, never its relationships."
     - A task that changes cited behaviour must include a follow-up task to refresh the affected citations.
     - Never infer implementation, verification, release or deployment from Product Change status; record that evidence in the delivery workflow.
