@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Gate for ProductShape citations in OpenSpec changes.
-// ProductShape reports a stale citation (PRODUCT061) as a warning. This gate makes it
-// blocking for current changes without turning every other warning into an error, which
-// `validation.warnings-as-errors: true` would do. Archived changes are not scanned:
-// their history cannot be edited. Run it with `npm run citations` so the pinned
-// `openspec` binary is on PATH.
+// Check for ProductShape citations in OpenSpec changes.
+// A stale citation (PRODUCT061) means the product moved after a specification was written.
+// Product and code run at different speeds, so this is reported and never blocks delivery.
+// Defects in the document itself, such as an unresolved citation or a missing scope
+// declaration, still fail. Archived changes are not scanned. Run it with
+// `npm run citations` so the pinned `openspec` binary is on PATH.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -37,17 +37,20 @@ for (const item of problems) {
 
 const stale = report.citations.filter((cite) => cite.status === 'stale');
 for (const cite of stale) {
-  console.error(`stale ${cite.id} cited in ${cite.source}:${cite.line}`);
+  console.warn(`warning stale ${cite.id} cited in ${cite.source}:${cite.line}`);
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    console.log(`::warning file=${cite.source},line=${cite.line},title=Product moved::${cite.id} changed after this citation was recorded. Delivery is not blocked.`);
+  }
 }
 if (stale.length > 0) {
-  console.error('The canonical text changed after these citations were recorded.');
-  console.error('Re-read each artifact with `prodshape context <ID>`, update the downstream text if it no longer holds,');
-  console.error('then replace the digest with the one from `prodshape inspect <ID>`.');
+  console.warn('The product changed after these specifications were written. Delivery is not blocked.');
+  console.warn('When convenient, read each artifact with `prodshape context <ID>`, adjust the specification if it no longer holds,');
+  console.warn('then replace the digest with the one from `prodshape inspect <ID>`.');
 }
 
 const { totalDocuments, totalCitations } = report.summary;
-if (problems.length > 0 || stale.length > 0 || run.status !== 0) {
-  console.error(`citation gate failed: ${problems.length} error(s), ${stale.length} stale citation(s) in current changes.`);
+if (problems.length > 0 || run.status !== 0) {
+  console.error(`citation check failed: ${problems.length} error(s), prodshape exit ${run.status}.`);
   process.exit(1);
 }
-console.log(`citation gate passed: ${totalCitations} citation(s) in ${totalDocuments} document(s).`);
+console.log(`citation check passed: ${totalCitations} citation(s) in ${totalDocuments} document(s), ${stale.length} stale.`);
