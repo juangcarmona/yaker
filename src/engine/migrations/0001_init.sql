@@ -3,11 +3,14 @@
 CREATE EXTENSION IF NOT EXISTS vector;
 
 -- An embedding profile is immutable: the same ID always means the same model, prefixes and dimensions.
+-- The probe vectors are the route's answer to fixed inputs when the profile was first recorded.
 CREATE TABLE embedding_profiles (
-    profile     text PRIMARY KEY,
-    dimensions  integer NOT NULL CHECK (dimensions > 0),
-    fingerprint text NOT NULL,
-    created_at  timestamptz NOT NULL DEFAULT now()
+    profile        text PRIMARY KEY,
+    dimensions     integer NOT NULL CHECK (dimensions > 0),
+    fingerprint    text NOT NULL,
+    probe_document vector,
+    probe_query    vector,
+    created_at     timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE scopes (
