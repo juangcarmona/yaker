@@ -143,6 +143,11 @@ pub async fn start(config: Config) -> anyhow::Result<Running> {
     });
 
     tracing::info!(%address, profile = %engine.profile.profile, "YAKER is listening");
+    if engine.config.retention.erasure_period.is_none() {
+        tracing::warn!(
+            "YAKER_ERASURE_PERIOD is not set: withdrawn text stays stored, but search never returns it"
+        );
+    }
     Ok(Running {
         address,
         engine,
