@@ -30,7 +30,11 @@ No endpoint has been selected or tested. Qualify the actual route with synthetic
 
 Verify issuer, audience, signature and expiry of external access tokens with maintained middleware. Map the authenticated client to a consumer and allowed domain/action pairs. Use explicit scoped predicates before ranking and consider PostgreSQL row-level security as a second boundary with transaction-local identity and a non-bypass role. Test connection reuse. A scope grant cannot express document-specific permissions.
 
-Treat document text, references, queries and vectors as sensitive. Send only the necessary text to an approved endpoint. Keep provider secrets independent of consumer credentials, prohibit caller-controlled routes and require an egress and retention decision for each deployment.
+Treat document text, references, queries and vectors as sensitive. Send only the necessary text to an approved endpoint. Keep provider secrets independent of consumer credentials and prohibit caller-controlled routes. The operator of each deployment approves the endpoint and answers for the text sent to it. Erasure and backup expiry periods are optional; without them withdrawn data stays stored but hidden.
+
+## Configuration
+
+Read limits, split profiles and retention periods once at startup, with documented defaults: 1 MiB per document format, 2,000 code points per query, at most 20 results and five by default. Refuse to start on a zero or negative value, a default result count above the maximum or a profile for an unsupported format, and name the setting. Settings apply to the whole deployment; limits per consumer or domain need a product change.
 
 ## Observability and operations
 

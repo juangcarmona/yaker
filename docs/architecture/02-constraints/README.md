@@ -12,7 +12,7 @@ description: Technical, organizational, and convention constraints that shape th
 
 ## Organizational constraints
 
-The owner must approve the consumer trial, domain-wide read policy, data destinations and retention before real documents enter the service. No endpoint, operating budget, latency objective or hosting platform is agreed. Product acceptance is separate from approval of the proposed architecture.
+The owner approved the first trial: an English snapshot of the PDaC.dev and ProductShape documentation, labelled by the owner, with domain-wide reads and the thresholds in [QR-RETRIEVAL](../../product/changes/active/chg-initial/proposed/requirements/quality/qr-retrieval.md). The operator of each deployment configures grants, limits and optional retention periods, chooses the embeddings endpoint and answers for the text sent to it. No endpoint, operating budget, latency objective or hosting platform is agreed. Product acceptance is separate from approval of the proposed architecture.
 
 ## Conventions
 
