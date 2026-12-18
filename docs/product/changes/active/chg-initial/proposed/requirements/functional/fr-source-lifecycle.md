@@ -6,7 +6,7 @@ status: draft
 derived-from: [UC-PUBLISH, UC-WITHDRAW, BR-CURRENT-SOURCE, BR-ISOLATION]
 verification:
   - id: SIZE
-    scenario: Accept valid text of exactly 1 MiB. Reject one byte more, invalid UTF-8 and a PDF before processing.
+    scenario: With default limits, accept valid text of exactly 1 MiB and reject one byte more. Configure a different Markdown limit and the boundary moves for Markdown only. Reject invalid UTF-8 and a PDF before processing. A zero or negative limit stops YAKER from starting.
   - id: REPLACE
     scenario: Replay the first submission twice and observe one operation. Fail a replacement and observe only the first revision in both search modes.
   - id: WITHDRAW
@@ -17,7 +17,7 @@ verification:
 
 ## Requirement
 
-YAKER must let authorized publishers track, replace and withdraw a source without duplicates, partial publication or resurrection of withdrawn material.
+YAKER must let authorized publishers track, replace and withdraw a source without duplicates, partial publication or resurrection of withdrawn material. The operator sets a size limit for each accepted format in each deployment.
 
 ## Rationale
 

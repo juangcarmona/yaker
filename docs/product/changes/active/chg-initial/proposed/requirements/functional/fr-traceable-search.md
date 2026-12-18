@@ -8,7 +8,7 @@ verification:
   - id: SCOPE
     scenario: Run two independent clients with colliding keys across two consumers and two domains each. No result, count or operation status crosses a grant.
   - id: LIMIT
-    scenario: Accept 2,000 code points and 20 results. Reject 2,001 code points, zero results and 21 results.
+    scenario: With defaults, accept 2,000 code points and 20 results and reject 2,001 code points, zero results and 21 results. With other configured limits the boundaries move with them. A zero or negative limit, or a default count above the maximum, stops YAKER from starting.
   - id: PROFILE
     scenario: Reject same-length vectors from another profile and wrong-length vectors from the right profile on ingestion and search. No incompatible comparison or publication occurs.
   - id: OUTAGE
@@ -17,7 +17,7 @@ verification:
 
 ## Requirement
 
-YAKER must return only authorized, current excerpts with enough information to locate them in the original revision, using the same contract for every consumer.
+YAKER must return only authorized, current excerpts with enough information to locate them in the original revision, using the same contract for every consumer. The operator sets the query length and result counts for each deployment.
 
 ## Rationale
 

@@ -23,7 +23,7 @@ The consumer has read access to one requested scope.
 
 ## Main Flow
 
-1. Send a nonblank query of at most 2,000 Unicode code points, choose text or semantic search and request 1 to 20 results (default five).
+1. Send a nonblank query within the operator's length limit (2,000 Unicode code points by default), choose text or semantic search and request results up to the operator's maximum (1 to 20 by default, five when unspecified).
 2. Receive ranked passages with the source key, revision, reference and one-based inclusive line range for each excerpt.
 3. Open the cited revision and check the excerpt against the original text.
 

@@ -23,7 +23,7 @@ The publisher has write permission in the target scope and knows the current rev
 
 ## Main Flow
 
-1. Submit a nonempty UTF-8 plain text or Markdown document, at most 1 MiB, with source key, revision and reference. Markdown is text; linked content is not fetched.
+1. Submit a nonempty UTF-8 plain text or Markdown document within the operator's size limit for its format (1 MiB by default), with source key, revision and reference. Markdown is text; linked content is not fetched.
 2. Receive an operation reference. Check whether it is pending, ready or failed, and which revision is visible.
 3. On readiness, readers can find the new revision by text and meaning.
 
