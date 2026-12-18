@@ -48,7 +48,6 @@ Start with [the handbook journey](proposed/journeys/jrn-find-evidence.md). It en
 
 ## Open Questions
 
-- Can all readers in a domain see the same documents? Who grants access and who may send text to an embedding endpoint?
 - Are the proposed size limits and quality thresholds useful? What retention period applies to withdrawn content, including backups?
 
 ## Product Acceptance
@@ -57,4 +56,4 @@ The owner should be able to walk through a correction, a forbidden lookup and a 
 
 ## Out of Scope
 
-Exclude answer generation, prompt formatting, consumer-specific connectors, crawling, PDF/OCR, per-document grants and full interfaces. Relationship traversal, structured queries, a graph database and a distributed platform need a demonstrated use case. This proposal neither selects a deployment nor authorizes delivery.
+Exclude answer generation, prompt formatting, consumer-specific connectors, crawling, PDF/OCR, per-document grants and full interfaces. Per-document access levels, such as private, application-wide or public, may come in a later change. A public level would let another consumer read a source, so it would change [the isolation rule](proposed/business-rules/br-isolation.md). Relationship traversal, structured queries, a graph database and a distributed platform need a demonstrated use case. This proposal neither selects a deployment nor authorizes delivery.

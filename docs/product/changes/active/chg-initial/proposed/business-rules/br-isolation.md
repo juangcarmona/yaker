@@ -11,6 +11,8 @@ uses-terms: [TERM-SCOPE]
 
 YAKER must derive the consumer from authenticated identity and check the domain and action before processing any request. Read permits search. Write permits publication, operation status and withdrawal. Deny everything else without revealing source existence, counts or excerpts.
 
+The operator configures which consumer may read or write each domain. A publisher decides what to submit, not who may read it.
+
 ## Rationale
 
 Guessing a source key or operation reference must not reveal another collection's contents.

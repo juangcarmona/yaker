@@ -18,3 +18,5 @@ The same retrieval service should serve a support tool and a different client wi
 ## Consequences
 
 Consumers own prompts and presentation. No Sentra component, provider SDK or gateway such as LiteLLM is required. Changing providers requires a compatibility check, not a consumer API change.
+
+The operator of each deployment chooses the embeddings endpoint and is responsible for the document and query text sent to it. On a home network that is the person who installs YAKER; in a company it is whoever operates that installation.
