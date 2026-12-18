@@ -12,6 +12,8 @@ Publishers push the bytes they are allowed to share. YAKER never follows a submi
 
 ```mermaid
 flowchart LR
+  accTitle: YAKER trust boundaries
+  accDescr: Publishers and readers use the YAKER API. YAKER verifies identity, keeps scoped state in private storage and sends approved text to the embeddings endpoint.
   P[Publisher] -->|Source, revision, reference or withdrawal| Y[YAKER]
   C[Search consumer] -->|Domain, query and mode| Y
   Y -->|Ranked excerpts and source locations| C

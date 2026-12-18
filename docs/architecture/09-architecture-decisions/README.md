@@ -6,4 +6,9 @@ description: Important architecture decisions and links to their records.
 
 # 9. Architecture decisions
 
-This directory is the canonical Architecture Decision Record collection for ArcShape documentation. Keep every ADR below this directory, normally as `ADR-NNNN-kebab-case-title.md` or in a stable project-defined subdirectory. Link every record from this README in alphabetical order by title, including its status and date; do not duplicate ADR bodies here or create a parallel `docs/adr/` collection.
+These records describe alternatives for owner review. Neither has been accepted.
+
+| Decision | Status | Date |
+| --- | --- | --- |
+| [Bind embeddings to an immutable index profile](ADR-0002-embedding-profiles.md) | Proposed | 2026-12-18 |
+| [Keep publication and retrieval in one service](ADR-0001-retrieval-boundary.md) | Proposed | 2026-12-18 |
