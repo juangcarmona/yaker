@@ -2,7 +2,7 @@
 id: CHG-INITIAL
 type: product-change
 title: 'Find and cite a current passage in a private collection'
-status: proposed
+status: approved
 base-revision: '0000000'
 operations:
   add:
