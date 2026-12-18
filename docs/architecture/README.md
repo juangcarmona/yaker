@@ -1,6 +1,6 @@
-# Architecture documentation
+# YAKER architecture proposal
 
-This directory contains the system's canonical architecture documentation in Markdown. It follows the twelve sections of [arc42](https://arc42.org/). Each section has one directory named `NN-slug`; its `README.md` is the canonical section document and any other Markdown files in that directory are supporting architecture material.
+This [arc42](https://arc42.org/) proposal describes how YAKER could serve the [initial product change](../product/changes/active/chg-initial/change.md). No engine exists yet. Start with the [comparison with Sentra](04-solution-strategy/README.md) and follow a [source through publication and withdrawal](06-runtime-view/README.md).
 
 ## Sections
 
@@ -17,4 +17,4 @@ This directory contains the system's canonical architecture documentation in Mar
 11. [Risks and technical debt](11-risks-and-technical-debt/README.md)
 12. [Glossary](12-glossary/README.md)
 
-Keep Markdown as the source of truth. Separate known implementation evidence from assumptions and open questions; do not treat an inferred decision as accepted.
+Product links point to proposed artifacts, not accepted citations. After human acceptance, replace the proposal links with verified baseline references. The architecture and product decisions are still open.
