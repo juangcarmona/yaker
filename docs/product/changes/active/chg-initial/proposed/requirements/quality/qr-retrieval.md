@@ -24,4 +24,4 @@ Freeze an English snapshot of the PDaC.dev and ProductShape documentation and 20
 
 Count a hit once per question when any of the first five passages contains a labelled range in the right revision. Count failures as misses. Report hits by mode and group, plus the share of all excerpts that match their source exactly. Require 100% traceability and zero unauthorized or withdrawn passages. If semantic search adds no hits on paraphrases, reconsider its cost rather than claiming a benefit. This small set tests the hypothesis, not general performance.
 
-The target languages are English and Spanish. An English trial says nothing about Spanish, which needs its own labelled questions and may need a different embedding profile. Whether a Spanish query should find an English passage is not decided.
+The target languages are English and Spanish. An English trial says nothing about Spanish, which needs its own labelled questions and may need a different embedding profile. Whether a Spanish query should find an English passage is an open question in the change.

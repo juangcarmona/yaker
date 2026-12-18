@@ -48,7 +48,7 @@ Start with [the handbook journey](proposed/journeys/jrn-find-evidence.md). It en
 
 ## Open Questions
 
-None.
+- Should a Spanish query find an English passage, and the reverse? The English trial does not depend on the answer.
 
 ## Product Acceptance
 
