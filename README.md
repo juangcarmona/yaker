@@ -4,7 +4,7 @@
 
 **Yet Another Knowledge Engine In Rust** is a proposal for a standalone search service. A publisher supplies a document. A reader searches by words or meaning and gets a passage, its source, revision and line range. The calling application decides how to present the evidence.
 
-There is no engine to run yet. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) stops at product and architecture review. The owner approved the first Product Change, `CHG-INITIAL`, with its three open questions still open. Nobody has applied it, so the accepted product model is empty.
+There is no engine to run yet. [Issue #1](https://github.com/juangcarmona/yaker/issues/1) stops at product and architecture review. The owner approved the first Product Change, `CHG-INITIAL`, and on 18 December 2026 answered its three open questions. The answers changed the approved text, so the owner needs to confirm the approval again. Nobody has applied it, so the accepted product model is empty.
 
 ## Review the proposal
 

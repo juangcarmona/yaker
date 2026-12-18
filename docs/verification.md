@@ -20,7 +20,7 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 | --- | --- |
 | `prodshape doctor`, `prodshape integration check`, `prodshape integration update --check` | Healthy configuration and OpenSpec integration. No managed integration drift. |
 | `prodshape validate` | Zero errors or warnings across **zero accepted artifacts**. |
-| `prodshape change validate CHG-INITIAL`, `prodshape change list` | One approved change, 16 additions, zero errors and one warning: `PRODUCT108`, because the approved change still lists its three open questions. The owner approved it as written. |
+| `prodshape change validate CHG-INITIAL`, `prodshape change list`, `prodshape change apply CHG-INITIAL --dry-run` | One approved change, 16 additions, zero errors and zero warnings. The owner's answers to the three open questions removed `PRODUCT108` and changed the approved text, which awaits the owner's confirmation. The dry run exited 0 and wrote nothing. |
 | `arcshape validate --links --citations` | 12 sections, no diagnostics. Zero canonical citations. Architecture links point to the proposal, not an accepted baseline. |
 | `arcshape site build --out <temporary-file>` | Rendered 12 sections and one diagram locally. After adding the diagram's accessible title, the renderer needed a browser. Set `PUPPETEER_EXECUTABLE_PATH` to installed Edge because bundled Chrome was absent. No publication. |
 | `openspec schema validate product-change` and `openspec schema validate product-recovery` | Both schemas valid. |
