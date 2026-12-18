@@ -31,6 +31,14 @@ The project text follows [write-like-human 0.1.2](../.agents/skills/write-like-h
 
 For future specifications, first inspect an accepted artifact with `prodshape inspect <ID>`. Generate the payload with `prodshape cite --id <ID> --digest <digest>` and an optional `--anchor` for a scenario. Follow the scope and placement rules in [the managed configuration](../openspec/config.yaml). Verify OpenSpec structure and citation coverage independently. Review stale citations even though the current policy treats them as warnings. Do not cite the proposed files as accepted facts.
 
+## OpenSpec intake rule
+
+[The OpenSpec configuration](../openspec/config.yaml) has one project-owned rule under `rules.proposal`. It tells an agent to gather a proposal's starting evidence with `prodshape context <ID>... --depth 1` and to read other model files only to resolve a named uncertainty. In a disposable copy with the proposed change applied, the projection for `UC-SEARCH` was 3,917 bytes against 16,146 bytes for the 16 model files.
+
+ProductShape's managed rule that asks for a read of the whole model stays. Removing it made `prodshape integration check` exit 1 with `PDaC rules missing for: proposal`, and `integration update` would restore it. The project rule therefore narrows that step by instruction and cannot enforce it. In the same copy it survived `integration check`, `integration update` and `doctor`, and the file grew from 8,740 to 9,542 characters. Whether agents follow it, and whether it lowers their reading cost, has not been measured. A lasting fix needs a change in ProductShape.
+
+The rule does nothing yet: `prodshape context` finds no artifacts while the accepted model is empty. ArcShape references are not part of this rule. The owner has not decided the stale-citation policy or who approves exemptions for `tasks.md`.
+
 ## Windows verification
 
 Unmodified `npm run verify` exited 1 here. Lighthouse 0.16.0 imports a resolved Windows drive path as an ESM URL (`ERR_UNSUPPORTED_ESM_URL_SCHEME`). Converting that path to a file URL exposed a second issue: `spawnSync npm ENOENT` because the Windows npm entry points are scripts. `npm run markdownlint` itself passed.
