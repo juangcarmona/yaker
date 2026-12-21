@@ -15,6 +15,13 @@ async fn main() -> ExitCode {
         tracing_subscriber::fmt().with_env_filter(filter).init();
     }
 
+    let telemetry = match tokio::task::spawn_blocking(yaker::telemetry::initialize).await {
+        Ok(Ok(telemetry)) => telemetry,
+        _ => {
+            tracing::error!("refusing to start: invalid OpenTelemetry configuration");
+            return ExitCode::from(2);
+        }
+    };
     let config = match yaker::config::Config::from_env() {
         Ok(config) => config,
         Err(err) => {
@@ -33,6 +40,9 @@ async fn main() -> ExitCode {
     stop_signal().await;
     tracing::info!("stopping");
     running.stop().await;
+    if let Some(telemetry) = telemetry {
+        let _ = tokio::task::spawn_blocking(move || telemetry.shutdown()).await;
+    }
     ExitCode::SUCCESS
 }
 
