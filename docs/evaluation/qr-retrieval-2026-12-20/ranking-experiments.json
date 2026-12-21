@@ -1,0 +1,642 @@
+{
+  "id": "QR-RETRIEVAL-2026-12-20",
+  "status": "exploratory; no changes to the engine ranking from these experiments",
+  "fusion": "Top 20 results per mode, reciprocal rank fusion with k=60, semantic weight 2, text weight 1; skip overlap in the separate diversity experiment when at least 70% of the smaller line range overlaps an already selected passage from the same source.",
+  "fusionAndDiversity": {
+    "sentra-markdown": [
+      {
+        "queryId": "MEANING-01",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-02",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-03",
+        "textRank": 4,
+        "semanticRank": 1,
+        "fusionRank": 1,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-04",
+        "textRank": 4,
+        "semanticRank": 2,
+        "fusionRank": 1,
+        "diverseRank": 2
+      },
+      {
+        "queryId": "MEANING-05",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-06",
+        "textRank": 13,
+        "semanticRank": 18,
+        "fusionRank": 7,
+        "diverseRank": 18
+      },
+      {
+        "queryId": "MEANING-07",
+        "textRank": null,
+        "semanticRank": 3,
+        "fusionRank": 10,
+        "diverseRank": 3
+      },
+      {
+        "queryId": "MEANING-08",
+        "textRank": null,
+        "semanticRank": 7,
+        "fusionRank": 10,
+        "diverseRank": 7
+      },
+      {
+        "queryId": "MEANING-09",
+        "textRank": 5,
+        "semanticRank": 2,
+        "fusionRank": 1,
+        "diverseRank": 2
+      },
+      {
+        "queryId": "MEANING-10",
+        "textRank": null,
+        "semanticRank": 10,
+        "fusionRank": 13,
+        "diverseRank": 10
+      }
+    ],
+    "medium-markdown": [
+      {
+        "queryId": "MEANING-01",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-02",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-03",
+        "textRank": 3,
+        "semanticRank": 1,
+        "fusionRank": 1,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-04",
+        "textRank": 3,
+        "semanticRank": 10,
+        "fusionRank": 4,
+        "diverseRank": 10
+      },
+      {
+        "queryId": "MEANING-05",
+        "textRank": null,
+        "semanticRank": 1,
+        "fusionRank": 2,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-06",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-07",
+        "textRank": null,
+        "semanticRank": 2,
+        "fusionRank": 5,
+        "diverseRank": 2
+      },
+      {
+        "queryId": "MEANING-08",
+        "textRank": null,
+        "semanticRank": 7,
+        "fusionRank": 10,
+        "diverseRank": 7
+      },
+      {
+        "queryId": "MEANING-09",
+        "textRank": null,
+        "semanticRank": 1,
+        "fusionRank": 2,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-10",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      }
+    ],
+    "default-markdown": [
+      {
+        "queryId": "MEANING-01",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-02",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-03",
+        "textRank": 3,
+        "semanticRank": 1,
+        "fusionRank": 1,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-04",
+        "textRank": 4,
+        "semanticRank": 4,
+        "fusionRank": 1,
+        "diverseRank": 4
+      },
+      {
+        "queryId": "MEANING-05",
+        "textRank": 20,
+        "semanticRank": null,
+        "fusionRank": 39,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-06",
+        "textRank": 4,
+        "semanticRank": 14,
+        "fusionRank": 5,
+        "diverseRank": 14
+      },
+      {
+        "queryId": "MEANING-07",
+        "textRank": null,
+        "semanticRank": 3,
+        "fusionRank": 4,
+        "diverseRank": 3
+      },
+      {
+        "queryId": "MEANING-08",
+        "textRank": null,
+        "semanticRank": 16,
+        "fusionRank": 16,
+        "diverseRank": 16
+      },
+      {
+        "queryId": "MEANING-09",
+        "textRank": null,
+        "semanticRank": 1,
+        "fusionRank": 1,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-10",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      }
+    ],
+    "small-markdown": [
+      {
+        "queryId": "MEANING-01",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-02",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-03",
+        "textRank": 6,
+        "semanticRank": 3,
+        "fusionRank": 1,
+        "diverseRank": 3
+      },
+      {
+        "queryId": "MEANING-04",
+        "textRank": 7,
+        "semanticRank": null,
+        "fusionRank": 24,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-05",
+        "textRank": 19,
+        "semanticRank": 1,
+        "fusionRank": 1,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-06",
+        "textRank": null,
+        "semanticRank": 1,
+        "fusionRank": 5,
+        "diverseRank": 1
+      },
+      {
+        "queryId": "MEANING-07",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-08",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-09",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-10",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      }
+    ],
+    "tiny-markdown": [
+      {
+        "queryId": "MEANING-01",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-02",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-03",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-04",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-05",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-06",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-07",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-08",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-09",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      },
+      {
+        "queryId": "MEANING-10",
+        "textRank": null,
+        "semanticRank": null,
+        "fusionRank": null,
+        "diverseRank": null
+      }
+    ]
+  },
+  "context": "Re-embed the stored passages after adding the source title and heading path; compare cosine similarity without changing the displayed text. The English model prefix test reuses the saved document vectors and changes the query input only.",
+  "contextAndQueryPrefix": {
+    "sentra-markdown": {
+      "original": {
+        "EXACT-01": 9,
+        "EXACT-02": 26,
+        "EXACT-03": 1,
+        "EXACT-04": 1,
+        "EXACT-05": 1,
+        "EXACT-06": 3,
+        "EXACT-07": 2,
+        "EXACT-08": 1,
+        "EXACT-09": 2,
+        "EXACT-10": 1,
+        "MEANING-01": 78,
+        "MEANING-02": null,
+        "MEANING-03": 1,
+        "MEANING-04": 2,
+        "MEANING-05": 26,
+        "MEANING-06": 18,
+        "MEANING-07": 3,
+        "MEANING-08": 7,
+        "MEANING-09": 2,
+        "MEANING-10": 10
+      },
+      "context": {
+        "EXACT-01": 9,
+        "EXACT-02": 30,
+        "EXACT-03": 1,
+        "EXACT-04": 3,
+        "EXACT-05": 2,
+        "EXACT-06": 3,
+        "EXACT-07": 2,
+        "EXACT-08": 1,
+        "EXACT-09": 1,
+        "EXACT-10": 1,
+        "MEANING-01": 114,
+        "MEANING-02": null,
+        "MEANING-03": 1,
+        "MEANING-04": 1,
+        "MEANING-05": 32,
+        "MEANING-06": 7,
+        "MEANING-07": 7,
+        "MEANING-08": 7,
+        "MEANING-09": 2,
+        "MEANING-10": 16
+      }
+    },
+    "medium-markdown": {
+      "original": {
+        "EXACT-01": 1,
+        "EXACT-02": 2,
+        "EXACT-03": 4,
+        "EXACT-04": 2,
+        "EXACT-05": 1,
+        "EXACT-06": 11,
+        "EXACT-07": 4,
+        "EXACT-08": 2,
+        "EXACT-09": null,
+        "EXACT-10": 5,
+        "MEANING-01": null,
+        "MEANING-02": null,
+        "MEANING-03": 1,
+        "MEANING-04": 10,
+        "MEANING-05": 1,
+        "MEANING-06": 32,
+        "MEANING-07": 2,
+        "MEANING-08": 7,
+        "MEANING-09": 1,
+        "MEANING-10": null
+      },
+      "context": {
+        "EXACT-01": 1,
+        "EXACT-02": 1,
+        "EXACT-03": 5,
+        "EXACT-04": 1,
+        "EXACT-05": 2,
+        "EXACT-06": 9,
+        "EXACT-07": 4,
+        "EXACT-08": 6,
+        "EXACT-09": null,
+        "EXACT-10": 1,
+        "MEANING-01": null,
+        "MEANING-02": null,
+        "MEANING-03": 1,
+        "MEANING-04": 6,
+        "MEANING-05": 1,
+        "MEANING-06": 5,
+        "MEANING-07": 3,
+        "MEANING-08": 6,
+        "MEANING-09": 1,
+        "MEANING-10": null
+      }
+    },
+    "sentra-english": {
+      "queryPrefix": {
+        "EXACT-01": 12,
+        "EXACT-02": 82,
+        "EXACT-03": 21,
+        "EXACT-04": 25,
+        "EXACT-05": 9,
+        "EXACT-06": 14,
+        "EXACT-07": 5,
+        "EXACT-08": 1,
+        "EXACT-09": 5,
+        "EXACT-10": 1,
+        "MEANING-01": 120,
+        "MEANING-02": null,
+        "MEANING-03": 1,
+        "MEANING-04": 8,
+        "MEANING-05": 12,
+        "MEANING-06": 11,
+        "MEANING-07": 5,
+        "MEANING-08": 3,
+        "MEANING-09": 5,
+        "MEANING-10": 40
+      }
+    },
+    "sentra-english-medium": {
+      "queryPrefix": {
+        "EXACT-01": 1,
+        "EXACT-02": 42,
+        "EXACT-03": 47,
+        "EXACT-04": 18,
+        "EXACT-05": 18,
+        "EXACT-06": 24,
+        "EXACT-07": 29,
+        "EXACT-08": 174,
+        "EXACT-09": null,
+        "EXACT-10": 1,
+        "MEANING-01": null,
+        "MEANING-02": null,
+        "MEANING-03": 5,
+        "MEANING-04": 13,
+        "MEANING-05": 1,
+        "MEANING-06": 11,
+        "MEANING-07": 5,
+        "MEANING-08": 4,
+        "MEANING-09": 1,
+        "MEANING-10": null
+      }
+    }
+  },
+  "reranker": {
+    "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+    "artifactRevision": "a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+    "runtime": "FastEmbed 0.10.0, CPU",
+    "method": "Merge 20 results from each search mode, deduplicate identical excerpts and order by cross-encoder score.",
+    "runs": {
+      "sentra-markdown": [
+        {
+          "queryId": "MEANING-01",
+          "candidateCount": 36,
+          "hitRank": null,
+          "rerankMs": 606.0
+        },
+        {
+          "queryId": "MEANING-02",
+          "candidateCount": 35,
+          "hitRank": null,
+          "rerankMs": 621.8
+        },
+        {
+          "queryId": "MEANING-03",
+          "candidateCount": 34,
+          "hitRank": 1,
+          "rerankMs": 656.5
+        },
+        {
+          "queryId": "MEANING-04",
+          "candidateCount": 29,
+          "hitRank": 1,
+          "rerankMs": 536.5
+        },
+        {
+          "queryId": "MEANING-05",
+          "candidateCount": 39,
+          "hitRank": null,
+          "rerankMs": 638.5
+        },
+        {
+          "queryId": "MEANING-06",
+          "candidateCount": 33,
+          "hitRank": 16,
+          "rerankMs": 554.1
+        },
+        {
+          "queryId": "MEANING-07",
+          "candidateCount": 33,
+          "hitRank": 2,
+          "rerankMs": 629.1
+        },
+        {
+          "queryId": "MEANING-08",
+          "candidateCount": 34,
+          "hitRank": 7,
+          "rerankMs": 567.7
+        },
+        {
+          "queryId": "MEANING-09",
+          "candidateCount": 38,
+          "hitRank": 1,
+          "rerankMs": 626.0
+        },
+        {
+          "queryId": "MEANING-10",
+          "candidateCount": 34,
+          "hitRank": 3,
+          "rerankMs": 550.8
+        }
+      ],
+      "medium-markdown": [
+        {
+          "queryId": "MEANING-01",
+          "candidateCount": 35,
+          "hitRank": null,
+          "rerankMs": 325.5
+        },
+        {
+          "queryId": "MEANING-02",
+          "candidateCount": 36,
+          "hitRank": null,
+          "rerankMs": 399.5
+        },
+        {
+          "queryId": "MEANING-03",
+          "candidateCount": 37,
+          "hitRank": 1,
+          "rerankMs": 359.5
+        },
+        {
+          "queryId": "MEANING-04",
+          "candidateCount": 32,
+          "hitRank": 1,
+          "rerankMs": 292.7
+        },
+        {
+          "queryId": "MEANING-05",
+          "candidateCount": 39,
+          "hitRank": 1,
+          "rerankMs": 302.5
+        },
+        {
+          "queryId": "MEANING-06",
+          "candidateCount": 34,
+          "hitRank": null,
+          "rerankMs": 289.9
+        },
+        {
+          "queryId": "MEANING-07",
+          "candidateCount": 37,
+          "hitRank": 1,
+          "rerankMs": 381.9
+        },
+        {
+          "queryId": "MEANING-08",
+          "candidateCount": 35,
+          "hitRank": 4,
+          "rerankMs": 284.8
+        },
+        {
+          "queryId": "MEANING-09",
+          "candidateCount": 39,
+          "hitRank": 1,
+          "rerankMs": 345.6
+        },
+        {
+          "queryId": "MEANING-10",
+          "candidateCount": 33,
+          "hitRank": null,
+          "rerankMs": 238.7
+        }
+      ]
+    }
+  }
+}
