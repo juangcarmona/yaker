@@ -109,6 +109,8 @@ The [local Documents pilot](../../integrations/domusmind-documents-pilot.md) use
 
 If the process has any restricted collections configured, it refuses to serve an existing database when the withdrawal journal is absent or contains an unreadable entry. A fresh database can initialize its journal. Uniform-only deployments keep their existing journal-reading behavior. The startup check cannot certify the completeness of a structurally valid journal. Operators still need to pair the backup with the current independent journal and confirm the environment and withdrawal evidence before reopening reads.
 
+A candidate can support restricted search while using the former withdrawal behavior. When publication admission is unknown, the application requires `Yaker-Withdrawal-Semantics: revision-retirement-v1` on the exact DELETE response. Qualify this header end to end through the private route. [Withdrawal and replay contract](README.md#withdraw-while-work-is-pending)
+
 ## Promotion through infra.homelab
 
 The synthetic environment from [infra.homelab #22](https://github.com/juangcarmona/infra.homelab/blob/7c7343c94e58ff4ebf79c225c96c8ad311bdcade/bastion/srv/services/yaker-dev/README.md) qualifies the development issuer and the legacy client flow. It uses Keycloak 26.8.3 on Bastion, the development realm, audience `yaker-dev`, identity claim `azp`, separate clients and domain `household-documents-dev`. A restricted pilot needs its own recorded deployment evidence.

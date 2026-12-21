@@ -133,16 +133,16 @@ def challenge(pilot, documents, work):
         env.update(YAKER_BIND="127.0.0.1:8084",
                    YAKER_DATABASE_URL=f"postgres://yaker:{password}@{address}/yaker")
 
-        def start_copy():
+        def start_copy(name):
             env_file.write_text("".join(f"{key}={value}\n" for key, value in env.items()))
             env_file.chmod(0o600)
-            docker("run", "-d", "--rm", "--name", candidate, "--network", "host", "--read-only",
+            docker("run", "-d", "--rm", "--name", name, "--network", "host", "--read-only",
                    "--env-file", str(env_file), "-v", f"{grants}:/etc/yaker/grants.toml:ro",
                    "-v", f"{volume}:/var/lib/yaker", app["Image"])
-            created.append(("container", candidate))
-            wait_ready(candidate, COPY_URL)
+            created.append(("container", name))
+            wait_ready(name, COPY_URL)
 
-        start_copy()
+        start_copy(candidate)
         reject_late_publication(COPY_URL)
         check_retirement_receipt(pilot, late, COPY_URL)
         for mode in ("text", "semantic"):
@@ -156,7 +156,7 @@ def challenge(pilot, documents, work):
             # Reserve an unused local port without a listener to make only the copy degraded.
             unavailable.bind(("127.0.0.1", 0))
             env["YAKER_EMBEDDINGS_BASE_URL"] = f"http://127.0.0.1:{unavailable.getsockname()[1]}/v1"
-            start_copy()
+            start_copy(f"{candidate}-degraded")
             check_copy(pilot, withdrawn, surviving, "text")
             url = f"{COPY_URL}v1/domains/{DOMAIN}/search/restricted"
             query = {"query": "preaviso 30 días", "mode": "semantic",
