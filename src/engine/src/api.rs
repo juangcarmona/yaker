@@ -418,10 +418,9 @@ struct WithdrawQuery {
         ("key" = String, Path, description = "Source key; may contain slashes"),
         ("expectedRevision" = String, Query, description = "Revision to withdraw")),
     security(("bearerAuth" = [])),
-    responses((status = 204, description = "Source withdrawn"),
+    responses((status = 204, description = "The exact revision is durably retired, even if it had not been published"),
         (status = 401, description = "Invalid or missing token", body = ErrorResponse),
         (status = 403, description = "Write grant required", body = ErrorResponse),
-        (status = 404, description = "Unknown source", body = ErrorResponse),
         (status = 409, description = "Conflicting revision", body = ErrorResponse),
         (status = 422, description = "Invalid source key or revision", body = ErrorResponse),
         (status = 503, description = "Service unavailable", body = ErrorResponse)))]

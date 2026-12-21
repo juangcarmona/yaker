@@ -16,9 +16,10 @@ pub struct Withdrawal {
     pub consumer: String,
     pub domain: String,
     pub source_key: String,
-    /// The source generation after the withdrawal; every revision published before it stays hidden.
-    pub generation: i64,
-    /// The revisions that were searchable or pending when the source was withdrawn.
+    /// Old generation fences are integers. An exact-only withdrawal has no generation fence.
+    #[serde(deserialize_with = "Deserialize::deserialize")]
+    pub generation: Option<i64>,
+    /// Each named revision remains retired even if the backup never recorded it.
     pub revisions: Vec<String>,
     pub withdrawn_at: DateTime<Utc>,
 }
@@ -104,7 +105,7 @@ mod tests {
             consumer: "support".to_string(),
             domain: "handbook".to_string(),
             source_key: key.to_string(),
-            generation: 1,
+            generation: Some(1),
             revisions: vec!["r1".to_string()],
             withdrawn_at: Utc::now(),
         }

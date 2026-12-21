@@ -336,6 +336,144 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
+async fn exact_retirement_fences_delayed_publication_even_after_restoring_empty_backup() {
+    let mut harness = Harness::new().await;
+    std::fs::write(harness.dir.join("grants.toml"), GRANTS).unwrap();
+    let service = harness.start().await;
+    service.stop().await;
+    let backup = harness.backup().await;
+
+    let service = harness.start().await;
+    let key = "menu-publicacion-retrasada";
+    let revision = "r1";
+    let text = "Menú sintético. El viernes hay garbanzos con arroz.";
+
+    assert_eq!(
+        service.withdraw("stranger", key, revision).await.status,
+        StatusCode::FORBIDDEN
+    );
+    for _ in 0..2 {
+        assert_eq!(
+            service.withdraw("writer-a", key, revision).await.status,
+            StatusCode::NO_CONTENT
+        );
+    }
+    let journal = harness.dir.join("withdrawals.jsonl");
+    assert_eq!(
+        std::fs::read_to_string(&journal).unwrap().lines().count(),
+        1
+    );
+    let late = service.publish("writer-a", key, revision, text, None).await;
+    assert_eq!(late.status, StatusCode::CONFLICT);
+    assert_eq!(late.code(), "revision_reused");
+
+    // An exact retirement cannot cross domains or consumers.
+    publish_fixture(
+        &service,
+        "writer-a",
+        "archive",
+        &json!({
+            "sourceKey": key, "revision": revision, "text": text, "reference": "synthetic:archive"
+        }),
+        None,
+    )
+    .await;
+    let other = service
+        .publish_and_settle("writer-b", key, revision, text, None)
+        .await;
+    assert_eq!(other["activeRevision"], revision);
+
+    let new = service
+        .publish_and_settle("writer-a", key, "r2", text, None)
+        .await;
+    assert_eq!(new["activeRevision"], "r2");
+    let obsolete = service
+        .withdraw("writer-a", key, "unrelated-revision")
+        .await;
+    assert_eq!(obsolete.status, StatusCode::CONFLICT);
+    assert_eq!(obsolete.code(), "revision_mismatch");
+    assert_eq!(
+        service.withdraw("writer-a", key, revision).await.status,
+        StatusCode::NO_CONTENT
+    );
+    let allowed = restricted_search(
+        &service,
+        &json!({
+            "query": "garbanzos", "mode": "text",
+            "sourceRevisions": [{"sourceKey": key, "revision": "r2"}]
+        }),
+    )
+    .await;
+    assert_eq!(allowed.body["results"][0]["revision"], "r2");
+
+    // If publication wins the source lock, the withdrawal also fences its queued work.
+    let queued_key = "menu-publicacion-encolada";
+    harness.fake.hold(true);
+    let queued = service
+        .publish("writer-a", queued_key, revision, text, None)
+        .await;
+    assert_eq!(queued.status, StatusCode::ACCEPTED);
+    assert_eq!(
+        service
+            .withdraw("writer-a", queued_key, revision)
+            .await
+            .status,
+        StatusCode::NO_CONTENT
+    );
+    harness.fake.hold(false);
+    let cancelled = service
+        .settle("writer-a", queued.body["id"].as_str().unwrap())
+        .await;
+    assert_eq!(cancelled["failure"]["code"], "withdrawn");
+    service.stop().await;
+
+    // This copy has no scopes, source rows, revisions, jobs, or retirement records.
+    harness.use_database(&backup);
+    let service = harness.start().await;
+    for key in [key, queued_key] {
+        let late = service.publish("writer-a", key, revision, text, None).await;
+        assert_eq!(late.status, StatusCode::CONFLICT);
+        assert_eq!(late.code(), "revision_reused");
+        assert_eq!(
+            service.withdraw("writer-a", key, revision).await.status,
+            StatusCode::NO_CONTENT
+        );
+        for mode in ["text", "semantic"] {
+            let response = restricted_search(
+                &service,
+                &json!({
+                    "query": "garbanzos", "mode": mode,
+                    "sourceRevisions": [{"sourceKey": key, "revision": revision}]
+                }),
+            )
+            .await;
+            assert_eq!(response.status, StatusCode::OK);
+            assert_eq!(response.body, json!({"results":[]}));
+        }
+    }
+
+    // Replaying the same journal twice must not fence another revision.
+    let fresh = service
+        .publish_and_settle("writer-a", key, "r2", text, None)
+        .await;
+    assert_eq!(fresh["activeRevision"], "r2");
+    service.stop().await;
+    let service = harness.start().await;
+    let current = restricted_search(
+        &service,
+        &json!({
+            "query": "garbanzos", "mode": "semantic",
+            "sourceRevisions": [{"sourceKey": key, "revision": "r2"}]
+        }),
+    )
+    .await;
+    assert_eq!(current.body["results"][0]["revision"], "r2");
+    service.stop().await;
+    harness.finish().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "opt-in latency measurement; set DATABASE_URL and run with --release --ignored --nocapture"]
 async fn measure_restricted_search_latency() {
     const SAMPLES: usize = 60;

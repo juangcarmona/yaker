@@ -9,6 +9,7 @@ import socket
 import subprocess
 from tempfile import TemporaryDirectory
 import time
+from uuid import uuid4
 
 from qualify import BASE, DOMAIN, Pilot, check_citation, pair, request, require
 
@@ -70,6 +71,21 @@ def challenge(pilot, documents, work):
         check_citation(hit, withdrawn)
     backup = docker("exec", POSTGRES, "pg_dump", "-U", "yaker", "-Fc", "yaker")
     require(pilot.withdraw(withdrawn)[0] == 204, "invoice withdrawal failed")
+    late = {"sourceKey": f"document-{uuid4()}", "revision": "publication-1"}
+    for _ in range(2):
+        require(pilot.withdraw(late)[0] == 204, "withdrawal before publication failed")
+
+    def reject_late_publication(base):
+        status, body = request(f"{base}v1/domains/{DOMAIN}/sources/{late['sourceKey']}", "PUT", {
+            "revision": late["revision"],
+            "expectedRevision": None,
+            "mediaType": "text/plain",
+            "text": "Aviso sintético cuya publicación llegó después de la retirada.",
+        }, pilot.tokens["Publisher"])
+        require(status == 409 and body["error"]["code"] == "revision_reused",
+                f"late publication returned {status} instead of revision_reused")
+
+    reject_late_publication(BASE)
 
     suffix = secrets.token_hex(5)
     database = f"{PROJECT}-restore-pg-{suffix}"
@@ -121,6 +137,7 @@ def challenge(pilot, documents, work):
             wait_ready(candidate, COPY_URL)
 
         start_copy()
+        reject_late_publication(COPY_URL)
         for mode in ("text", "semantic"):
             check_copy(pilot, withdrawn, surviving, mode)
         logs = subprocess.run(("docker", "logs", candidate), capture_output=True, check=True)
@@ -144,7 +161,8 @@ def challenge(pilot, documents, work):
             require(request(url, "POST", query, pilot.tokens["Reader"]) == (200, {"results": []}),
                     "empty semantic scope did not survive the outage")
         require(request(BASE + "health/ready")[0] == 200, "the pilot did not remain available")
-        print("Restored invoice stayed withdrawn in both modes. Text and empty scope survived model loss; semantic returned 503.")
+        print("Late publication returned 409 before and after restore. The invoice stayed withdrawn in both modes.")
+        print("Text and empty scope survived model loss; semantic returned 503.")
     finally:
         for kind, name in reversed(created):
             subprocess.run(
