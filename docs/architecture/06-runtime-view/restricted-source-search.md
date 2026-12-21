@@ -29,7 +29,7 @@ DomusMind verifies the member, permission for the document and its source, and c
 | --- | --- |
 | Valid service token, collection grant, and allowed current revision | `200` with the usual `results` array |
 | Invalid/missing token, or service outside the applicable grants | `401` or `403` before scope or content processing |
-| Missing, null, malformed, or more than 256 pairs | `422 invalid_source_scope` |
+| Missing, null, malformed, ambiguous scope fields, or more than 256 pairs | `422 invalid_source_scope` |
 | Explicit empty array and otherwise valid request | `200 {"results":[]}` without a database lookup or embedding request |
 | Individually valid pairs that are stale, withdrawn, unknown, or only exist in another collection | No results attributable to those pairs |
 | Entire serialized request over 64 KiB | `413 source_too_large` in the candidate server |
@@ -102,6 +102,12 @@ The [measured samples summary](../../../src/engine/tests/fixtures/restricted-sea
 | 5,000 | 256 | 26.045 | 74.399 |
 
 The 256-pair payload was about 11 KiB using short identifiers. At 500 sources, wide semantic scope costs more than uniform retrieval on the same passages. The runs measure little about live model cost or relevance in Spanish. The labelled pilot needs realistic query selectivity, passage lengths, realistic permission-set sizes, and cold and concurrent runs with the selected model and ingress.
+
+## Isolated candidate on Bastion
+
+The [local Documents pilot](../../integrations/domusmind-documents-pilot.md) uses a dedicated loopback listener, identity realm, database and journal. Its six labelled synthetic Spanish questions exercised the actual local BGE-M3 route and exact revision citations. The container challenge restored a database from before an invoice withdrawal, replayed the current journal and verified both modes with a surviving control. A second start of the restored copy with an unavailable embeddings route demonstrated independent text retrieval and an explicit semantic failure.
+
+If the process has any restricted collections configured, it refuses to serve an existing database when the withdrawal journal is absent or contains an unreadable entry. A fresh database can initialize its journal. Uniform-only deployments keep their existing journal-reading behavior. The startup check cannot certify the completeness of a structurally valid journal. Operators still need to pair the backup with the current independent journal and confirm the environment and withdrawal evidence before reopening reads.
 
 ## Promotion through infra.homelab
 

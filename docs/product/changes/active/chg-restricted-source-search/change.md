@@ -83,6 +83,10 @@ In a restricted collection, missing scope is denied, empty scope returns no matc
 
 The pilot requires a shared contract with its source application and evidence from the target identity environment. After restoring a backup taken before withdrawal, verify that the withdrawn revision cannot be retrieved by either search mode and that the application denies the original when a human grant has been revoked.
 
+## Qualification Evidence
+
+The [isolated Documents pilot](../../../../integrations/domusmind-documents-pilot.md) exercised the candidate with separate service credentials, synthetic Spanish text and a real local embedding route. It verified revision citations, replacement, withdrawal, restore and text search during a model outage. The scope budgets, human authorization journey and household rollout still need product review and target-environment evidence.
+
 ## Out of Scope
 
 End-user accounts, shared cross-consumer collections, ownership of originals, grant administration for external applications and new search modes.
