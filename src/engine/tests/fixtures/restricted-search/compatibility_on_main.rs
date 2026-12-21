@@ -1,4 +1,6 @@
 mod support;
+#[path = "fixtures/restricted-search/wire_contract.rs"]
+mod wire_contract;
 
 use reqwest::StatusCode;
 use serde_json::json;
@@ -17,7 +19,6 @@ async fn old_wire_contract_and_unrecognized_route() {
             None,
         )
         .await;
-    let http = reqwest::Client::new();
     for mode in ["text", "semantic"] {
         let wire = json!({"query":"martes lentejas","mode":mode,"limit":1});
         let reply = service.search_body(Some("reader-a"), &wire).await;
@@ -27,15 +28,8 @@ async fn old_wire_contract_and_unrecognized_route() {
         restricted["sourceRevisions"] = json!([]);
         let legacy = service.search_body(Some("reader-a"), &restricted).await;
         assert_eq!(legacy.body, reply.body);
-        let unknown = http
-            .post(service.url("/v1/domains/docs/search/restricted"))
-            .bearer_auth(harness.signer.token("reader-a"))
-            .json(&restricted)
-            .send()
-            .await
-            .unwrap();
-        assert_eq!(unknown.status(), StatusCode::NOT_FOUND);
     }
+    wire_contract::verify(&harness, &service, "baseline", &[]).await;
     service.stop().await;
     harness.finish().await;
 }

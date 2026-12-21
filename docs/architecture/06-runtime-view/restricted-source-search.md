@@ -32,14 +32,14 @@ DomusMind verifies the member, permission for the document and its source, and c
 | Missing, null, malformed, or more than 256 pairs | `422 invalid_source_scope` |
 | Explicit empty array and otherwise valid request | `200 {"results":[]}` without a database lookup or embedding request |
 | Individually valid pairs that are stale, withdrawn, unknown, or only exist in another collection | No results attributable to those pairs |
-| Entire serialized request over 64 KiB | `413` |
+| Entire serialized request over 64 KiB | `413 source_too_large` in the candidate server |
 | Nonempty semantic request cannot use the active embedding profile | Existing semantic error, with explicit text search available to the caller |
 
 The experiment counts supplied entries before collapsing duplicate pairs. The 64 KiB body budget and pair count are independent. Keys can occupy up to 512 UTF-8 bytes and revisions up to 128. Existing query and result limits still apply. The test values are candidates for the shared contract. A caller exceeding either budget reports the limit to its application. Splitting a scope across multiple requests needs a separate contract for comparable ranking and partial failures.
 
 Yaker binds the pair arrays to PostgreSQL. Within the requested collection, the query materializes eligible revision IDs by matching each pair against the active ready revision of that source. Both text ranking and exact vector-distance ranking join to those IDs before sorting and applying the result limit. Text continues to use the current lexemes and identifier scores. Semantic search rechecks the active generation in the same read snapshot as candidate retrieval. The materialized relation covers eligibility, while PostgreSQL can choose which indexes and scans to use to produce the result. [PostgreSQL 17 CTE evaluation](https://www.postgresql.org/docs/17/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION)
 
-A hit still contains `text`, `sourceKey`, `revision`, `reference`, `startLine` and `endLine`. Lines are one-based and inclusive in the text sent to Yaker. DomusMind supplies an opaque reference and resolves it to the original page or section through its revision metadata. It revalidates the member's current rights and revision before showing excerpts or allowing downloads. DomusMind owns PDF bytes, their extraction, human ACLs and the independently authorized download. Yaker accepts UTF-8 text or Markdown and indexes the derived text.
+A hit still contains `text`, `sourceKey`, `revision`, `reference`, `startLine` and `endLine`. Lines are one-based and inclusive in the text sent to Yaker. DomusMind supplies an opaque reference and resolves the source key, revision and line range against its own map for the exact published text. The fixture uses LF and a locator without page data. It revalidates the member's current rights and revision before showing excerpts or allowing downloads. DomusMind owns PDF bytes, their extraction, human ACLs and the independently authorized download. Yaker accepts UTF-8 text or Markdown and indexes the derived text.
 
 ## Qualification
 
@@ -52,7 +52,37 @@ cargo test --locked -- --include-ignored --skip measure_restricted_search_latenc
 cargo test --locked --release --test restricted_search measure_restricted_search_latency -- --ignored --nocapture
 ```
 
-The [compatibility probe](../../../src/engine/tests/fixtures/restricted-search/compatibility_on_main.rs) ran against the exact #5 source. To reproduce it, copy the probe into `src/engine/tests/compatibility_fixture.rs` of an isolated #5 checkout and run `cargo test --locked --test compatibility_fixture` against the disposable server. Both modes accept the #425 body. The #5 server ignores an extra empty scope on the legacy route and returns 404 on the candidate restricted route.
+### Versioned HTTP evidence
+
+[HTTP contract fixture v1](../../../src/engine/tests/fixtures/restricted-search/http-contract.v1.json) captures the candidate request and response for both modes, empty and invalid scopes, the ordinary route on a restricted collection and the dedicated route on #5. It records exact JSON and HTTP status. Send the fixture's `requestId` in `X-Request-Id` to make the error envelope reproducible. `repeatSourceRevision` expands the request's single pair to the stated number of entries. `padBodyToBytes` adds trailing ASCII spaces to the serialized JSON up to the stated size. These fields are fixture instructions. The request body contains only the expansion result.
+
+The fixture follows the DomusMind candidate at local revision `dc174a89e04c6fd9ceed7cfe40759944376dab31` and its [handoff on #6](https://github.com/juangcarmona/yaker/issues/6#issuecomment-7923525245). Both use a dedicated route, exact revisions and a reference resolved by DomusMind. The wire tests also record these details for agreement.
+
+- The candidate uses `source_too_large` for the HTTP 413 search error because the body reader is shared with publication. The fixture preserves that observed code while the teams agree on the error vocabulary.
+- Yaker accepts a nullable `reference` and treats any supplied printable reference of up to 2,048 UTF-8 bytes as opaque. The exact publication digest includes a supplied reference. Changing only that value while reusing the revision returns `409 revision_reused`. A changed citation map also requires a new revision in DomusMind even when the Yaker payload would otherwise be identical. DomusMind presents evidence only when its own map resolves the returned pair and line range under current permission.
+- The restricted endpoint enforces both the pair count and the byte size of the serialized request. At 65,536 bytes a valid empty scope succeeds, and at 65,537 it receives 413. With the .NET web serializer and the same short Spanish query, 256 UUID-based pairs used 31,830 bytes. With maximum-length identifiers, 256 ASCII pairs used 171,862 bytes and 97 fit. The Unicode case used 499,542 bytes for 256 pairs and 33 fit because the .NET serializer escaped those characters by default. The probe sends the largest request that fits each sample and checks HTTP 413 at the next pair when the byte limit binds. These are isolated samples. DomusMind should size its serialized request when applying the agreed limits.
+
+The [Rust fixture runner](../../../src/engine/tests/fixtures/restricted-search/wire_contract.rs) exercises all 16 candidate cases and repeats the two allowed cases after journal replay. The [.NET probe](../../../src/engine/tests/fixtures/restricted-search/ContractProbe.cs) uses the DomusMind passage shape and the web JSON serializer to send requests to the same loopback service. It verifies the 16 candidate responses and the two 404 responses from the historical server. This evidence covers synthetic service tokens and embeddings. The actual DomusMind permissions, page map, in-flight revocation and target identity still require integration qualification.
+
+Use a disposable PostgreSQL with pgvector and set `DATABASE_URL` first. The .NET probe needs SDK 10. Run from the Yaker worktree.
+
+```bash
+fixtures=src/engine/tests/fixtures/restricted-search
+dotnet build "$fixtures/ContractProbe.cs" --output "$PWD/target/contract-dotnet" --nologo
+export YAKER_CONTRACT_DOTNET="$PWD/target/contract-dotnet/ContractProbe.dll"
+cargo test --locked --test restricted_search restricted_search_filters_before_top_one_and_survives_restore -- --ignored --nocapture
+
+baseline=$(mktemp -d)
+git archive b64b7c78aeaf868ea4b87c2a16414c796b27b6e0 Cargo.toml Cargo.lock src/engine |
+  tar -xf - -C "$baseline"
+tests="$baseline/src/engine/tests"
+mkdir -p "$tests/fixtures/restricted-search"
+cp "$fixtures/compatibility_on_main.rs" "$tests/compatibility_fixture.rs"
+cp "$fixtures/http-contract.v1.json" "$fixtures/wire_contract.rs" "$tests/fixtures/restricted-search/"
+cargo test --locked --manifest-path "$baseline/Cargo.toml" --test compatibility_fixture -- --nocapture
+```
+
+The [historical compatibility probe](../../../src/engine/tests/fixtures/restricted-search/compatibility_on_main.rs) also checks that #5 accepts the ordinary #425 request in both modes and treats the additional field on that route as unknown. The qualified restricted client uses the dedicated route for all requests.
 
 ### Latency
 

@@ -1,6 +1,8 @@
 //! Candidate contract qualification against an isolated PostgreSQL with pgvector.
 
 mod support;
+#[path = "fixtures/restricted-search/wire_contract.rs"]
+mod wire_contract;
 
 use std::time::{Duration, Instant};
 
@@ -27,13 +29,7 @@ async fn publish_fixture(
             Some(client),
             Method::PUT,
             &format!("/v1/domains/{domain}/sources/{source_key}"),
-            Some(&json!({
-                "revision": document["revision"],
-                "text": document["text"],
-                "reference": document["reference"],
-                "expectedRevision": expected,
-                "mediaType": "text/plain"
-            })),
+            Some(&publication(document, expected)),
         )
         .await;
     assert_eq!(reply.status, StatusCode::ACCEPTED, "{}", reply.body);
@@ -53,6 +49,16 @@ async fn publish_fixture(
             _ => panic!("operation did not become ready: {}", reply.body),
         }
     }
+}
+
+fn publication(document: &Value, expected: Option<&str>) -> Value {
+    json!({
+        "revision": document["revision"],
+        "text": document["text"],
+        "reference": document["reference"],
+        "expectedRevision": expected,
+        "mediaType": "text/plain"
+    })
 }
 
 fn pair(document: &Value) -> Value {
@@ -83,7 +89,8 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
     let withdrawn = &fixture["withdrawn"];
     let query = fixture["query"].as_str().unwrap();
     publish_fixture(&service, "writer-a", "docs", &fixture["superseded"], None).await;
-    publish_fixture(&service, "writer-a", "docs", allowed, Some("r1")).await;
+    let previous = fixture["superseded"]["revision"].as_str().unwrap();
+    publish_fixture(&service, "writer-a", "docs", allowed, Some(previous)).await;
     publish_fixture(&service, "writer-a", "docs", &fixture["excluded"], None).await;
     publish_fixture(&service, "writer-a", "docs", withdrawn, None).await;
     publish_fixture(
@@ -138,7 +145,25 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
     let current = pair(allowed);
     let stale = pair(&fixture["superseded"]);
     let retired = pair(withdrawn);
-    let foreign_pair = json!({ "sourceKey": "menu/enero", "revision": "r3" });
+    let foreign_pair =
+        json!({ "sourceKey": allowed["sourceKey"], "revision": withdrawn["revision"] });
+    let wrong_key = json!({ "sourceKey": withdrawn["sourceKey"], "revision": allowed["revision"] });
+
+    let mut changed_locator = publication(allowed, Some(previous));
+    changed_locator["reference"] = json!("domusmind:document/other/publication-2");
+    let conflict = service
+        .request(
+            Some("writer-a"),
+            Method::PUT,
+            &format!(
+                "/v1/domains/docs/sources/{}",
+                allowed["sourceKey"].as_str().unwrap()
+            ),
+            Some(&changed_locator),
+        )
+        .await;
+    assert_eq!(conflict.status, StatusCode::CONFLICT);
+    assert_eq!(conflict.code(), "revision_reused");
 
     assert_eq!(
         service
@@ -179,7 +204,7 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
         // combine into a permitted pair. Even the current revision cannot appear.
         let stale_only = json!({
             "query": query, "mode": mode, "limit": 5,
-            "sourceRevisions": [stale, retired, foreign_pair, {"sourceKey":"menu/retirado","revision":"r2"}]
+            "sourceRevisions": [stale, retired, foreign_pair, wrong_key]
         });
         let reply = restricted_search(&service, &stale_only).await;
         assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
@@ -229,40 +254,8 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
         );
     }
 
-    let before = harness.fake.calls();
-    for mode in ["text", "semantic"] {
-        let absent = restricted_search(&service, &json!({"query":query,"mode":mode})).await;
-        assert_eq!(absent.status, StatusCode::UNPROCESSABLE_ENTITY);
-        assert_eq!(absent.code(), "invalid_source_scope");
-        let empty = restricted_search(
-            &service,
-            &json!({"query":query,"mode":mode,"sourceRevisions":[]}),
-        )
-        .await;
-        assert_eq!(empty.status, StatusCode::OK);
-        assert_eq!(empty.body, json!({"results":[]}));
-        for scope in [
-            Value::Null,
-            json!([{"sourceKey": "menu/enero"}]),
-            json!([{"sourceKey": "menu/enero", "revision": "r2", "domain": "archive"}]),
-            json!([{"sourceKey": " ", "revision": "r2"}]),
-            json!(vec![current.clone(); 257]),
-        ] {
-            let invalid = restricted_search(
-                &service,
-                &json!({"query":query,"mode":mode,"sourceRevisions":scope}),
-            )
-            .await;
-            assert_eq!(invalid.status, StatusCode::UNPROCESSABLE_ENTITY);
-            assert_eq!(invalid.code(), "invalid_source_scope");
-        }
-        let oversized = restricted_search(&service, &json!({
-            "query": query, "mode": mode,
-            "sourceRevisions": vec![json!({"sourceKey": "ñ".repeat(256), "revision": "r2"}); 256]
-        })).await;
-        assert_eq!(oversized.status, StatusCode::PAYLOAD_TOO_LARGE);
-    }
-    assert_eq!(harness.fake.calls(), before);
+    publish_fixture(&service, "writer-a", "docs", &fixture["uncited"], None).await;
+    wire_contract::verify(&harness, &service, "candidate", &[]).await;
 
     harness.fake.set_mode(Mode::Down);
     for (mode, status) in [
@@ -290,19 +283,13 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
     assert!(active_before_replay);
     db.close().await.unwrap();
     let restored = harness.start().await;
-    for mode in ["text", "semantic"] {
-        let response = restricted_search(
-            &restored,
-            &json!({
-                "query": query, "mode": mode, "sourceRevisions": [retired, current]
-            }),
-        )
-        .await;
-        assert_eq!(response.status, StatusCode::OK, "{}", response.body);
-        let results = response.body["results"].as_array().unwrap();
-        assert_eq!(results.len(), 1);
-        assert_eq!(results[0]["reference"], allowed["reference"]);
-    }
+    wire_contract::verify(
+        &harness,
+        &restored,
+        "candidate",
+        &["allowed-text", "allowed-semantic"],
+    )
+    .await;
     restored.stop().await;
     harness.finish().await;
 }

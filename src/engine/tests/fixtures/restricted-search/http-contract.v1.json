@@ -1,0 +1,530 @@
+{
+  "fixtureVersion": 1,
+  "requestId": "yaker-restricted-fixture-v1",
+  "baselineRevision": "b64b7c78aeaf868ea4b87c2a16414c796b27b6e0",
+  "candidateBaseRevision": "f7bca7f55c8718fe20a29878e4ffbaca702436a2",
+  "cases": [
+    {
+      "id": "allowed-text",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            },
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-1"
+            },
+            {
+              "sourceKey": "menu/retirado",
+              "revision": "r3"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "text": "Menú de enero\nEl martes hay lentejas guisadas.",
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2",
+              "reference": "domusmind:document/8390b126-1ee3-49db-b179-68714c6db2f2/publication-2",
+              "startLine": 1,
+              "endLine": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empty-text",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": []
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "allowed-semantic",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            },
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-1"
+            },
+            {
+              "sourceKey": "menu/retirado",
+              "revision": "r3"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "text": "Menú de enero\nEl martes hay lentejas guisadas.",
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2",
+              "reference": "domusmind:document/8390b126-1ee3-49db-b179-68714c6db2f2/publication-2",
+              "startLine": 1,
+              "endLine": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "empty-semantic",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": []
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "scope-absent",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scope-null",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": null
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scope-not-array",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": {
+            "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+            "revision": "publication-2"
+          }
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "missing-revision",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scope-entry-with-domain",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2",
+              "domain": "archive"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scope-entry-blank-key",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": " ",
+              "revision": "publication-2"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "scope-at-pair-limit",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            }
+          ]
+        },
+        "repeatSourceRevision": 256
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "text": "Menú de enero\nEl martes hay lentejas guisadas.",
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2",
+              "reference": "domusmind:document/8390b126-1ee3-49db-b179-68714c6db2f2/publication-2",
+              "startLine": 1,
+              "endLine": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scope-too-many-pairs",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            }
+          ]
+        },
+        "repeatSourceRevision": 257
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "invalid_source_scope",
+            "message": "Send sourceRevisions as an array of up to 256 exact source keys and revisions.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "body-at-byte-limit",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": []
+        },
+        "padBodyToBytes": 65536
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "body-over-byte-limit",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": []
+        },
+        "padBodyToBytes": 65537
+      },
+      "expected": {
+        "status": 413,
+        "body": {
+          "error": {
+            "code": "source_too_large",
+            "message": "The request body is larger than YAKER accepts.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-route-denied",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1
+        }
+      },
+      "expected": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "forbidden",
+            "message": "This client may not read domain docs.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "reference-may-be-null",
+      "server": "candidate",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-aa41ace2-f1da-48fd-abe9-785bb9a65983",
+              "revision": "publication-1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "text": "Menú de febrero. El martes hay lentejas.",
+              "sourceKey": "document-aa41ace2-f1da-48fd-abe9-785bb9a65983",
+              "revision": "publication-1",
+              "reference": null,
+              "startLine": 1,
+              "endLine": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "old-server-text",
+      "server": "baseline",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "text",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Nothing exists at this address.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "old-server-semantic",
+      "server": "baseline",
+      "request": {
+        "method": "POST",
+        "path": "/v1/domains/docs/search/restricted",
+        "body": {
+          "query": "menu-enero-07 martes lentejas",
+          "mode": "semantic",
+          "limit": 1,
+          "sourceRevisions": [
+            {
+              "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+              "revision": "publication-2"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "not_found",
+            "message": "Nothing exists at this address.",
+            "retryable": false,
+            "requestId": "yaker-restricted-fixture-v1"
+          }
+        }
+      }
+    }
+  ]
+}

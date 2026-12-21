@@ -1,10 +1,10 @@
 {
   "query": "menu-enero-07 martes lentejas",
   "allowed": {
-    "sourceKey": "menu/enero",
-    "revision": "r2",
+    "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+    "revision": "publication-2",
     "text": "Menú de enero\nEl martes hay lentejas guisadas.",
-    "reference": "domusmind:documento/menu-enero/r2/p1"
+    "reference": "domusmind:document/8390b126-1ee3-49db-b179-68714c6db2f2/publication-2"
   },
   "excluded": {
     "sourceKey": "menu/privado",
@@ -19,21 +19,27 @@
     "reference": "domusmind:documento/menu-retirado/r3/p1"
   },
   "superseded": {
-    "sourceKey": "menu/enero",
-    "revision": "r1",
+    "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+    "revision": "publication-1",
     "text": "El martes hay lentejas. Edición anterior.",
-    "reference": "domusmind:documento/menu-enero/r1/p1"
+    "reference": "domusmind:document/8390b126-1ee3-49db-b179-68714c6db2f2/publication-1"
   },
   "otherConsumer": {
-    "sourceKey": "menu/enero",
-    "revision": "r2",
+    "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+    "revision": "publication-2",
     "text": "menu-enero-07 martes lentejas. Otra entidad.",
     "reference": "synthetic:otro-consumidor"
   },
   "otherDomain": {
-    "sourceKey": "menu/enero",
-    "revision": "r2",
+    "sourceKey": "document-8390b126-1ee3-49db-b179-68714c6db2f2",
+    "revision": "publication-2",
     "text": "menu-enero-07 martes lentejas. Otro dominio.",
     "reference": "synthetic:otro-dominio"
+  },
+  "uncited": {
+    "sourceKey": "document-aa41ace2-f1da-48fd-abe9-785bb9a65983",
+    "revision": "publication-1",
+    "text": "Menú de febrero. El martes hay lentejas.",
+    "reference": null
   }
 }
