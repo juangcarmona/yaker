@@ -519,9 +519,9 @@ async fn search_collection(
         _ => limits.max_query_chars * 4 * JSON_ESCAPE_FACTOR + BODY_SLACK,
     };
     let bytes = read_body(body, body_limit).await?;
-    let mut body = json_object(&bytes)?;
+    let body = json_object(&bytes)?;
     let allowed = match action {
-        Action::SearchRestricted => Some(source_revisions(&mut body)?),
+        Action::SearchRestricted => Some(source_revisions(&bytes)?),
         _ => None,
     };
 
@@ -587,7 +587,13 @@ async fn search_collection(
     Ok(Json(json!({ "results": results })).into_response())
 }
 
-fn source_revisions(body: &mut Map<String, Value>) -> Result<Vec<SourceRevision>, ApiError> {
+fn source_revisions(bytes: &[u8]) -> Result<Vec<SourceRevision>, ApiError> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct ScopeBody {
+        source_revisions: Vec<SourceRevision>,
+    }
+
     let invalid = || {
         ApiError::unprocessable(
             "invalid_source_scope",
@@ -596,14 +602,12 @@ fn source_revisions(body: &mut Map<String, Value>) -> Result<Vec<SourceRevision>
             ),
         )
     };
-    let Some(Value::Array(entries)) = body.remove("sourceRevisions") else {
-        return Err(invalid());
-    };
-    if entries.len() > MAX_SOURCE_REVISIONS {
+    let ScopeBody {
+        source_revisions: mut revisions,
+    } = serde_json::from_slice(bytes).map_err(|_| invalid())?;
+    if revisions.len() > MAX_SOURCE_REVISIONS {
         return Err(invalid());
     }
-    let mut revisions: Vec<SourceRevision> =
-        serde_json::from_value(Value::Array(entries)).map_err(|_| invalid())?;
     if revisions.iter().any(|entry| {
         !source::valid_source_key(&entry.source_key) || !source::valid_revision(&entry.revision)
     }) {

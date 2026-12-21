@@ -29,12 +29,12 @@ pub struct Journal {
 }
 
 impl Journal {
-    pub async fn open(path: &Path) -> std::io::Result<Self> {
+    pub async fn open(path: &Path, create: bool) -> std::io::Result<Self> {
         if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
             tokio::fs::create_dir_all(parent).await?;
         }
         let mut file = OpenOptions::new()
-            .create(true)
+            .create(create)
             .read(true)
             .append(true)
             .open(path)
@@ -67,8 +67,8 @@ impl Journal {
         file.sync_data().await
     }
 
-    /// Every readable entry; a damaged line is skipped with a warning.
-    pub async fn read_all(&self) -> std::io::Result<Vec<Withdrawal>> {
+    /// Strict replay refuses to start when it cannot account for every entry.
+    pub async fn read_all(&self, strict: bool) -> std::io::Result<Vec<Withdrawal>> {
         let _guard = self.file.lock().await;
         let text = tokio::fs::read_to_string(&self.path).await?;
         let mut entries = Vec::new();
@@ -78,6 +78,12 @@ impl Journal {
             }
             match serde_json::from_str(line) {
                 Ok(entry) => entries.push(entry),
+                Err(_) if strict => {
+                    return Err(std::io::Error::new(
+                        std::io::ErrorKind::InvalidData,
+                        format!("invalid withdrawal journal entry at line {}", number + 1),
+                    ));
+                }
                 Err(err) => tracing::warn!(
                     line = number + 1,
                     error = %err,
@@ -109,7 +115,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("yaker-journal-{}", uuid::Uuid::new_v4()));
         let path = dir.join("nested").join("withdrawals.jsonl");
 
-        let journal = Journal::open(&path).await.unwrap();
+        let journal = Journal::open(&path, true).await.unwrap();
         journal.append(&entry("a.md")).await.unwrap();
         drop(journal);
 
@@ -117,10 +123,10 @@ mod tests {
         raw.write_all(b"{\"consumer\":\"supp").await.unwrap();
         drop(raw);
 
-        let journal = Journal::open(&path).await.unwrap();
+        let journal = Journal::open(&path, true).await.unwrap();
         journal.append(&entry("b.md")).await.unwrap();
         let keys: Vec<String> = journal
-            .read_all()
+            .read_all(false)
             .await
             .unwrap()
             .into_iter()

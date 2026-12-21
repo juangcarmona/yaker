@@ -112,6 +112,10 @@ struct GrantEntry {
 }
 
 impl Grants {
+    pub(crate) fn has_restricted_collections(&self) -> bool {
+        !self.restricted.is_empty()
+    }
+
     pub fn load(path: &Path) -> anyhow::Result<Self> {
         let text = std::fs::read_to_string(path)
             .map_err(|e| anyhow::anyhow!("cannot read grants file {}: {e}", path.display()))?;

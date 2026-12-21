@@ -200,6 +200,12 @@ impl Store {
         sqlx::query("SELECT 1").execute(&self.pool).await.is_ok()
     }
 
+    pub(crate) async fn has_collections(&self) -> Result<bool, sqlx::Error> {
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM scopes)")
+            .fetch_one(&self.pool)
+            .await
+    }
+
     // ----- Profiles -----
 
     /// Records the profile on first use and refuses a profile ID whose settings changed.

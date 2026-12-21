@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 # Build from the repository root: docker build -f infra/Dockerfile -t yaker .
 
-FROM rust:1-slim-bookworm AS build
+ARG RUST_IMAGE=rust:1-slim-bookworm
+ARG RUNTIME_IMAGE=gcr.io/distroless/cc-debian12:nonroot
+FROM ${RUST_IMAGE} AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src/engine src/engine
@@ -11,7 +13,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && cp target/release/yaker /usr/local/bin/yaker \
     && mkdir -p /data
 
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM ${RUNTIME_IMAGE}
 COPY --from=build /usr/local/bin/yaker /usr/local/bin/yaker
 # The withdrawal journal lives here. Keep it on storage that database backups do not overwrite.
 COPY --from=build --chown=nonroot:nonroot /data /var/lib/yaker

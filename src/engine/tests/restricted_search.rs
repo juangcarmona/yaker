@@ -257,6 +257,20 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
     publish_fixture(&service, "writer-a", "docs", &fixture["uncited"], None).await;
     wire_contract::verify(&harness, &service, "candidate", &[]).await;
 
+    let response = reqwest::Client::new()
+        .post(service.url(RESTRICTED_PATH))
+        .bearer_auth(harness.signer.token("reader-a"))
+        .header("content-type", "application/json")
+        .body(r#"{"query":"lentejas","mode":"text","sourceRevisions":[],"sourceRevisions":[]}"#)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    assert_eq!(
+        response.json::<Value>().await.unwrap()["error"]["code"],
+        "invalid_source_scope"
+    );
+
     harness.fake.set_mode(Mode::Down);
     for (mode, status) in [
         ("text", StatusCode::OK),
@@ -282,6 +296,33 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
     .unwrap();
     assert!(active_before_replay);
     db.close().await.unwrap();
+
+    let journal = harness.dir.join("withdrawals.jsonl");
+    let entries = std::fs::read(&journal).unwrap();
+    std::fs::remove_file(&journal).unwrap();
+    let missing = harness
+        .try_start()
+        .await
+        .err()
+        .expect("missing journal must prevent serving");
+    assert!(
+        missing
+            .to_string()
+            .contains("cannot open the withdrawal journal")
+    );
+    std::fs::write(&journal, b"incomplete entry\n").unwrap();
+    let damaged = harness
+        .try_start()
+        .await
+        .err()
+        .expect("damaged journal must prevent serving");
+    assert!(
+        damaged
+            .to_string()
+            .contains("invalid withdrawal journal entry")
+    );
+    std::fs::write(&journal, entries).unwrap();
+
     let restored = harness.start().await;
     wire_contract::verify(
         &harness,

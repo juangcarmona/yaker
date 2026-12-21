@@ -1,0 +1,64 @@
+name: yaker-documents-pilot
+
+services:
+  postgres:
+    image: pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+    environment:
+      POSTGRES_DB: yaker
+      POSTGRES_USER: yaker
+      POSTGRES_PASSWORD: ${PILOT_POSTGRES_PASSWORD:?run prepare.py}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "yaker", "-d", "yaker"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  identity:
+    image: quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+    network_mode: host
+    command: ["start-dev", "--import-realm", "--http-host=127.0.0.1", "--http-port=18084", "--hostname=http://127.0.0.1:18084"]
+    volumes:
+      - ${PILOT_RUNTIME:?run prepare.py}/realm.json:/opt/keycloak/data/import/yaker-documents-pilot-realm.json:ro
+
+  yaker:
+    image: ${YAKER_PILOT_IMAGE:?set the locally built candidate image}
+    pull_policy: never
+    network_mode: host
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      YAKER_BIND: 127.0.0.1:8083
+      YAKER_DATABASE_URL: postgres://yaker:${PILOT_POSTGRES_PASSWORD:?run prepare.py}@127.0.0.1:55433/yaker
+      YAKER_AUTH_ISSUER: http://127.0.0.1:18084/realms/yaker-documents-pilot
+      YAKER_AUTH_AUDIENCE: yaker-documents-pilot
+      YAKER_AUTH_CLIENT_CLAIM: azp
+      YAKER_AUTH_JWKS_URL: http://127.0.0.1:18084/realms/yaker-documents-pilot/protocol/openid-connect/certs
+      YAKER_GRANTS_FILE: /etc/yaker/grants.toml
+      YAKER_EMBEDDINGS_BASE_URL: http://127.0.0.1:12417/v1
+      YAKER_EMBEDDINGS_MODEL: bge-m3-local
+      YAKER_EMBEDDINGS_PROFILE: documents-pilot-bge-m3-q8-v1
+      YAKER_EMBEDDINGS_DIMENSIONS: "1024"
+      YAKER_EMBEDDINGS_BATCH_SIZE: "2"
+      YAKER_INDEX_CONCURRENCY: "1"
+      YAKER_INDEX_POLL_INTERVAL: 200ms
+      YAKER_SPLIT_TEXT_PLAIN_SIZE: "1200"
+      YAKER_SPLIT_TEXT_PLAIN_OVERLAP: "200"
+      YAKER_SPLIT_TEXT_MARKDOWN_SIZE: "1200"
+      YAKER_SPLIT_TEXT_MARKDOWN_OVERLAP: "200"
+      YAKER_LOG_FORMAT: json
+    volumes:
+      - ./grants.toml:/etc/yaker/grants.toml:ro
+      - journal:/var/lib/yaker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      identity:
+        condition: service_started
+
+volumes:
+  postgres:
+  journal:
