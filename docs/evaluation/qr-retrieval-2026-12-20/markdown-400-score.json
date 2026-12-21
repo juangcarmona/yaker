@@ -1,0 +1,33 @@
+{
+  "id": "QR-RETRIEVAL-2026-12-20",
+  "labelStatus": "candidate labels; owner review pending",
+  "scoring": "A hit requires a traceable result containing the entire expected line range in the exact source revision, within the first five results.",
+  "totals": {
+    "identifier": {
+      "text": {
+        "hits": 5,
+        "questions": 10
+      },
+      "semantic": {
+        "hits": 7,
+        "questions": 10
+      }
+    },
+    "paraphrase": {
+      "text": {
+        "hits": 0,
+        "questions": 10
+      },
+      "semantic": {
+        "hits": 3,
+        "questions": 10
+      }
+    }
+  },
+  "recordedTraceability": {
+    "matchingExcerpts": 200,
+    "returnedExcerpts": 200
+  },
+  "missingRuns": 0,
+  "correctedRecordedHits": []
+}

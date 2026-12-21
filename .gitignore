@@ -11,3 +11,6 @@ node_modules
 # Operator settings created from the examples in infra/config
 /infra/config/yaker.env
 /infra/config/grants.toml
+
+# Immutable evaluation source files are fetched by revision and SHA-256.
+/docs/evaluation/*/documents/

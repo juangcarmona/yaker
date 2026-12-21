@@ -41,13 +41,13 @@ pub struct Publication<'a> {
     pub expected: Expected,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, utoipa::ToSchema)]
 pub struct FailureView {
     pub code: String,
     pub retryable: bool,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, utoipa::ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OperationView {
     pub id: Uuid,
@@ -66,7 +66,7 @@ pub enum PublishOutcome {
     Existing(OperationView),
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, sqlx::FromRow)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, sqlx::FromRow, utoipa::ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SearchHit {
     pub text: String,
@@ -524,7 +524,8 @@ impl Store {
             .await
     }
 
-    /// Ranks current passages by word matches. Words are alternatives unless the query excludes one.
+    /// Ranks current passages by literal identifier matches, then by word matches.
+    /// Words are alternatives unless the query excludes one.
     pub async fn search_text(
         &self,
         scope_id: i64,
@@ -538,6 +539,11 @@ impl Store {
         if parsed.trim().is_empty() {
             return Ok(Vec::new());
         }
+        let identifiers = if parsed.contains('!') {
+            Vec::new()
+        } else {
+            query_identifiers(query)
+        };
         let tsquery = if parsed.contains('!') {
             parsed
         } else {
@@ -549,12 +555,15 @@ impl Store {
              JOIN revisions r ON r.id = p.revision_id
              JOIN sources s ON s.active_revision_id = r.id
              WHERE s.scope_id = $1 AND p.lexemes @@ $2::tsquery
-             ORDER BY ts_rank_cd(p.lexemes, $2::tsquery) DESC, s.source_key, p.ordinal
+             ORDER BY (SELECT count(*) FROM unnest($4::text[]) AS identifier(term)
+                       WHERE term = ANY(regexp_split_to_array(lower(p.body), '[^[:alnum:]_-]+')))
+                      DESC, ts_rank_cd(p.lexemes, $2::tsquery) DESC, s.source_key, p.ordinal
              LIMIT $3",
         )
         .bind(scope_id)
         .bind(&tsquery)
         .bind(limit as i64)
+        .bind(&identifiers)
         .fetch_all(&self.pool)
         .await?;
         Ok(hits)
@@ -1158,6 +1167,22 @@ impl OperationRow {
             }),
         }
     }
+}
+
+fn query_identifiers(query: &str) -> Vec<String> {
+    let mut identifiers = Vec::new();
+    for token in query.split(|c: char| !c.is_alphanumeric() && c != '-' && c != '_') {
+        let token = token.trim_matches(['-', '_']);
+        let has_letter = token.chars().any(|c| c.is_alphabetic());
+        let has_number = token.chars().any(|c| c.is_ascii_digit());
+        if has_letter && (has_number || token.contains('-') || token.contains('_')) {
+            let term = token.to_lowercase();
+            if !identifiers.contains(&term) {
+                identifiers.push(term);
+            }
+        }
+    }
+    identifiers
 }
 
 async fn ensure_scope(tx: &mut Tx<'_>, scope: ScopeRef<'_>) -> Result<i64, sqlx::Error> {

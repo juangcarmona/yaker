@@ -1,0 +1,169 @@
+{
+  "id": "QR-RETRIEVAL-2026-12-20",
+  "labelStatus": "candidate labels; owner review pending",
+  "snapshot": "snapshot.json",
+  "queries": [
+    {
+      "id": "EXACT-01",
+      "group": "identifier",
+      "query": "What rule is BR-REFUND-001?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 57, "endLine": 65 }
+      ]
+    },
+    {
+      "id": "EXACT-02",
+      "group": "identifier",
+      "query": "What does PRODUCT002 mean?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/frontmatter-reference.md", "startLine": 9, "endLine": 9 }
+      ]
+    },
+    {
+      "id": "EXACT-03",
+      "group": "identifier",
+      "query": "What does PRODUCT061 flag?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 91, "endLine": 91 }
+      ]
+    },
+    {
+      "id": "EXACT-04",
+      "group": "identifier",
+      "query": "What does PRODUCT062 report?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 64, "endLine": 64 }
+      ]
+    },
+    {
+      "id": "EXACT-05",
+      "group": "identifier",
+      "query": "What does PRODUCT064 mean?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 66, "endLine": 66 }
+      ]
+    },
+    {
+      "id": "EXACT-06",
+      "group": "identifier",
+      "query": "What does PRODUCT101 report?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 93, "endLine": 93 }
+      ]
+    },
+    {
+      "id": "EXACT-07",
+      "group": "identifier",
+      "query": "What does PRODUCT111 mark?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 100, "endLine": 100 }
+      ]
+    },
+    {
+      "id": "EXACT-08",
+      "group": "identifier",
+      "query": "What does PRODUCT034 block?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 58, "endLine": 58 }
+      ]
+    },
+    {
+      "id": "EXACT-09",
+      "group": "identifier",
+      "query": "What does v1alpha2 select?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/v030.md", "startLine": 3, "endLine": 7 }
+      ]
+    },
+    {
+      "id": "EXACT-10",
+      "group": "identifier",
+      "query": "What output does prodshape citations verify give for BR-REFUND-001?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 173, "endLine": 178 }
+      ]
+    },
+    {
+      "id": "MEANING-01",
+      "group": "paraphrase",
+      "query": "Can automated checks decide whether a business rule is true?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 127, "endLine": 131 }
+      ]
+    },
+    {
+      "id": "MEANING-02",
+      "group": "paraphrase",
+      "query": "When a cited rule changes, how does a team find which specs need review?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 170, "endLine": 178 }
+      ]
+    },
+    {
+      "id": "MEANING-03",
+      "group": "paraphrase",
+      "query": "Does ProductShape automatically rewrite a spec when its citation becomes stale?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 181, "endLine": 181 }
+      ]
+    },
+    {
+      "id": "MEANING-04",
+      "group": "paraphrase",
+      "query": "How can an existing OpenSpec repository add PDaC without replacing its workflow?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md", "startLine": 3, "endLine": 5 },
+        { "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md", "startLine": 19, "endLine": 21 }
+      ]
+    },
+    {
+      "id": "MEANING-05",
+      "group": "paraphrase",
+      "query": "Where should I put information that the product schema does not support?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/frontmatter-reference.md", "startLine": 9, "endLine": 9 }
+      ]
+    },
+    {
+      "id": "MEANING-06",
+      "group": "paraphrase",
+      "query": "Will every validation warning fail CI automatically?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 28, "endLine": 28 },
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 104, "endLine": 104 }
+      ]
+    },
+    {
+      "id": "MEANING-07",
+      "group": "paraphrase",
+      "query": "How should a team handle recovered product facts that have weak evidence?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/adoption/brownfield.md", "startLine": 81, "endLine": 81 }
+      ]
+    },
+    {
+      "id": "MEANING-08",
+      "group": "paraphrase",
+      "query": "How do I safely fix filenames that do not match their artifact IDs?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/validation.md", "startLine": 106, "endLine": 106 }
+      ]
+    },
+    {
+      "id": "MEANING-09",
+      "group": "paraphrase",
+      "query": "Does checking external verification evidence run the tests or add them to the product graph?",
+      "acceptable": [
+        { "sourceKey": "productshape/docs/specification/v030.md", "startLine": 37, "endLine": 37 }
+      ]
+    },
+    {
+      "id": "MEANING-10",
+      "group": "paraphrase",
+      "query": "How does delivery evidence feed into a change to the agreed product definition?",
+      "acceptable": [
+        { "sourceKey": "pdac-dev/src/content/docs/index.mdx", "startLine": 129, "endLine": 131 }
+      ]
+    }
+  ]
+}

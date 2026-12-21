@@ -1,1 +1,4 @@
 * text=auto eol=lf
+docs/evaluation/**/*results.json linguist-generated=true
+docs/evaluation/**/*score.json linguist-generated=true
+docs/evaluation/**/ranking-experiments.json linguist-generated=true

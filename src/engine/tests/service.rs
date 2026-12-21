@@ -465,6 +465,48 @@ async fn results_are_bounded_and_traceable() {
     harness.finish().await;
 }
 
+/// A natural-language question ranks the complete identifier above common words and near matches.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires PostgreSQL with pgvector; set DATABASE_URL"]
+async fn text_search_prioritizes_complete_identifiers() {
+    let harness = Harness::new().await;
+    let svc = harness.start().await;
+    for (key, text) in [
+        ("common.md", "What does this mean? What does this mean?"),
+        (
+            "similar.md",
+            "What does PRODUCT0610 mean? BR-REFUND-002 is another rule.",
+        ),
+        (
+            "correct.md",
+            "PRODUCT061 flags a missing relationship. BR-REFUND-001 defines eligibility.",
+        ),
+    ] {
+        let result = svc
+            .publish_and_settle("writer-a", key, "r1", text, None)
+            .await;
+        assert_eq!(result["state"], "ready", "{result}");
+    }
+    for query in [
+        "What does PRODUCT061 mean?",
+        "What does BR-REFUND-001 mean?",
+    ] {
+        let reply = svc
+            .search_body(
+                Some("reader-a"),
+                &json!({"query": query, "mode": "text", "limit": 1}),
+            )
+            .await;
+        assert_eq!(reply.status, StatusCode::OK, "{}", reply.body);
+        assert_eq!(
+            reply.body["results"][0]["sourceKey"], "correct.md",
+            "{query}"
+        );
+    }
+    svc.stop().await;
+    harness.finish().await;
+}
+
 /// PROFILE: vectors of another length or model are refused, and a new profile rebuilds the index.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires PostgreSQL with pgvector; set DATABASE_URL"]

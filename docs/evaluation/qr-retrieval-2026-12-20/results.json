@@ -1,0 +1,2187 @@
+{
+  "id": "QR-RETRIEVAL-2026-12-20",
+  "snapshot": "snapshot.json",
+  "labels": "candidate labels; owner review pending",
+  "profile": "bge-m3-q8_0-gguf-r1",
+  "dimensions": 1024,
+  "devSplitChars": 200,
+  "devSplitOverlapChars": 40,
+  "devEmbeddingBatchSize": 1,
+  "runs": [
+    {
+      "queryId": "EXACT-01",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 41.8,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/manifesto.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 9,
+          "endLine": 11,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 97,
+          "endLine": 97,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/known-limits.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 21,
+          "endLine": 22,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-01",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 198.7,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 165,
+          "endLine": 168,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 139,
+          "endLine": 139,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 14,
+          "endLine": 26,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 154,
+          "endLine": 154,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 55,
+          "endLine": 66,
+          "traceable": true,
+          "labelHit": true
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-02",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 11.2,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-02",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 92.5,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 48,
+          "endLine": 49,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 75,
+          "endLine": 75,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 43,
+          "endLine": 45,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-03",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 15.9,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-03",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 64.2,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 104,
+          "endLine": 104,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 185,
+          "endLine": 185,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-04",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 10.6,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-04",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 88.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 85,
+          "endLine": 85,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 185,
+          "endLine": 185,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-05",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 11.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-05",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 85.9,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 66,
+          "endLine": 66,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 104,
+          "endLine": 104,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-06",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 17.7,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-06",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 87.0,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 92,
+          "endLine": 93,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 99,
+          "endLine": 100,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 108,
+          "endLine": 108,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-07",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 17.2,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-07",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 85.8,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 108,
+          "endLine": 108,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 37,
+          "endLine": 37,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 99,
+          "endLine": 100,
+          "traceable": true,
+          "labelHit": true
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-08",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 6.6,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-08",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 84.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 104,
+          "endLine": 104,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 89,
+          "endLine": 89,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 58,
+          "endLine": 60,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 25,
+          "endLine": 25,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 57,
+          "endLine": 57,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-09",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 8.8,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 79,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "EXACT-09",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 71.5,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 7,
+          "endLine": 7,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 41,
+          "endLine": 41,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 3,
+          "endLine": 3,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 94,
+          "endLine": 94,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 11,
+          "endLine": 11,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-10",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 27.8,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 33,
+          "endLine": 33,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 117,
+          "endLine": 120,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 130,
+          "endLine": 133,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 146,
+          "endLine": 146,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 170,
+          "endLine": 175,
+          "traceable": true,
+          "labelHit": true
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "EXACT-10",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 68.7,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 130,
+          "endLine": 133,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 117,
+          "endLine": 120,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 264,
+          "endLine": 271,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 38,
+          "endLine": 38,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 170,
+          "endLine": 175,
+          "traceable": true,
+          "labelHit": true
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-01",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 36.7,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 286,
+          "endLine": 288,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/manifesto.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 44,
+          "endLine": 44,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 127,
+          "endLine": 131,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-01",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 69.4,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 161,
+          "endLine": 161,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 137,
+          "endLine": 137,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 78,
+          "endLine": 78,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 127,
+          "endLine": 131,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 138,
+          "endLine": 139,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-02",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 47.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 126,
+          "endLine": 126,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/methodology/product-graph.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 37,
+          "endLine": 37,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 36,
+          "endLine": 36,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 49,
+          "endLine": 51,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-02",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 77.1,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 139,
+          "endLine": 139,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 158,
+          "endLine": 158,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 135,
+          "endLine": 135,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 78,
+          "endLine": 78,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-03",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 39.0,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 104,
+          "endLine": 104,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/overview.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 83,
+          "endLine": 83,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 126,
+          "endLine": 126,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 85,
+          "endLine": 85,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-03",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 77.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 181,
+          "endLine": 181,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 69,
+          "endLine": 69,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 114,
+          "endLine": 114,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 278,
+          "endLine": 286,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 163,
+          "endLine": 166,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-04",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 36.2,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 31,
+          "endLine": 31,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 31,
+          "endLine": 31,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 25,
+          "endLine": 25,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 64,
+          "endLine": 64,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-04",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 75.9,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 1,
+          "endLine": 1,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 19,
+          "endLine": 19,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 56,
+          "endLine": 56,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 25,
+          "endLine": 25,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 48,
+          "endLine": 48,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-05",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 102.5,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 77,
+          "endLine": 77,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 85,
+          "endLine": 85,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 137,
+          "endLine": 137,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-05",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 92.2,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 9,
+          "endLine": 9,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 65,
+          "endLine": 65,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 1,
+          "endLine": 2,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 58,
+          "endLine": 60,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 32,
+          "endLine": 32,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-06",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 10.6,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 65,
+          "endLine": 65,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 76,
+          "endLine": 80,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 131,
+          "endLine": 133,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/methodology/recover.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 67,
+          "endLine": 67,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-06",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 100.6,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 51,
+          "endLine": 51,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 112,
+          "endLine": 112,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 28,
+          "endLine": 28,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 116,
+          "endLine": 116,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/methodology/overview.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 39,
+          "endLine": 39,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-07",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 52.1,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 70,
+          "endLine": 70,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 77,
+          "endLine": 77,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 286,
+          "endLine": 288,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 9,
+          "endLine": 9,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-07",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 110.1,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/commands/recover.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 5,
+          "endLine": 5,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 29,
+          "endLine": 29,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 81,
+          "endLine": 81,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 33,
+          "endLine": 33,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 75,
+          "endLine": 75,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-08",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 29.3,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 17,
+          "endLine": 17,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 77,
+          "endLine": 77,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 85,
+          "endLine": 85,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 93,
+          "endLine": 93,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 16,
+          "endLine": 16,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-08",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 76.9,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 85,
+          "endLine": 89,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 21,
+          "endLine": 21,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 54,
+          "endLine": 54,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 37,
+          "endLine": 39,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 92,
+          "endLine": 93,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-09",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 82.7,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 67,
+          "endLine": 67,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 77,
+          "endLine": 77,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 14,
+          "endLine": 14,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 133,
+          "endLine": 133,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 97,
+          "endLine": 97,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-09",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 81.1,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 37,
+          "endLine": 37,
+          "traceable": true,
+          "labelHit": true
+        },
+        {
+          "rank": 2,
+          "sourceKey": "productshape/docs/methodology/product-graph.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 48,
+          "endLine": 48,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "productshape/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 213,
+          "endLine": 213,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 80,
+          "endLine": 80,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "productshape/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 213,
+          "endLine": 213,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": true
+    },
+    {
+      "queryId": "MEANING-10",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 80.6,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 70,
+          "endLine": 70,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 14,
+          "endLine": 14,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 133,
+          "endLine": 133,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "productshape/docs/manifesto.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 32,
+          "endLine": 32,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 93,
+          "endLine": 93,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    },
+    {
+      "queryId": "MEANING-10",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 69.4,
+      "results": [
+        {
+          "rank": 1,
+          "sourceKey": "productshape/docs/methodology/overview.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "startLine": 91,
+          "endLine": 91,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 2,
+          "sourceKey": "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 21,
+          "endLine": 21,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 3,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 49,
+          "endLine": 51,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 4,
+          "sourceKey": "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 76,
+          "endLine": 76,
+          "traceable": true,
+          "labelHit": false
+        },
+        {
+          "rank": 5,
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "startLine": 37,
+          "endLine": 37,
+          "traceable": true,
+          "labelHit": false
+        }
+      ],
+      "hit": false
+    }
+  ],
+  "completedAt": "2026-12-20T23:55:03.944869+00:00",
+  "securityChecks": {
+    "missingToken": {
+      "status": 401
+    },
+    "secondConsumerIsolation": {
+      "status": 200,
+      "documentsReturned": 0
+    },
+    "withdrawnCanary": {
+      "withdrawStatus": 204,
+      "textResults": 0,
+      "semanticCanaryResults": 0
+    }
+  }
+}

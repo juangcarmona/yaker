@@ -26,6 +26,7 @@
     "test-results/**",
     ".agents/**",
     "openspec/schemas/**",
+    "docs/evaluation/**/documents/**",
     "src/dotnet/**/AnalyzerReleases*.md",
     "docs/product/README.md"
   ]

@@ -25,13 +25,14 @@ struct Segment {
     chars: usize,
     blank: bool,
     heading: bool,
+    paragraph_break: bool,
 }
 
 /// Splits `content` into passages of at most `profile.size` characters.
 ///
-/// Passages never start or end on a blank line. Markdown also breaks before a heading once
-/// the passage holds a quarter of its size. Trailing lines up to `profile.overlap`
-/// characters are repeated at the start of the next passage, except after a heading break.
+/// Prefer headings and paragraph boundaries, then line boundaries and whitespace in long
+/// lines. Trailing lines up to `profile.overlap` characters are repeated at the start of
+/// the next passage, except after a heading break.
 pub fn split(content: &str, media: MediaType, profile: SplitProfile) -> Vec<Passage> {
     let segments = segments(content, media, profile.size);
     let gap = |a: usize, b: usize| content[segments[a].end..segments[b].start].chars().count();
@@ -50,6 +51,7 @@ pub fn split(content: &str, media: MediaType, profile: SplitProfile) -> Vec<Pass
         let mut j = i;
         let mut len = segments[i].chars;
         let mut heading_break = false;
+        let mut paragraph_end = None;
         while j + 1 < n {
             let next = segments[j + 1];
             if media == MediaType::Markdown && next.heading && len >= profile.size / 4 {
@@ -58,10 +60,16 @@ pub fn split(content: &str, media: MediaType, profile: SplitProfile) -> Vec<Pass
             }
             let added = next.chars + gap(j, j + 1);
             if len + added > profile.size {
+                if let Some(end) = paragraph_end {
+                    j = end;
+                }
                 break;
             }
             j += 1;
             len += added;
+            if next.paragraph_break && len >= profile.size / 2 {
+                paragraph_end = Some(j);
+            }
         }
 
         let mut last = j;
@@ -119,6 +127,7 @@ fn segments(content: &str, media: MediaType, size: usize) -> Vec<Segment> {
         }
 
         let blank = body.trim().is_empty();
+        let paragraph_break = blank && (media != MediaType::Markdown || !in_fence);
         let chars = body.chars().count();
         if chars <= size {
             out.push(Segment {
@@ -128,35 +137,39 @@ fn segments(content: &str, media: MediaType, size: usize) -> Vec<Segment> {
                 chars,
                 blank,
                 heading,
+                paragraph_break,
             });
             continue;
         }
 
-        let mut piece_start = start;
-        let mut piece_chars = 0;
-        for (pos, _) in body.char_indices() {
-            if piece_chars == size {
-                out.push(Segment {
-                    start: piece_start,
-                    end: start + pos,
-                    line: line_no,
-                    chars: piece_chars,
-                    blank,
-                    heading: heading && piece_start == start,
-                });
-                piece_start = start + pos;
-                piece_chars = 0;
+        let mut piece_start = 0;
+        while piece_start < body.len() {
+            let remaining = &body[piece_start..];
+            let (mut length, mut count) = (0, 0);
+            let mut word_boundary = None;
+            for (pos, ch) in remaining.char_indices().take(size) {
+                length = pos + ch.len_utf8();
+                count += 1;
+                if ch.is_whitespace() && count >= size / 2 {
+                    word_boundary = Some((length, count));
+                }
             }
-            piece_chars += 1;
+            if length < remaining.len()
+                && let Some(boundary) = word_boundary
+            {
+                (length, count) = boundary;
+            }
+            out.push(Segment {
+                start: start + piece_start,
+                end: start + piece_start + length,
+                line: line_no,
+                chars: count,
+                blank,
+                heading: heading && piece_start == 0,
+                paragraph_break: false,
+            });
+            piece_start += length;
         }
-        out.push(Segment {
-            start: piece_start,
-            end: start + body.len(),
-            line: line_no,
-            chars: piece_chars,
-            blank,
-            heading: false,
-        });
     }
 
     out
@@ -234,6 +247,30 @@ mod tests {
         );
         let joined: String = passages.iter().map(|p| p.text(&content)).collect();
         assert_eq!(joined, content);
+    }
+
+    #[test]
+    fn long_lines_prefer_whitespace_without_losing_source_text() {
+        let content = "alpha beta gamma";
+        let passages = split(content, MediaType::Plain, profile(10, 0));
+        assert_eq!(passages[0].text(content), "alpha ");
+        assert_eq!(passages[1].text(content), "beta gamma");
+        assert_eq!(
+            passages.iter().map(|p| p.text(content)).collect::<String>(),
+            content
+        );
+    }
+
+    #[test]
+    fn markdown_prefers_a_complete_paragraph_before_an_overflow() {
+        let content = "First paragraph here.\n\nSecond paragraph.\nMore words here.";
+        let passages = split(content, MediaType::Markdown, profile(45, 0));
+        assert_eq!(passages[0].text(content), "First paragraph here.");
+        assert_eq!(
+            passages[1].text(content),
+            "Second paragraph.\nMore words here."
+        );
+        assert_eq!((passages[1].start_line, passages[1].end_line), (3, 4));
     }
 
     #[test]

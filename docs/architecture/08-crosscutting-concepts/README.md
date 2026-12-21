@@ -24,11 +24,13 @@ Before storing or comparing, check both profile ID and dimensions against the ta
 | Timeout, `408`, `429` or `5xx` | For jobs, allow at most two retries after the first attempt with exponential backoff and jitter. Respect `Retry-After` up to 30 seconds. Interactive search makes one attempt, bounded by its own timeout, and then fails with `503`. |
 | Malformed success, unexpected model, profile or length | Reject the whole batch before publication or comparison. Mark the operation failed and report a compatibility error. |
 
-No real endpoint has been selected or tested. The integration tests use a fake endpoint that can go down, refuse the input, return the wrong length or reply in the name of another model. Qualify the actual route with synthetic single and batched inputs, reordered replies, input limits and error responses. Record the route revision, observed response shape and safe error mapping, never secrets or real documents.
+The integration tests use a fake endpoint that can go down, refuse the input, return the wrong length or reply in the name of another model. The [development evaluation](../../evaluation/qr-retrieval-2026-12-20/follow-up-2026-12-21.md) used BGE-M3 and recorded the model, batching settings, input limits and relevance results. The intended production capacity must still be qualified. Record the route revision, observed response shape and safe error mapping, never secrets or real documents.
 
 ## Security and privacy
 
 Verify issuer, audience, signature and expiry of external access tokens with maintained middleware. Map the authenticated client to a consumer and allowed domain/action pairs. Use explicit scoped predicates before ranking. PostgreSQL row-level security remains a possible second boundary with transaction-local identity and a non-bypass role; the first engine does not use it. Test connection reuse. A scope grant cannot express document-specific permissions.
+
+The [development integration with DomusMind](../../integrations/domusmind-keycloak.md) uses Keycloak service tokens. Its separate publisher and reader identities are mapped using the verified `azp` claim, with the development-specific issuer and audience and a live JWKS URL. The consumer backend owns the client credentials, which are distinct from its browser authentication and from Yaker's embedding provider credentials. The grants continue to determine which consumer, domain and action are authorized. The loopback development issuer is isolated from the shared household identity deployment.
 
 Treat document text, references, queries and vectors as sensitive. Send only the necessary text to an approved endpoint. Keep provider secrets independent of consumer credentials and prohibit caller-controlled routes. The operator of each deployment approves the endpoint and answers for the text sent to it. Erasure and backup expiry periods are optional; without them withdrawn data stays stored but hidden.
 
@@ -40,4 +42,4 @@ Read limits, split profiles and retention periods once at startup from `YAKER_*`
 
 Track request and operation IDs, outcome codes, queue age, lease expiry, dependency latency, retry counts, profile mismatches and publication lag. Avoid recording payloads, bearer tokens, source URLs or embedding arrays. Bound queues and admission per scope. Reject overload explicitly instead of accepting jobs that cannot be persisted.
 
-The first engine writes structured logs only, as text or JSON. Each request logs its request ID, method, route, status and duration, and the worker logs job failures, changes in the route state and purges. There is no metrics endpoint yet.
+The engine writes structured logs, as text or JSON, and can export bounded HTTP metrics and traces over OTLP. Each request logs its request ID, method, route, status and duration, and the worker logs job failures, changes in the route state and purges. The telemetry adapter exports route and dependency metadata without request bodies or authentication material.

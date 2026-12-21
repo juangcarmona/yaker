@@ -13,6 +13,9 @@ use axum::{
 };
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
+use utoipa::openapi::security::{Http, HttpAuthScheme, SecurityScheme};
+use utoipa::{Modify, OpenApi, ToSchema};
+use utoipa_swagger_ui::{Config as SwaggerConfig, SwaggerUi};
 use uuid::Uuid;
 
 use crate::{
@@ -21,7 +24,9 @@ use crate::{
     embeddings::{EmbedError, RouteState},
     error::{ApiError, request_context},
     source::{self, MediaType},
-    store::{Expected, Publication, PublishOutcome, ScopeRef, SearchHit},
+    store::{
+        Expected, FailureView, OperationView, Publication, PublishOutcome, ScopeRef, SearchHit,
+    },
 };
 
 /// Room for JSON escaping of the largest accepted text plus the other fields.
@@ -29,6 +34,89 @@ const BODY_SLACK: usize = 64 * 1024;
 const JSON_ESCAPE_FACTOR: usize = 6;
 
 type ApiResult = Result<Response, ApiError>;
+
+// The request schemas describe the custom input validation performed by the handlers.
+#[derive(ToSchema)]
+#[allow(dead_code)]
+#[schema(rename_all = "camelCase")]
+struct PublishBody {
+    revision: String,
+    #[schema(example = "text/markdown")]
+    media_type: String,
+    text: String,
+    reference: Option<String>,
+    #[schema(required = true)]
+    expected_revision: Option<String>,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+#[schema(rename_all = "lowercase")]
+enum SearchMode {
+    Text,
+    Semantic,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+struct SearchBody {
+    query: String,
+    mode: SearchMode,
+    #[schema(minimum = 1, example = 5)]
+    limit: Option<usize>,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+struct SearchResponse {
+    results: Vec<SearchHit>,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+struct HealthResponse {
+    status: String,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+#[schema(rename_all = "camelCase")]
+struct ErrorDetail {
+    code: String,
+    message: String,
+    retryable: bool,
+    request_id: String,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+struct ErrorResponse {
+    error: ErrorDetail,
+}
+
+struct BearerAuth;
+
+impl Modify for BearerAuth {
+    fn modify(&self, openapi: &mut utoipa::openapi::OpenApi) {
+        if let Some(components) = openapi.components.as_mut() {
+            components.add_security_scheme(
+                "bearerAuth",
+                SecurityScheme::Http(Http::new(HttpAuthScheme::Bearer)),
+            );
+        }
+    }
+}
+
+#[derive(OpenApi)]
+#[openapi(
+    info(title = "YAKER API", description = "Publish, search and withdraw versioned text sources. Obtain an access token from the configured issuer; grants determine the permitted consumer and domain."),
+    servers((url = "./", description = "Service serving this OpenAPI document")),
+    paths(live, ready, publish, operation, withdraw, search),
+    components(schemas(PublishBody, SearchBody, SearchMode, SearchResponse, SearchHit,
+        OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail)),
+    modifiers(&BearerAuth)
+)]
+struct ApiDoc;
 
 pub fn router(engine: Arc<Engine>) -> Router {
     Router::new()
@@ -40,16 +128,26 @@ pub fn router(engine: Arc<Engine>) -> Router {
         )
         .route("/v1/domains/{domain}/operations/{id}", get(operation))
         .route("/v1/domains/{domain}/search", post(search))
+        .merge(
+            SwaggerUi::new("/swagger-ui")
+                .url("/openapi.json", ApiDoc::openapi())
+                .config(SwaggerConfig::new(["../openapi.json"])),
+        )
         .fallback(|| async { ApiError::not_found() })
         .with_state(engine)
         .layer(middleware::from_fn(request_context))
         .layer(middleware::from_fn(crate::telemetry::http_request))
 }
 
+#[utoipa::path(get, path = "/health/live", tag = "Health",
+    responses((status = 200, description = "Process is running", body = HealthResponse)))]
 async fn live() -> Response {
     Json(json!({ "status": "live" })).into_response()
 }
 
+#[utoipa::path(get, path = "/health/ready", tag = "Health",
+    responses((status = 200, description = "Database is reachable", body = HealthResponse),
+        (status = 503, description = "Database unavailable", body = ErrorResponse)))]
 async fn ready(State(engine): State<Arc<Engine>>) -> ApiResult {
     if engine.store.ping().await {
         Ok(Json(json!({ "status": "ready" })).into_response())
@@ -123,6 +221,22 @@ fn scope<'a>(caller: &'a Caller, domain: &'a str) -> ScopeRef<'a> {
 
 // ----- Publication -----
 
+#[utoipa::path(put, path = "/v1/domains/{domain}/sources/{key}", tag = "Sources",
+    params(("domain" = String, Path, description = "Granted domain"),
+        ("key" = String, Path, description = "Source key; may contain slashes")),
+    request_body(content = PublishBody, description = "UTF-8 plain text or Markdown. expectedRevision must be null for creation or the current revision for replacement."),
+    security(("bearerAuth" = [])),
+    responses((status = 202, description = "Indexing queued", body = OperationView,
+            headers(("Location" = String, description = "Operation status URL"))),
+        (status = 200, description = "Identical publication already received", body = OperationView),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Write grant required", body = ErrorResponse),
+        (status = 409, description = "Conflicting revision or operation", body = ErrorResponse),
+        (status = 413, description = "Source exceeds configured size", body = ErrorResponse),
+        (status = 415, description = "Unsupported media", body = ErrorResponse),
+        (status = 422, description = "Invalid publication", body = ErrorResponse),
+        (status = 429, description = "Indexing capacity reached", body = ErrorResponse),
+        (status = 503, description = "Service unavailable", body = ErrorResponse)))]
 async fn publish(
     State(engine): State<Arc<Engine>>,
     params: Result<Path<(String, String)>, PathRejection>,
@@ -247,6 +361,14 @@ async fn publish(
     }
 }
 
+#[utoipa::path(get, path = "/v1/domains/{domain}/operations/{id}", tag = "Sources",
+    params(("domain" = String, Path, description = "Granted domain"), ("id" = Uuid, Path)),
+    security(("bearerAuth" = [])),
+    responses((status = 200, description = "Operation status", body = OperationView),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Write grant required", body = ErrorResponse),
+        (status = 404, description = "Unknown operation", body = ErrorResponse),
+        (status = 503, description = "Service unavailable", body = ErrorResponse)))]
 async fn operation(
     State(engine): State<Arc<Engine>>,
     params: Result<Path<(String, String)>, PathRejection>,
@@ -272,6 +394,18 @@ struct WithdrawQuery {
     expected_revision: Option<String>,
 }
 
+#[utoipa::path(delete, path = "/v1/domains/{domain}/sources/{key}", tag = "Sources",
+    params(("domain" = String, Path, description = "Granted domain"),
+        ("key" = String, Path, description = "Source key; may contain slashes"),
+        ("expectedRevision" = String, Query, description = "Revision to withdraw")),
+    security(("bearerAuth" = [])),
+    responses((status = 204, description = "Source withdrawn"),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Write grant required", body = ErrorResponse),
+        (status = 404, description = "Unknown source", body = ErrorResponse),
+        (status = 409, description = "Conflicting revision", body = ErrorResponse),
+        (status = 422, description = "Invalid source key or revision", body = ErrorResponse),
+        (status = 503, description = "Service unavailable", body = ErrorResponse)))]
 async fn withdraw(
     State(engine): State<Arc<Engine>>,
     params: Result<Path<(String, String)>, PathRejection>,
@@ -314,6 +448,15 @@ enum Mode {
     Semantic,
 }
 
+#[utoipa::path(post, path = "/v1/domains/{domain}/search", tag = "Search",
+    params(("domain" = String, Path, description = "Granted domain")),
+    request_body(content = SearchBody, description = "Nonblank query and explicit text or semantic mode. The service configures query and result limits."),
+    security(("bearerAuth" = [])),
+    responses((status = 200, description = "Ranked current passages", body = SearchResponse),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Read grant required", body = ErrorResponse),
+        (status = 422, description = "Invalid query, mode or result limit", body = ErrorResponse),
+        (status = 503, description = "Service or semantic search unavailable", body = ErrorResponse)))]
 async fn search(
     State(engine): State<Arc<Engine>>,
     params: Result<Path<String>, PathRejection>,

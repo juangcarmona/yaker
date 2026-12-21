@@ -6,7 +6,7 @@
 
 Visit the [YAKER documentation site](https://juangcarmona.github.io/yaker/) for the Product Explorer and Architecture Explorer.
 
-The first version covers the [Minimum Coherent Viable Product](docs/product/changes/completed/chg-initial/change.md): publish, index, search and withdraw plain text and Markdown. Its tests pass against PostgreSQL with pgvector and a fake embeddings endpoint. It has not run against a real embeddings model, and nobody has measured its relevance yet. One product question remains open: whether search should cross between Spanish and English.
+The first version covers the [Minimum Coherent Viable Product](docs/product/changes/completed/chg-initial/change.md): publish, index, search and withdraw plain text and Markdown. The [follow-up search evaluation](docs/evaluation/qr-retrieval-2026-12-20/follow-up-2026-12-21.md) improved identifier search from 0/10 to 10/10 with 1,600-character Markdown passages. Semantic search still falls short of its target. The expected passages need the owner's review. The [roadmap](docs/roadmap.md) describes the work needed before a first real application workflow.
 
 ## Run it
 
@@ -26,6 +26,10 @@ The embeddings profile names one combination of model, prefixes and dimensions. 
 The withdrawal journal lives on its own volume. After a database restore, YAKER replays it at startup so that withdrawn sources stay withdrawn. Keep it out of the database's backups. Expiring old backups is up to the operator.
 
 ## Use the API
+
+Open `/swagger-ui/` on the running YAKER service to explore and call the API. The OpenAPI 3.1 description is available at `/openapi.json`. The documentation is generated with [utoipa](https://docs.rs/utoipa/) and bundled with Swagger UI. Click **Authorize** and enter a token from the configured issuer before trying the source or search operations. The same client grants apply to requests from Swagger UI as to every other caller.
+
+On Bastion, the development service is available through the private homelab service directory under `/yaker-dev/swagger-ui/`. The deployment and registry are maintained in [`infra.homelab`](https://github.com/juangcarmona/infra.homelab).
 
 Every request needs a bearer token from the configured issuer. [The grants file](infra/config/grants.example.toml) maps the token's client to a consumer and to the domains it may read or write. Two consumers never see each other's sources, even when they use the same domain name.
 
@@ -107,8 +111,9 @@ Start with [the returns handbook example](docs/product/model/journeys/jrn-find-e
 - [Delivery change](openspec/changes/add-retrieval-service/proposal.md): the OpenSpec proposal, specification and tasks behind this version.
 - [Visual direction](docs/design/yaker.md): the original mark, navigation and Lighthouse theme for future interfaces.
 - [Setup and verification](docs/verification.md): pinned tools, checks, test results, Windows limitations and what has not been tested.
+- [Search evaluation](docs/evaluation/qr-retrieval-2026-12-20/follow-up-2026-12-21.md): measurements, comparison with Sentra's model and how to repeat the run.
 
-The owner approved the first trial, the access boundaries, who answers for the text sent to the embeddings endpoint, retention and the evaluation thresholds. No endpoint, hosting platform or latency target is chosen. YAKER must work without Sentra or LiteLLM.
+The owner approved the first trial, the access boundaries, who answers for the text sent to the embeddings endpoint, retention and the evaluation thresholds. The Bastion deployment uses BGE-M3 through LiteLLM. The service latency targets and cross-language search behavior are still open. YAKER must work without Sentra or LiteLLM.
 
 ## Build the documentation site
 

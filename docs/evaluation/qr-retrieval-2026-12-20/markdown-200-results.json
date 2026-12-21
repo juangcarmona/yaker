@@ -1,0 +1,2529 @@
+{
+  "id": "QR-RETRIEVAL-2026-12-20",
+  "labels": "candidate labels; owner review pending",
+  "completedAt": "2026-12-21T05:17:53.500424+00:00",
+  "configuration": {
+    "engine": "working tree with literal identifier ranking and paragraph and whitespace boundaries",
+    "embeddingModel": "bge-m3-local",
+    "embeddingProfile": "bge-m3-q8_0-gguf-r1",
+    "dimensions": 1024,
+    "markdownSize": 200,
+    "markdownOverlap": 40,
+    "embeddingBatchSize": 4,
+    "physicalBatchSize": 2048,
+    "embeddingEndpoint": "isolated direct llama-server"
+  },
+  "indexingSeconds": 27.31,
+  "publication": {
+    "pdac-dev/src/content/docs/articles/index.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/adoption.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/example.mdx": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/diagrams.mdx": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/formal-verification.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/known-limits.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "pdac-dev/src/content/docs/index.mdx": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/audit.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/README.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/bind.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/change.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/define.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/explore.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/impact.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/recover.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/commands/refine.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/adoption/brownfield.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/adoption/existing-openspec-repository.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/adoption/existing-repository.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/adoption/existing-speckit-repository.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/adoption/greenfield.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/limitations.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/manifesto.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/methodology/change.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/methodology/define.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/methodology/overview.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/methodology/product-graph.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/methodology/recover.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/operations/public-site-deployment.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/repository-map.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/specification/v030.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/specification/frontmatter-reference.md": {
+      "state": "ready",
+      "failure": null
+    },
+    "productshape/docs/specification/validation.md": {
+      "state": "ready",
+      "failure": null
+    }
+  },
+  "runs": [
+    {
+      "queryId": "EXACT-01",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 48.0,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 19,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/example.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/example.mdx",
+          "startLine": 18,
+          "text": "{provenance.relationships} relationships, and it includes `BR-REFUND-001`, the refund rule from\nthe demo. The page is one self-contained HTML file generated from the model's Markdown. It is",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 154,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 154,
+          "text": "  aria-label=\"Terminal recording. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each spec cites it by ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 158,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 158,
+          "text": "  <img src=\"/pdac-demo.gif\" alt=\"Terminal recording. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 24,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 14,
+          "text": "`docs/product/model/business-rules/br-refund-001.md`:\n\n```markdown\n---\nid: BR-REFUND-001\ntype: business-rule\ntitle: Refund window\nstatus: active\n---\n\n## Rule",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 64,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "startLine": 62,
+          "text": "warning PRODUCT061 specs/003-checkout/spec.md [BR-REFUND-001]:\nCitation of 'BR-REFUND-001' is stale: canonical content changed since the citation was recorded\n```",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-01",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 84.2,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 168,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 165,
+          "text": "```markdown\n## Returns\nRefunds follow BR-REFUND-001. {pdac:cite id=\"BR-REFUND-001\" digest=\"sha256:b5c58067…\"}\n```",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 24,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 14,
+          "text": "`docs/product/model/business-rules/br-refund-001.md`:\n\n```markdown\n---\nid: BR-REFUND-001\ntype: business-rule\ntitle: Refund window\nstatus: active\n---\n\n## Rule",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 139,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 139,
+          "text": "Pointing a spec at `BR-REFUND-001` stops the fork. Recording which version of the rule it relied on makes the dependency checkable, which teams tend to reach once the definition has settled. The ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 154,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 154,
+          "text": "  aria-label=\"Terminal recording. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each spec cites it by ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 66,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 55,
+          "text": "```markdown\n---\nid: BR-REFUND-001\ntype: business-rule\ntitle: Refund window\nstatus: active\n---\n\n## Rule\n\nRefunds are accepted within 30 days of delivery.\n```",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-02",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 30.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 330,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 330,
+          "text": "`prodshape change validate` applies this schema to every live change, so the closed contract holds here as it does for artifacts: a field the table does not list is a `PRODUCT002` error. Quote ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 65,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 65,
+          "text": "Frontmatter is a closed contract: an unrecognised property is a `PRODUCT002` error, so inventing a field to hold something the schema does not model will fail validation. Put such things in the body.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 49,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "startLine": 49,
+          "text": "contract — an unrecognised property is a `PRODUCT002` error — so it is worth knowing what is accepted rather than discovering it by trial and error. The same information is available per kind from ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 9,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 9,
+          "text": "Every kind is a **closed** object: an unknown property is a `PRODUCT002` error, not a warning and not silently ignored. There is no extension point. If you need to record something the schema does ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 52,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 49,
+          "text": "  recovered-from: observation\n```\n\n`provenance` itself is closed: an unrecognised sub-field such as `recovered-by` is a `PRODUCT002` error, and omitting `confidence` while providing `source` is too.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-02",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 67.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 57,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 57,
+          "text": "modification as `PRODUCT051`. |",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 75,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 75,
+          "text": "`PRODUCT020` to `PRODUCT028` apply to Product Changes and their overlays. They are reported when a change is validated or applied, never when validating the baseline alone, and never against the ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 49,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 48,
+          "text": "| `PRODUCT020` | Product Change addition whose ID already exists in the baseline |\n| `PRODUCT021` | Product Change modification of an ID that does not exist in the baseline |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 45,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 43,
+          "text": "| `PRODUCT010` | Duplicate local lifecycle state or transition ID |\n| `PRODUCT011` | Transition references an unknown local state |\n| `PRODUCT012` | Lifecycle has other than one initial state |",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 54,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 54,
+          "text": "| `PRODUCT026` | Proposed artifact not listed in operations, or operation without its proposed artifact |",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-03",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 22.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 104,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 104,
+          "text": "`PRODUCT061` is a warning despite its `0xx` numbering: the citation contract (spec/citation-contract.md) fixes it as a warning so a stale citation does not block a consumer pipeline unless the ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 64,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "startLine": 62,
+          "text": "warning PRODUCT061 specs/003-checkout/spec.md [BR-REFUND-001]:\nCitation of 'BR-REFUND-001' is stale: canonical content changed since the citation was recorded\n```",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 154,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 154,
+          "text": "ID and content digest; verification reports three current citations. The rule changes from 30 to 14 days, and verification reports three stale citations with PRODUCT061 warnings naming each file and ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 158,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 158,
+          "text": "spec cites it by ID and content digest; verification reports three current citations. The rule changes from 30 to 14 days, and verification reports three stale citations with PRODUCT061 warnings ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 177,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 177,
+          "text": "warning PRODUCT061 openspec/specs/billing/spec.md [BR-REFUND-001]: Citation of 'BR-REFUND-001' is stale: canonical content changed since the citation was recorded",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-03",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 79.0,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 57,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 57,
+          "text": "modification as `PRODUCT051`. |",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 104,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 104,
+          "text": "`PRODUCT061` is a warning despite its `0xx` numbering: the citation contract (spec/citation-contract.md) fixes it as a warning so a stale citation does not block a consumer pipeline unless the ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 54,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 54,
+          "text": "| `PRODUCT026` | Proposed artifact not listed in operations, or operation without its proposed artifact |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 185,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/README.md",
+          "startLine": 185,
+          "text": "The first `prodshape citations verify` reports `current`. The second is expected to fail with `PRODUCT061` because the cited rule changed and this quickstart enables `warnings-as-errors` before the ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 81,
+          "text": "`PRODUCT064`, `PRODUCT065` and `PRODUCT066` are reported only by provider-aware verification (`citations verify --provider <name>`). The SDD integration provider enumerates the expected current ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-04",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 22.6,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 64,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 64,
+          "text": "| `PRODUCT062` | Tampered embedded projection: the embedded block differs from canonical content at the recorded digest |",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 85,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 85,
+          "text": "status and no other, so `PRODUCT062` (tampered) and `PRODUCT061` (stale) are never both reported for the same citation. An embedded projection's faithfulness is judged against its recorded digest ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 85,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 85,
+          "text": "alone, never against the target's current content, so a tampered embedding is reported as `PRODUCT062` even when the cited target has also changed since the citation was recorded.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 146,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 146,
+          "text": "4. Keep four things apart: what the product says, what the code does, what the tool reported, and what the agent is guessing.",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 19,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "startLine": 19,
+          "text": "Before proposing anything, look at what exists. The tooling answers deterministically: what does this artifact relate to, what is reachable from it, what would a removal leave dangling. This is ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-04",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 85.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 81,
+          "text": "`PRODUCT064`, `PRODUCT065` and `PRODUCT066` are reported only by provider-aware verification (`citations verify --provider <name>`). The SDD integration provider enumerates the expected current ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 54,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 54,
+          "text": "| `PRODUCT026` | Proposed artifact not listed in operations, or operation without its proposed artifact |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 85,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 85,
+          "text": "alone, never against the target's current content, so a tampered embedding is reported as `PRODUCT062` even when the cited target has also changed since the citation was recorded.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 75,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 75,
+          "text": "`PRODUCT020` to `PRODUCT028` apply to Product Changes and their overlays. They are reported when a change is validated or applied, never when validating the baseline alone, and never against the ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 185,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/README.md",
+          "startLine": 185,
+          "text": "The first `prodshape citations verify` reports `current`. The second is expected to fail with `PRODUCT061` because the cited rule changed and this quickstart enables `warnings-as-errors` before the ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-05",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 21.4,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 112,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 112,
+          "text": "which fails (`PRODUCT064`). Citations alone never bind, exemption is never inferred from missing citations, and because the population is enumerated, zero citations over current documents is a set of ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 57,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "startLine": 57,
+          "text": "agent that deletes or ignores the section produces an unclassified document (`PRODUCT064`) and the gate fails; a bound document whose cited artifact later changed reports `PRODUCT061`. Steering can ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 66,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 66,
+          "text": "| `PRODUCT064` | Unclassified consumer document: an expected current SDD consumer document carries no explicit scope declaration (citations alone never bind) |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 81,
+          "text": "`PRODUCT064`, `PRODUCT065` and `PRODUCT066` are reported only by provider-aware verification (`citations verify --provider <name>`). The SDD integration provider enumerates the expected current ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 146,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 146,
+          "text": "4. Keep four things apart: what the product says, what the code does, what the tool reported, and what the agent is guessing.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-05",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 71.6,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 81,
+          "text": "`PRODUCT064`, `PRODUCT065` and `PRODUCT066` are reported only by provider-aware verification (`citations verify --provider <name>`). The SDD integration provider enumerates the expected current ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 66,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 66,
+          "text": "| `PRODUCT064` | Unclassified consumer document: an expected current SDD consumer document carries no explicit scope declaration (citations alone never bind) |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 57,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 57,
+          "text": "modification as `PRODUCT051`. |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 54,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 54,
+          "text": "| `PRODUCT026` | Proposed artifact not listed in operations, or operation without its proposed artifact |",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 104,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 104,
+          "text": "`PRODUCT061` is a warning despite its `0xx` numbering: the citation contract (spec/citation-contract.md) fixes it as a warning so a stale citation does not block a consumer pipeline unless the ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-06",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 27.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 89,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 85,
+          "text": "If validation reports `PRODUCT101` (file name not aligned with its ID), fix every occurrence at once:\n\n```bash\nprodshape fix --filenames\n```",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 93,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 92,
+          "text": "| `PRODUCT029` | Direct model impact remains unaccounted for during change validation |\n| `PRODUCT101` | Artifact file name not aligned with its ID |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 106,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 106,
+          "text": "`PRODUCT101` is resolved mechanically by `prodshape fix --filenames`, which renames each file to `<id.toLowerCase()>.md`. It renames through a temporary name so it also works on case-insensitive ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 106,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 106,
+          "text": "filesystems, where a casing-only rename is otherwise a silent no-op. `--dry-run` reports the plan and exits non-zero when anything would change, which makes it usable as a CI gate: `PRODUCT101` is a ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 146,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 146,
+          "text": "4. Keep four things apart: what the product says, what the code does, what the tool reported, and what the agent is guessing.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-06",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 80.4,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 93,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 92,
+          "text": "| `PRODUCT029` | Direct model impact remains unaccounted for during change validation |\n| `PRODUCT101` | Artifact file name not aligned with its ID |",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 100,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 99,
+          "text": "| `PRODUCT108` | Product Change in status `approved` with an unresolved question (a list item) under `## Open Questions` |\n| `PRODUCT111` | Draft artifact whose `provenance.confidence` is `low` |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 81,
+          "text": "`PRODUCT111` is the recovery-specific one: a `draft` candidate whose `provenance.confidence` is `low`. It is not a defect to fix but a queue to work through — every artifact resting on weak evidence, ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 108,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 108,
+          "text": "`PRODUCT111` marks recovered knowledge that needs human validation rather than a defect to repair; see [Frontmatter reference → Provenance](frontmatter-reference.md#provenance).",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 16,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 16,
+          "text": "- **PRODUCT108 and PRODUCT111 are advisory.** Approving a change that still lists open questions, and a low-confidence recovered draft, are warnings and never block on their own.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-07",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 22.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 81,
+          "text": "`PRODUCT111` is the recovery-specific one: a `draft` candidate whose `provenance.confidence` is `low`. It is not a defect to fix but a queue to work through — every artifact resting on weak evidence, ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 75,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 75,
+          "text": "where recovery stopped: it interviews you through the low-confidence queue (`PRODUCT111`), the deferred questions and any recorded drift, one question at a time, and turns your answers into an ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 89,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "startLine": 89,
+          "text": "(`PRODUCT001`–`PRODUCT111`). Errors block; warnings inform (a repository may escalate them with `validation.warnings-as-errors`). See [Validation](../specification/validation.md).",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 15,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 15,
+          "text": "low-confidence drafts are reported as `PRODUCT111`, so the human review queue is derivable from validation output. The analysis itself is still yours to do, and external sources are read only with ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 16,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 16,
+          "text": "- **PRODUCT108 and PRODUCT111 are advisory.** Approving a change that still lists open questions, and a low-confidence recovered draft, are warnings and never block on their own.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-07",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 78.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 108,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 108,
+          "text": "`PRODUCT111` marks recovered knowledge that needs human validation rather than a defect to repair; see [Frontmatter reference → Provenance](frontmatter-reference.md#provenance).",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 81,
+          "text": "`PRODUCT111` is the recovery-specific one: a `draft` candidate whose `provenance.confidence` is `low`. It is not a defect to fix but a queue to work through — every artifact resting on weak evidence, ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 37,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 37,
+          "text": "A `draft` artifact whose `provenance.confidence` is `low` produces a `PRODUCT111` warning, so the queue of candidates needing human validation is derivable from `prodshape validate` output rather ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 100,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 99,
+          "text": "| `PRODUCT108` | Product Change in status `approved` with an unresolved question (a list item) under `## Open Questions` |\n| `PRODUCT111` | Draft artifact whose `provenance.confidence` is `low` |",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 15,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 15,
+          "text": "low-confidence drafts are reported as `PRODUCT111`, so the human review queue is derivable from validation output. The analysis itself is still yours to do, and external sources are read only with ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-08",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 27.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 25,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 25,
+          "text": "removal). A product-scope entry has no candidate ID or candidate digest. Invalid entries produce PRODUCT033; unresolved causes produce PRODUCT029 during validation and PRODUCT034 at apply.",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 60,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 58,
+          "text": "| `PRODUCT034` | Unaccounted model impact blocks apply |\n| `PRODUCT042` | Invalid or unverifiable citation digest |\n| `PRODUCT050` | Invalid configuration or unknown top-level configuration key |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 146,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 146,
+          "text": "4. Keep four things apart: what the product says, what the code does, what the tool reported, and what the agent is guessing.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 19,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "startLine": 19,
+          "text": "Before proposing anything, look at what exists. The tooling answers deterministically: what does this artifact relate to, what is reachable from it, what would a removal leave dangling. This is ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 79,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 76,
+          "text": "failure in front of you.\n\n| What goes wrong | What to add | What it still does not tell you |\n| --- | --- | --- |",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-08",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 82.8,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 104,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 104,
+          "text": "`PRODUCT061` is a warning despite its `0xx` numbering: the citation contract (spec/citation-contract.md) fixes it as a warning so a stale citation does not block a consumer pipeline unless the ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 60,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 58,
+          "text": "| `PRODUCT034` | Unaccounted model impact blocks apply |\n| `PRODUCT042` | Invalid or unverifiable citation digest |\n| `PRODUCT050` | Invalid configuration or unknown top-level configuration key |",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 25,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 25,
+          "text": "removal). A product-scope entry has no candidate ID or candidate digest. Invalid entries produce PRODUCT033; unresolved causes produce PRODUCT029 during validation and PRODUCT034 at apply.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 89,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "startLine": 89,
+          "text": "(`PRODUCT001`–`PRODUCT111`). Errors block; warnings inform (a repository may escalate them with `validation.warnings-as-errors`). See [Validation](../specification/validation.md).",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 3,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 3,
+          "text": "inconsistent with a configuration file produces `PRODUCT050`. Configuration absence uses the explicitly selected contract.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-09",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 25.5,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 3,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 3,
+          "text": "The default contract remains v0.2 / `v1alpha1`. Set `version: v1alpha2` in `.product/config.yaml`, or pass `--serialization-version v1alpha2`, to select v0.3 semantics. An explicit selection ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 10,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/formal-verification.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/formal-verification.md",
+          "startLine": 10,
+          "text": "serialization v1alpha2, remains unchanged.** Current evidence justifies no normative extension, formal profile or v0.4.0 release. It does not rule out future value.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 3,
+          "text": "v1alpha2 schema <kind>`.\n\nThe exhaustive field contract of every document kind: which properties are allowed, which are required, and what values they accept.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 7,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 7,
+          "text": "Specification 0.3.0 and 0.5.0 share serialization `v1alpha2`, so the serialization alone does not fix the semantics. `--spec-version <0.2.0|0.3.0|0.5.0>` selects the specification version; without ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 197,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 194,
+          "text": "mkdir -p .product\nprintf 'version: v1alpha2\\n' > .product/config.yaml\n\nmkdir -p docs/product/model/business-rules openspec/specs/checkout openspec/specs/billing openspec/specs/support",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-09",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 83.3,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 7,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 7,
+          "text": "it, `v1alpha1` means 0.2.0 and `v1alpha2` means 0.3.0, so selecting nothing never changes a repository's diagnostics. `--spec-version` alone also selects its serialization. A pair the two options ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 41,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 41,
+          "text": "Before selecting v1alpha2, review each BR applies-to UC relationship and move governance to the corresponding UC governed-by field. Preserve the intended product meaning; do not translate unrelated ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 94,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 94,
+          "text": "are ignored. Defaults match the values shown; a minimal config declaring only `version: v1alpha1` is valid.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 11,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 11,
+          "text": "versioned schemas ship beside the retained v1alpha1 schemas. The existing frontmatter reference describes v1alpha1; use `prodshape --serialization-version v1alpha2 schema <kind>` for the new field ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 3,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 3,
+          "text": "These generated tables describe the retained v1alpha1 contract. For the explicitly selected v1alpha2 candidate, see [v0.3 support and migration](v030.md) and `prodshape --serialization-version ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-10",
+      "group": "identifier",
+      "mode": "text",
+      "elapsedMs": 45.4,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 120,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 116,
+          "text": "```bash\nnpx --no-install prodshape validate\nnpx --no-install prodshape inspect BR-REFUND-001\nnpx --no-install prodshape impact BR-REFUND-001\n```",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 133,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 130,
+          "text": "```bash\nnpx --no-install prodshape cite --id BR-REFUND-001 --file docs/product/model/business-rules/br-refund-001.md\nnpx --no-install prodshape citations verify specs\n```",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 175,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 170,
+          "text": "either way, by file and line, with no grep:\n\n```console\n$ prodshape citations verify\nstale  BR-REFUND-001  openspec/specs/billing/spec.md:4\nstale  BR-REFUND-001  openspec/specs/checkout/spec.md:4",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 271,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 264,
+          "text": "# Support playbook\n\n## Refunds\nApply BR-REFUND-001 as written. $CITE\nEOF\n\nprodshape citations verify\n# current x3: every spec agrees with the rule",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 280,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 276,
+          "text": "  const p = 'docs/product/model/business-rules/br-refund-001.md';\n  writeFileSync(p, readFileSync(p,'utf8').replace('30 days','14 days'));\n\"\n\nprodshape citations verify",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "EXACT-10",
+      "group": "identifier",
+      "mode": "semantic",
+      "elapsedMs": 96.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 133,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 130,
+          "text": "```bash\nnpx --no-install prodshape cite --id BR-REFUND-001 --file docs/product/model/business-rules/br-refund-001.md\nnpx --no-install prodshape citations verify specs\n```",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 271,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 264,
+          "text": "# Support playbook\n\n## Refunds\nApply BR-REFUND-001 as written. $CITE\nEOF\n\nprodshape citations verify\n# current x3: every spec agrees with the rule",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 19,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/README.md",
+          "startLine": 19,
+          "text": "BR-REFUND; each spec cites it by ID and content digest; verification reports three current citations; the rule changes, and verification reports three stale citations with PRODUCT061 warnings, naming ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 38,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 38,
+          "text": "prodshape recover mark --source E-0001 --as represented --artifacts \"UC-CHECKOUT,BR-LIMIT\"   # record classifications (quote the list)",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 120,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 116,
+          "text": "```bash\nnpx --no-install prodshape validate\nnpx --no-install prodshape inspect BR-REFUND-001\nnpx --no-install prodshape impact BR-REFUND-001\n```",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-01",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 53.5,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "startLine": 5,
+          "text": "language, requirements derive from all of it — but the model is a graph, not a waterfall. In practice you loop: a use case reveals a missing actor, a rule forces a term to be defined, a requirement ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 288,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 286,
+          "text": "</details>\n\nOne rule is a small slice of a product. To see a whole model, [explore an example product](/example/): a small shop whose model includes `BR-REFUND-001`, as a page you can browse.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 44,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/manifesto.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/manifesto.md",
+          "startLine": 44,
+          "text": "A definition that can be edited casually is a definition nobody can trust. So the baseline, the product as currently defined, is modified by exactly one operation: a human merging a reviewed, ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 17,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "startLine": 17,
+          "text": "5. **Extract business rules.** Whenever a use case says \"unless\", \"must\", \"only when\" — that is a rule trying to stay hidden in a flow. Pull it out as an independently identifiable Business Rule so ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 131,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 127,
+          "text": "<!-- END GENERATED: use-case -->\n\n### Business Rule\n\n`BR-`. Durable product knowledge that governs behaviour. See [Artifacts → Business Rule](artifacts.md#business-rule-business-rule-br-).",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-01",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 60.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 161,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "startLine": 161,
+          "text": "To assess the combination, take one real rule used by several documents or agents, give it a stable identity, cite it from delivery and change it through a Product Change. Check whether the resulting ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 137,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 137,
+          "text": "A clean citation proves only that the target still exists and still says the same thing, not that the spec, the ticket or the code agrees with the rule. An agent can judge that; a person decides what ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 129,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 129,
+          "text": "tools check structure and references, never truth. People decide what is true and what should change.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 78,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "startLine": 78,
+          "text": "If you run Spec Kit, the experiment costs an afternoon: define one real business rule, cite it from one feature spec, then change the rule and watch the citation go stale by name. If that visibility ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 131,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 127,
+          "text": "<!-- END GENERATED: use-case -->\n\n### Business Rule\n\n`BR-`. Durable product knowledge that governs behaviour. See [Artifacts → Business Rule](artifacts.md#business-rule-business-rule-br-).",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-02",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 60.3,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 126,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 126,
+          "text": "An ID says which rule a document depends on. A citation adds a content digest of the exact words it relied on, which pays off when a spec, task or prompt outlives today's conversation and somebody ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "startLine": 5,
+          "text": "language, requirements derive from all of it — but the model is a graph, not a waterfall. In practice you loop: a use case reveals a missing actor, a rule forces a term to be defined, a requirement ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 37,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/product-graph.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/product-graph.md",
+          "startLine": 37,
+          "text": "The same rule covers every pair: which journeys involve an actor, which use cases a rule governs, which requirements derive from a use case. Author once, in the canonical direction; read in both. ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 36,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "startLine": 36,
+          "text": "OpenSpec is not PDaC. It does not know that `UC-X --governed-by--> BR-Y`, or which product concepts are affected by changing a business rule. It has no notion of a Bounded Context or a Structured ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 51,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 49,
+          "text": "Delivery work cites the product definition instead of copying it. When the cited text changes, tools can identify the consumers that need a human review.\n\nThe basic relationship looks like this:",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-02",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 70.0,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 43,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 43,
+          "text": "specification revision.",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 128,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 126,
+          "text": "needs to know the rule underneath it moved.\n\nFor example, produce the citation for the refund rule, then paste the result next to the sentence in `specs/refunds.md` that depends on it:",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 70,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "startLine": 70,
+          "text": "Change a human approves, and the verifier is read-only. Which features to cut, and how to specify them, stays with the team and Spec Kit.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 78,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/the-layer-above-spec-kit.md",
+          "startLine": 78,
+          "text": "If you run Spec Kit, the experiment costs an afternoon: define one real business rule, cite it from one feature spec, then change the rule and watch the citation go stale by name. If that visibility ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 139,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 139,
+          "text": "Pointing a spec at `BR-REFUND-001` stops the fork. Recording which version of the rule it relied on makes the dependency checkable, which teams tend to reach once the definition has settled. The ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-03",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 53.6,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 104,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 104,
+          "text": "`PRODUCT061` is a warning despite its `0xx` numbering: the citation contract (spec/citation-contract.md) fixes it as a warning so a stale citation does not block a consumer pipeline unless the ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 83,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/overview.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/overview.md",
+          "startLine": 83,
+          "text": "A citation is a machine-verifiable reference from a consumer document (an SDD spec, a task, an agent prompt file, a design doc) to canonical product text. It records the target artifact `id`, a ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 126,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 126,
+          "text": "An ID says which rule a document depends on. A citation adds a content digest of the exact words it relied on, which pays off when a spec, task or prompt outlives today's conversation and somebody ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "startLine": 5,
+          "text": "language, requirements derive from all of it — but the model is a graph, not a waterfall. In practice you loop: a use case reveals a missing actor, a rule forces a term to be defined, a requirement ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 85,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 85,
+          "text": "A citation's status is evaluated in a fixed order: invalid digest, unresolved target, unresolved anchor, tampered, stale, current; the first match wins. A citation carries the diagnostic of its ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-03",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 91.0,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 181,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 181,
+          "text": "Put that command in CI and stale product knowledge stops being invisible. PDaC does not rewrite the specs for you: every citation reports `current`, `stale`, `tampered` or `unresolved`, and a person ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 69,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 69,
+          "text": "## Configure ProductShape",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 286,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 278,
+          "text": "\"\n\nprodshape citations verify\n# stale x3: every citing spec, file:line. No grep.\n```\n\nOn Windows, run it in Git Bash or WSL; the heredocs above are POSIX-shell constructs.\n\n</details>",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 114,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 114,
+          "text": "anchor no longer exists; an error). When a later Product Change moves an artifact your specs cite, the affected citations report `stale` with file and line, so nobody has to remember which specs ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 48,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 48,
+          "text": "Citations go *stale*, never *automatically propagated*. Authoritative: [Product Changes](/spec/product-changes/).",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-04",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 38.3,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 31,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 31,
+          "text": "OpenSpec can be wired in the same run with `prodshape init --sdd openspec`, or separately with `prodshape integration add openspec` after an OpenSpec workspace exists. The merge into ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 31,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/greenfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/greenfield.md",
+          "startLine": 31,
+          "text": "- `prodshape init --sdd openspec` wires OpenSpec in the same run, or add an existing workspace later with `prodshape integration add openspec`.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 25,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 25,
+          "text": "A brownfield repository that already runs OpenSpec can wire the integration in the same command with `prodshape init --sdd openspec`, or afterwards with `prodshape integration add openspec`; see ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 19,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "startLine": 19,
+          "text": "This is a hypothesis, not a conclusion. I am going to test whether OpenSpec can own the workflow orchestration ProductShape currently performs, without weakening PDaC.",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 64,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "startLine": 64,
+          "text": "1. Can OpenSpec's schema-aware apply mean \"validate PDaC candidate, apply delta, validate accepted model\" without forking OpenSpec?",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-04",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 86.8,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 1,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 1,
+          "text": "# Adopting in an existing OpenSpec repository",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 19,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "startLine": 19,
+          "text": "This is a hypothesis, not a conclusion. I am going to test whether OpenSpec can own the workflow orchestration ProductShape currently performs, without weakening PDaC.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 56,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 56,
+          "text": "watch it. The integration adds guidance and citation checks without taking OpenSpec over. See the [OpenSpec ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 32,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 32,
+          "text": "- `--sdd openspec` merges the PDaC citation rules additively into `openspec/config.yaml` (your entries survive; `prodshape integration remove openspec` takes it back out) and installs a CI-ready ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 67,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/maybe-productshape-should-do-less.md",
+          "startLine": 67,
+          "text": "4. Does this make adoption simpler, not more complex, for a normal OpenSpec project?",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-05",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 67.2,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 77,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 77,
+          "text": "That does not decide what the team should do. The team may update the consumer, reject the product change, or discover that the consumer was never meant to depend on that rule. The tool cannot make ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 85,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 85,
+          "text": "It does not prove that the accepted definition matches customer needs. It does not prove that the code implements the definition. It does not replace product judgement, delivery specifications or ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 137,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 137,
+          "text": "A clean citation proves only that the target still exists and still says the same thing, not that the spec, the ticket or the code agrees with the rule. An agent can judge that; a person decides what ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 17,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 17,
+          "text": "Note what is not in that list. Product Definition does not decompose your work, does not hand you a package, and does not gate on whether anything was built. Whether accepted product intent has been ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 16,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "startLine": 16,
+          "text": "Note what is not in that list. Product Definition does not decompose a product definition into features, does not generate specs, and does not gate on whether anything was built. Which features to ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-05",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 73.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 9,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/frontmatter-reference.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/frontmatter-reference.md",
+          "startLine": 9,
+          "text": "Every kind is a **closed** object: an unknown property is a `PRODUCT002` error, not a warning and not silently ignored. There is no extension point. If you need to record something the schema does ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 65,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 65,
+          "text": "Frontmatter is a closed contract: an unrecognised property is a `PRODUCT002` error, so inventing a field to hold something the schema does not model will fail validation. Put such things in the body.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 2,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 1,
+          "text": "---\ntitle: Your software specification is not your product definition",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 54,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 54,
+          "text": "file only when the product needs them. See the [greenfield guide](https://github.com/juangcarmona/productshape/blob/main/docs/adoption/greenfield.md).",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 8,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 8,
+          "text": "    content: '{\"@context\": \"https://schema.org\", \"@type\": \"TechArticle\", \"headline\": \"Your software specification is not your product definition\", \"author\": {\"@type\": \"Person\", \"name\": \"Juan G. ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-06",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 10.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 65,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 65,
+          "text": "Frontmatter is a closed contract: an unrecognised property is a `PRODUCT002` error, so inventing a field to hold something the schema does not model will fail validation. Put such things in the body.",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 80,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 76,
+          "text": "validation:\n  warnings-as-errors: false # make warnings fail the command (their reported severity stays warning)\nextensions:\n  prodshape:\n    generated:",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 133,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 131,
+          "text": "| Path |  |\n| --- | --- |\n| `.product/config.yaml` | **Commit.** Declares the roots, the integrations and the validation policy every clone and CI run reads. |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 67,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/recover.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/recover.md",
+          "startLine": 67,
+          "text": "A session is complete only when every authorised source is classified, every lead is resolved, every question is answered or explicitly deferred, all artifact families were probed, duplicates are ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 5,
+          "text": "Structural validation is deterministic. Given the same repository content, validation MUST produce the same diagnostics in the same order on every platform. AI is never used to enforce structural ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-06",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 56.5,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 51,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/limitations.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/limitations.md",
+          "startLine": 51,
+          "text": "trigger them. Tools never escalate warnings unilaterally; a repository opts in via `validation.warnings-as-errors`.",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 112,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 112,
+          "text": "It is state-based, not transition-based: the warning is reported on every validation of a change in status `approved`, not only at the moment the status changes, so it is reproducible from repository ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 28,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 28,
+          "text": "Warnings are not errors. `validation.warnings-as-errors` in `.product/config.yaml` MAY make a command fail when warnings are present; tools MUST NOT escalate unilaterally, and the emitted diagnostic ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 121,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 121,
+          "text": "together, leaves IDs that would collide as they are, and rolls back if validation would get worse. Completed Product Changes are not rewritten. The same `integration update` also refreshes the ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 116,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-repository.md",
+          "startLine": 116,
+          "text": "- Never edit it by hand. `integration update` rewrites it; `integration update --check` verifies it (`PRODUCT051` for a hand-edited file, `PRODUCT052` for a missing one) and is the right CI gate.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-07",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 39.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 70,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 70,
+          "text": "uncovered case or a required product decision feed a dashed amber path back up to the product timeline and into a proposed Product Change carrying semantic intent. A summary panel states that ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 77,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 77,
+          "text": "That does not decide what the team should do. The team may update the consumer, reject the product change, or discover that the consumer was never meant to depend on that rule. The tool cannot make ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 288,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 286,
+          "text": "</details>\n\nOne rule is a small slice of a product. To see a whole model, [explore an example product](/example/): a small shop whose model includes `BR-REFUND-001`, as a page you can browse.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 9,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "startLine": 9,
+          "text": "Spec Kit answers \"how do we turn a feature description into a specification, a plan and tasks?\". Product Definition answers the question upstream of that: \"what is the product, and what exactly are ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/define.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/define.md",
+          "startLine": 5,
+          "text": "language, requirements derive from all of it — but the model is a graph, not a waterfall. In practice you loop: a use case reveals a missing actor, a rule forces a term to be defined, a requirement ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-07",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 59.0,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 5,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/commands/recover.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/commands/recover.md",
+          "startLine": 5,
+          "text": "Use the `recover-product` skill.",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 29,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 29,
+          "text": "## 2. Recover what the evidence supports",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 81,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 81,
+          "text": "`PRODUCT111` is the recovery-specific one: a `draft` candidate whose `provenance.confidence` is `low`. It is not a defect to fix but a queue to work through — every artifact resting on weak evidence, ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 33,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 33,
+          "text": "**Start with a recovery brief.** Before reviewing files, agree on the product area, evidence to include or exclude, languages, known terms and actors, and how to handle conflicting sources. Rank the ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 75,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 75,
+          "text": "is stale, and the team has a concrete review list.",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-08",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 43.4,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 77,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 77,
+          "text": "That does not decide what the team should do. The team may update the consumer, reject the product change, or discover that the consumer was never meant to depend on that rule. The tool cannot make ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 85,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 85,
+          "text": "It does not prove that the accepted definition matches customer needs. It does not prove that the code implements the definition. It does not replace product judgement, delivery specifications or ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 93,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 93,
+          "text": "I am not proposing another layer of process for its own sake. I am proposing a durable home for product intent and a checkable relationship between that intent and the delivery work that relies on it.",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 17,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-openspec-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-openspec-repository.md",
+          "startLine": 17,
+          "text": "Note what is not in that list. Product Definition does not decompose your work, does not hand you a package, and does not gate on whether anything was built. Whether accepted product intent has been ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 16,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/existing-speckit-repository.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/existing-speckit-repository.md",
+          "startLine": 16,
+          "text": "Note what is not in that list. Product Definition does not decompose a product definition into features, does not generate specs, and does not gate on whether anything was built. Which features to ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-08",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 63.9,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 89,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/adoption/brownfield.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/adoption/brownfield.md",
+          "startLine": 85,
+          "text": "If validation reports `PRODUCT101` (file name not aligned with its ID), fix every occurrence at once:\n\n```bash\nprodshape fix --filenames\n```",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 21,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/change.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/change.md",
+          "startLine": 21,
+          "text": "### 3. Identify affected artifacts",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 39,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 37,
+          "text": "| `PRODUCT004` | ID prefix does not match the artifact type |\n| `PRODUCT005` | Duplicate ID |\n| `PRODUCT006` | Reference to an unknown ID |",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 93,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/validation.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/validation.md",
+          "startLine": 92,
+          "text": "| `PRODUCT029` | Direct model impact remains unaccounted for during change validation |\n| `PRODUCT101` | Artifact file name not aligned with its ID |",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 54,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 54,
+          "text": "artifact changed and the specification needs review; unresolved, where the citation cannot be resolved; and tampered, where an embedded block differs from canonical text at the recorded digest. A ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-09",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 56.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 67,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 67,
+          "text": "It does not own the backlog, the sprint, the implementation plan, the code, the deployment environment or the final truth of production. Those belong to the people and tools responsible for delivery ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 77,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 77,
+          "text": "That does not decide what the team should do. The team may update the consumer, reject the product change, or discover that the consumer was never meant to depend on that rule. The tool cannot make ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 14,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 14,
+          "text": "![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 133,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 133,
+          "text": "![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 97,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 97,
+          "text": "If the model is wrong, the examples and the failures should make that visible. If it is useful, the next step is not to believe the claim. It is to try one real rule and see whether the relationship ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-09",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 58.7,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 57,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/README.md",
+          "startLine": 57,
+          "text": "validation and graph |",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 37,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/specification/v030.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/specification/v030.md",
+          "startLine": 37,
+          "text": "Use `prodshape --serialization-version v1alpha2 evidence verify <paths...>` to inspect external runs. The command reports the provider's exact run revision separately from the selected model ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 48,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/product-graph.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/product-graph.md",
+          "startLine": 48,
+          "text": "- **Overlay validation.** A Product Change is checked by compiling the graph of the baseline with its operations applied virtually, which is how a removal that would strand a reference is caught ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 213,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/README.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/README.md",
+          "startLine": 211,
+          "text": "normative coverage.\n\nThe pinned conformance workflow builds and packs ProductShape, installs that tarball outside the workspace, and runs the spec's conformance tests via the external runner ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 23,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/operations/public-site-deployment.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/operations/public-site-deployment.md",
+          "startLine": 23,
+          "text": "The engineering workflow runs the check against its `/productshape/` base path and uploads a separate evidence artifact. Both checks require Chromium; a local environment without it must record the ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-10",
+      "group": "paraphrase",
+      "mode": "text",
+      "elapsedMs": 64.4,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 14,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 14,
+          "text": "![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 70,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/diagrams.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/diagrams.mdx",
+          "startLine": 70,
+          "text": "uncovered case or a required product decision feed a dashed amber path back up to the product timeline and into a proposed Product Change carrying semantic intent. A summary panel states that ",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 133,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 133,
+          "text": "![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is ",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 32,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/manifesto.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/manifesto.md",
+          "startLine": 32,
+          "text": "But an SDD spec answers a bounded question: _how does this one increment change the software?_ It is scoped to a change, owned by a delivery workflow and archived when the change ships. It inherits ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 93,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/adoption.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/adoption.md",
+          "startLine": 93,
+          "text": "- The first agreed version arrives as a change called `CHG-INITIAL`. After that, every change of meaning is proposed as a Product Change, checked against the current version, and agreed by a person ",
+          "traceable": true
+        }
+      ]
+    },
+    {
+      "queryId": "MEANING-10",
+      "group": "paraphrase",
+      "mode": "semantic",
+      "elapsedMs": 67.3,
+      "status": 200,
+      "results": [
+        {
+          "rank": 1,
+          "endLine": 21,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/what-product-definition-as-code-puts-together.md",
+          "startLine": 21,
+          "text": "![Product thinking feeds an accepted product definition through human acceptance. Delivery cites that definition and returns evidence and proposed Product Changes for human ",
+          "traceable": true
+        },
+        {
+          "rank": 2,
+          "endLine": 91,
+          "reference": "https://github.com/juangcarmona/productshape/blob/464259a7f1f7ba0b7576fb1fa18578f0d6e521ae/docs/methodology/overview.md",
+          "revision": "464259a7f1f7ba0b7576fb1fa18578f0d6e521ae",
+          "sourceKey": "productshape/docs/methodology/overview.md",
+          "startLine": 91,
+          "text": "- **Humans** make the calls that define the product: approving a Product Change and accepting the resulting baseline by merging. Delivery evidence remains separate.",
+          "traceable": true
+        },
+        {
+          "rank": 3,
+          "endLine": 51,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 49,
+          "text": "Delivery work cites the product definition instead of copying it. When the cited text changes, tools can identify the consumers that need a human review.\n\nThe basic relationship looks like this:",
+          "traceable": true
+        },
+        {
+          "rank": 4,
+          "endLine": 37,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/articles/your-software-specification-is-not-your-product-definition.md",
+          "startLine": 37,
+          "text": "The problem is treating a delivery document as if it were the long-lived definition of the product. Delivery documents are shaped by a particular change, team, architecture, deadline and ",
+          "traceable": true
+        },
+        {
+          "rank": 5,
+          "endLine": 22,
+          "reference": "https://github.com/product-definition-as-code/product-definition-as-code.github.io/blob/222c8d754627720f5eee46e64d7ab9916d6c6a17/src/content/docs/index.mdx",
+          "revision": "222c8d754627720f5eee46e64d7ab9916d6c6a17",
+          "sourceKey": "pdac-dev/src/content/docs/index.mdx",
+          "startLine": 22,
+          "text": "    <p class=\"hero-description\">Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating. Those decisions get one home, and ",
+          "traceable": true
+        }
+      ]
+    }
+  ]
+}
