@@ -7,6 +7,7 @@ pub mod journal;
 pub mod source;
 pub mod split;
 pub mod store;
+pub mod telemetry;
 pub mod worker;
 
 use std::{net::SocketAddr, sync::Arc, time::Duration};

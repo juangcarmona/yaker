@@ -5,6 +5,10 @@ use std::{
     time::Duration,
 };
 
+use opentelemetry::{
+    KeyValue,
+    trace::{FutureExt, TraceContextExt},
+};
 use reqwest::{StatusCode, Url, header::RETRY_AFTER};
 use serde_json::Value;
 
@@ -131,18 +135,33 @@ impl Embedder {
         inputs: &[String],
         timeout: Duration,
     ) -> Result<Vec<Vec<f32>>, EmbedError> {
+        let telemetry_context = crate::telemetry::embeddings_context();
+        let mut telemetry_headers = reqwest::header::HeaderMap::new();
+        crate::telemetry::inject_context(&telemetry_context, &mut telemetry_headers);
         let mut request = self
             .http
             .post(self.endpoint.clone())
+            .headers(telemetry_headers)
             .timeout(timeout)
             .json(&serde_json::json!({ "model": self.cfg.model, "input": inputs }));
         if let Some(key) = &self.cfg.api_key {
             request = request.bearer_auth(key.expose());
         }
 
-        let response = match request.send().await {
-            Ok(response) => response,
+        let response = match request.send().with_context(telemetry_context.clone()).await {
+            Ok(response) => {
+                telemetry_context.span().set_attribute(KeyValue::new(
+                    "http.response.status_code",
+                    i64::from(response.status().as_u16()),
+                ));
+                telemetry_context.span().end();
+                response
+            }
             Err(err) => {
+                telemetry_context
+                    .span()
+                    .set_attribute(KeyValue::new("error.type", "network"));
+                telemetry_context.span().end();
                 tracing::warn!(error = %without_url(&err), "embeddings request failed");
                 return Err(EmbedError::Unavailable { retry_after: None });
             }

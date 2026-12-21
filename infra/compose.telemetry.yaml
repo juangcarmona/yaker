@@ -1,0 +1,10 @@
+# Optional homelab integration. One SDK provider per signal; no body/log export.
+services:
+  yaker:
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${HOMELAB_OTEL_ENDPOINT:-http://192.168.0.2:4318}
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_SERVICE_NAME: yaker
+      HOMELAB_NODE: ${HOMELAB_NODE:-bastion}
+      OTEL_RESOURCE_ATTRIBUTES: service.namespace=homelab,deployment.environment.name=production
+      OTEL_METRIC_EXPORT_INTERVAL: "15000"

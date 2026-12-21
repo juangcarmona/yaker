@@ -43,6 +43,7 @@ pub fn router(engine: Arc<Engine>) -> Router {
         .fallback(|| async { ApiError::not_found() })
         .with_state(engine)
         .layer(middleware::from_fn(request_context))
+        .layer(middleware::from_fn(crate::telemetry::http_request))
 }
 
 async fn live() -> Response {
