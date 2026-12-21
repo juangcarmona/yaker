@@ -85,7 +85,7 @@ The pilot requires a shared contract with its source application and evidence fr
 
 ## Qualification Evidence
 
-The [isolated Documents pilot](../../../../integrations/domusmind-documents-pilot.md) exercised the candidate with separate service credentials, synthetic Spanish text and a real local embedding route. It verified revision citations, replacement, withdrawal, restore and text search during a model outage. The scope budgets, human authorization journey and household rollout still need product review and target-environment evidence.
+The [isolated Documents pilot](../../../../integrations/domusmind-documents-pilot.md) exercised the candidate with separate service credentials, synthetic Spanish text and a real local embedding route. It verified revision citations, replacement, withdrawal, restore and text search during a model outage. A withdrawal confirmed before a first publication settles also survives late delivery and restore. The scope budgets, human authorization journey and household rollout still need product review and target-environment evidence.
 
 ## Out of Scope
 

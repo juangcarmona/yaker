@@ -20,7 +20,11 @@ The [restricted search proposal](restricted-source-search.md) adds an explicit s
 
 ### Withdraw while work is pending
 
-Lock the scoped source, verify the expected revision and advance its generation. Clear the active pointer and invalidate pending jobs and staged copies in the same transaction. Acknowledge only after commit. A worker finishing late fails its generation check. A request that starts after acknowledgment cannot return the old text; an already delivered copy cannot be recalled. Purge unreachable data once the configured erasure period has passed. Without one, keep it hidden and stored.
+Lock the source within the authenticated consumer and granted domain. If the expected revision is the active revision, or the pending first publication, clear the active pointer, advance the source generation and invalidate its pending work. If the source has no live revision, retire just the expected revision. A different live revision keeps the existing conditional protection. A request to repeat an already recorded withdrawal succeeds without modifying later revisions.
+
+Record the exact retirement in PostgreSQL and synchronize the independent journal before acknowledging `204`. Publication takes the same source lock and returns `409 revision_reused` for a retired pair, including a first publication sent late. On restore, replay records the retirement even when the backup predates the source, and preserves generation fences from earlier journal entries. A successful withdrawal issued by an older server for an unknown source left no journal record. Repeat it against the new server before treating that earlier confirmation as a durable retirement.
+
+A search started after acknowledgement cannot return the withdrawn revision. An already delivered copy cannot be recalled. The configured erasure period controls unreachable text and vectors. The exact retirement contains only identity and remains after physical content erasure.
 
 ### Change a profile without mixing vectors
 

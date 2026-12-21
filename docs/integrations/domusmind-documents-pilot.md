@@ -22,8 +22,8 @@ The backend reads `domusmind.env` from the generated owner-only runtime director
 Use a worktree containing the pilot. The command builds from the exact runtime revision using the Cargo lockfile and pinned base images. The Dockerfile can still build with its default bases for other environments.
 
 ```bash
-candidate=1ade14c085a17c61ac5a11dd78de6352a5635743
-export YAKER_PILOT_IMAGE=yaker:documents-pilot-1ade14c085a1
+candidate=5995d2a4ecbdbbecee2c1de4513d963056642ac6
+export YAKER_PILOT_IMAGE=yaker:documents-pilot-5995d2a4ecbd
 git archive "$candidate" |
 docker build --platform linux/amd64 --file infra/Dockerfile --tag "$YAKER_PILOT_IMAGE" \
   --label "org.opencontainers.image.revision=$candidate" \
@@ -51,7 +51,7 @@ python3 -B infra/documents-pilot/challenge-recovery.py --env "$runtime/domusmind
   --receipt target/documents-pilot-relevance.json
 ```
 
-Each qualification creates fresh synthetic keys and leaves the surviving lease and invoice available as recovery controls. The recovery command withdraws the invoice identified in that receipt, restores a pre-withdrawal database into a disposable container, and copies in the current journal. The restored image on loopback port 8084 uses the same service identity in the pilot realm. It exercises text and semantic reads with a surviving lease and the withdrawn invoice. Then it restarts only the restored copy with an unavailable embeddings URL. Text and an empty scope still succeed, while nonempty semantic search returns `503 embeddings_unavailable`. The command removes the restored database, journal copy and temporary service when complete.
+Each qualification creates fresh synthetic keys and leaves the surviving lease and invoice available as recovery controls. The recovery command withdraws the invoice identified in that receipt, restores a pre-withdrawal database into a disposable container, and copies in the current journal. The restored image on loopback port 8084 uses the same service identity in the pilot realm. It verifies that a delayed publication receives `409 revision_reused` both before and after restoring a backup that predates its exact withdrawal. It also exercises both search modes with a surviving lease and the withdrawn invoice. Then it restarts only the restored copy with an unavailable embeddings URL. Text and an empty scope still succeed, while nonempty semantic search returns `503 embeddings_unavailable`. The command removes the restored database, journal copy and temporary service when complete.
 
 The 21 December 2026 run used the local BGE-M3 Q8 route with 1,024 dimensions, PostgreSQL 17.12 and pgvector 1.0.0. It verified parallel publication retries, service grants, line-to-page citations, revision replacement and idempotent withdrawal. The largest publication had 1,711 UTF-8 bytes and yielded two separately cited lease passages using the 1,200-byte split. The labelled evidence was within the first three results for all six questions in each mode.
 
@@ -64,10 +64,12 @@ The 21 December 2026 run used the local BGE-M3 Q8 route with 1,024 dimensions, P
 | Invoice total | 1 | 1 |
 | Invoice due date | 3 | 1 |
 
-A second image build from the same commit produced identical filesystem layer hashes and a different top-level manifest digest with build provenance. The running image used digest `sha256:e9535468c20726f4eaf3dae7cb694c49dd17060d7841579efdab91a489f41640`. This trial used real embeddings on synthetic text. The labelled sample, a local network hop and one serial run are insufficient to establish a production relevance threshold or latency budget.
+The relevance trial used real embeddings on synthetic text. The labelled sample, a local network hop and one serial run are insufficient to establish a production relevance threshold or latency budget.
 
 ## Consumer behavior
 
 Publish UTF-8 text or Markdown and a revision that identifies the exact extracted text and citation map. DomusMind owns the original PDF and maps returned lines to its own pages. It rechecks current member authorization before presenting evidence or serving the file. A search transport failure leaves local metadata, titles and downloads available through DomusMind.
+
+For an unconfirmed publication, DomusMind can retry the exact `DELETE` and leave `withdrawing` after a `204` from the updated image. A delayed or repeated `PUT` for that revision receives `409 revision_reused`, including after replay of the current journal into an older database. A `409 revision_mismatch` on DELETE still means a different live revision requires reconciliation. An earlier `204` for an unknown source from the predecessor image must be repeated against this image. [Withdrawal and replay contract](../architecture/06-runtime-view/README.md#withdraw-while-work-is-pending)
 
 The local challenge did not exercise a member revocation in the DomusMind interface, a real PDF extraction or a deployment in the household environment. Those checks, identity pinning, the operational limits and the restore gate belong to the coordinated pilot review. [Runtime design and promotion conditions](../architecture/06-runtime-view/restricted-source-search.md)
