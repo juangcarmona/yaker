@@ -71,6 +71,14 @@ async fn restricted_search(service: &Service, body: &Value) -> Reply {
         .await
 }
 
+fn assert_retirement_receipt(reply: Reply) {
+    assert_eq!(reply.status, StatusCode::NO_CONTENT, "{}", reply.body);
+    assert_eq!(
+        reply.headers["yaker-withdrawal-semantics"],
+        "revision-retirement-v1"
+    );
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
 async fn restricted_search_filters_before_top_one_and_survives_restore() {
@@ -133,6 +141,8 @@ async fn restricted_search_filters_before_top_one_and_survives_restore() {
         .await;
     assert_eq!(openapi.status, StatusCode::OK);
     assert!(openapi.body["paths"]["/v1/domains/{domain}/search/restricted"]["post"].is_object());
+    assert!(openapi.body["paths"]["/v1/domains/{domain}/sources/{key}"]["delete"]["responses"]["204"]
+        ["headers"]["Yaker-Withdrawal-Semantics"].is_object());
     let schema = &openapi.body["components"]["schemas"]["RestrictedSearchBody"];
     assert!(
         schema["required"]
@@ -349,15 +359,11 @@ async fn exact_retirement_fences_delayed_publication_even_after_restoring_empty_
     let revision = "r1";
     let text = "Menú sintético. El viernes hay garbanzos con arroz.";
 
-    assert_eq!(
-        service.withdraw("stranger", key, revision).await.status,
-        StatusCode::FORBIDDEN
-    );
+    let denied = service.withdraw("stranger", key, revision).await;
+    assert_eq!(denied.status, StatusCode::FORBIDDEN);
+    assert!(!denied.headers.contains_key("yaker-withdrawal-semantics"));
     for _ in 0..2 {
-        assert_eq!(
-            service.withdraw("writer-a", key, revision).await.status,
-            StatusCode::NO_CONTENT
-        );
+        assert_retirement_receipt(service.withdraw("writer-a", key, revision).await);
     }
     let journal = harness.dir.join("withdrawals.jsonl");
     assert_eq!(
@@ -393,10 +399,8 @@ async fn exact_retirement_fences_delayed_publication_even_after_restoring_empty_
         .await;
     assert_eq!(obsolete.status, StatusCode::CONFLICT);
     assert_eq!(obsolete.code(), "revision_mismatch");
-    assert_eq!(
-        service.withdraw("writer-a", key, revision).await.status,
-        StatusCode::NO_CONTENT
-    );
+    assert!(!obsolete.headers.contains_key("yaker-withdrawal-semantics"));
+    assert_retirement_receipt(service.withdraw("writer-a", key, revision).await);
     let allowed = restricted_search(
         &service,
         &json!({
@@ -414,13 +418,7 @@ async fn exact_retirement_fences_delayed_publication_even_after_restoring_empty_
         .publish("writer-a", queued_key, revision, text, None)
         .await;
     assert_eq!(queued.status, StatusCode::ACCEPTED);
-    assert_eq!(
-        service
-            .withdraw("writer-a", queued_key, revision)
-            .await
-            .status,
-        StatusCode::NO_CONTENT
-    );
+    assert_retirement_receipt(service.withdraw("writer-a", queued_key, revision).await);
     harness.fake.hold(false);
     let cancelled = service
         .settle("writer-a", queued.body["id"].as_str().unwrap())
@@ -435,10 +433,7 @@ async fn exact_retirement_fences_delayed_publication_even_after_restoring_empty_
         let late = service.publish("writer-a", key, revision, text, None).await;
         assert_eq!(late.status, StatusCode::CONFLICT);
         assert_eq!(late.code(), "revision_reused");
-        assert_eq!(
-            service.withdraw("writer-a", key, revision).await.status,
-            StatusCode::NO_CONTENT
-        );
+        assert_retirement_receipt(service.withdraw("writer-a", key, revision).await);
         for mode in ["text", "semantic"] {
             let response = restricted_search(
                 &service,

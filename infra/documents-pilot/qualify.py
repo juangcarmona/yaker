@@ -29,7 +29,7 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def request(url, method="GET", body=None, token=None, form=False):
+def request_with_headers(url, method="GET", body=None, token=None, form=False):
     headers = {"Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -48,7 +48,11 @@ def request(url, method="GET", body=None, token=None, form=False):
         response = error
     with response:
         payload = response.read()
-        return response.status, json.loads(payload) if payload else None
+        return response.status, json.loads(payload) if payload else None, response.headers
+
+
+def request(url, method="GET", body=None, token=None, form=False):
+    return request_with_headers(url, method, body, token, form)[:2]
 
 
 class Pilot:
@@ -99,9 +103,12 @@ class Pilot:
         }, role, domain)
 
     def withdraw(self, document):
+        return self.withdraw_receipt(document)[:2]
+
+    def withdraw_receipt(self, document, base=BASE):
         expected = quote(document["revision"], safe="")
-        return self.call("DELETE", f"sources/{document['sourceKey']}?expectedRevision={expected}",
-                         role="Publisher")
+        url = f"{base}v1/domains/{DOMAIN}/sources/{document['sourceKey']}?expectedRevision={expected}"
+        return request_with_headers(url, "DELETE", token=self.tokens["Publisher"])
 
 
 def pair(document):

@@ -418,7 +418,8 @@ struct WithdrawQuery {
         ("key" = String, Path, description = "Source key; may contain slashes"),
         ("expectedRevision" = String, Query, description = "Revision to withdraw")),
     security(("bearerAuth" = [])),
-    responses((status = 204, description = "The exact revision is durably retired, even if it had not been published"),
+    responses((status = 204, description = "The exact revision is durably retired, even if it had not been published",
+        headers(("Yaker-Withdrawal-Semantics" = String, description = "revision-retirement-v1"))),
         (status = 401, description = "Invalid or missing token", body = ErrorResponse),
         (status = 403, description = "Write grant required", body = ErrorResponse),
         (status = 409, description = "Conflicting revision", body = ErrorResponse),
@@ -455,7 +456,11 @@ async fn withdraw(
         .store
         .withdraw(scope(&caller, &domain), &key, &expected, &engine.journal)
         .await?;
-    Ok(StatusCode::NO_CONTENT.into_response())
+    Ok((
+        StatusCode::NO_CONTENT,
+        [("yaker-withdrawal-semantics", "revision-retirement-v1")],
+    )
+        .into_response())
 }
 
 // ----- Search -----
