@@ -1,7 +1,7 @@
 //! Bearer-token verification and the mapping from clients to consumers and domain grants.
 
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     path::Path,
     time::{Duration, Instant},
 };
@@ -38,6 +38,7 @@ const MAX_KEY_AGE: Duration = Duration::from_secs(15 * 60);
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
     Read,
+    SearchRestricted,
     Write,
 }
 
@@ -45,6 +46,7 @@ impl Action {
     fn verb(self) -> &'static str {
         match self {
             Self::Read => "read",
+            Self::SearchRestricted => "search restricted",
             Self::Write => "write",
         }
     }
@@ -60,6 +62,7 @@ pub struct Caller {
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
 struct Permissions {
     read: bool,
+    assert_source_scope: bool,
     write: bool,
 }
 
@@ -73,6 +76,7 @@ struct ClientGrants {
 #[derive(Debug, Clone, Default)]
 pub struct Grants {
     clients: HashMap<String, ClientGrants>,
+    restricted: HashMap<String, HashSet<String>>,
 }
 
 #[derive(Deserialize)]
@@ -80,6 +84,15 @@ pub struct Grants {
 struct GrantsFile {
     #[serde(default)]
     clients: Vec<ClientEntry>,
+    #[serde(default)]
+    restricted_collections: Vec<CollectionEntry>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CollectionEntry {
+    consumer: String,
+    domain: String,
 }
 
 #[derive(Deserialize)]
@@ -108,6 +121,20 @@ impl Grants {
     pub fn parse(text: &str) -> anyhow::Result<Self> {
         let file: GrantsFile =
             toml::from_str(text).map_err(|e| anyhow::anyhow!("grants file is invalid: {e}"))?;
+        let mut restricted: HashMap<String, HashSet<String>> = HashMap::new();
+        for collection in file.restricted_collections {
+            anyhow::ensure!(
+                valid_name(&collection.consumer) && valid_name(&collection.domain),
+                "restricted collection has an invalid consumer or domain"
+            );
+            anyhow::ensure!(
+                restricted
+                    .entry(collection.consumer)
+                    .or_default()
+                    .insert(collection.domain),
+                "restricted collection appears twice"
+            );
+        }
         let mut clients = HashMap::new();
         for entry in file.clients {
             let id = entry.id.trim().to_string();
@@ -128,10 +155,21 @@ impl Grants {
                 for action in grant.actions {
                     match action.as_str() {
                         "read" => permissions.read = true,
+                        "assert-source-scope" => permissions.assert_source_scope = true,
                         "write" => permissions.write = true,
                         other => anyhow::bail!("client {id} grants an unknown action {other:?}"),
                     }
                 }
+            }
+            for (domain, permissions) in &domains {
+                anyhow::ensure!(
+                    !permissions.assert_source_scope
+                        || (permissions.read
+                            && restricted
+                                .get(&entry.consumer)
+                                .is_some_and(|domains| domains.contains(domain))),
+                    "client {id} needs read access to a restricted collection to assert source scope"
+                );
             }
             let previous = clients.insert(
                 id.clone(),
@@ -145,7 +183,10 @@ impl Grants {
                 "client {id} appears twice in the grants file"
             );
         }
-        Ok(Self { clients })
+        Ok(Self {
+            clients,
+            restricted,
+        })
     }
 
     fn check(&self, client: &str, domain: &str, action: Action) -> Result<Caller, ApiError> {
@@ -158,8 +199,15 @@ impl Grants {
         };
         let grants = self.clients.get(client).ok_or_else(forbidden)?;
         let permissions = grants.domains.get(domain).copied().unwrap_or_default();
+        let restricted = self
+            .restricted
+            .get(&grants.consumer)
+            .is_some_and(|domains| domains.contains(domain));
         let allowed = match action {
-            Action::Read => permissions.read,
+            Action::Read => permissions.read && !restricted,
+            Action::SearchRestricted => {
+                restricted && permissions.read && permissions.assert_source_scope
+            }
             Action::Write => permissions.write,
         };
         if !allowed {

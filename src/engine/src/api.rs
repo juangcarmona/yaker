@@ -26,12 +26,15 @@ use crate::{
     source::{self, MediaType},
     store::{
         Expected, FailureView, OperationView, Publication, PublishOutcome, ScopeRef, SearchHit,
+        SourceRevision,
     },
 };
 
 /// Room for JSON escaping of the largest accepted text plus the other fields.
 const BODY_SLACK: usize = 64 * 1024;
 const JSON_ESCAPE_FACTOR: usize = 6;
+const MAX_RESTRICTED_SEARCH_BYTES: usize = 64 * 1024;
+const MAX_SOURCE_REVISIONS: usize = 256;
 
 type ApiResult = Result<Response, ApiError>;
 
@@ -64,6 +67,17 @@ struct SearchBody {
     mode: SearchMode,
     #[schema(minimum = 1, example = 5)]
     limit: Option<usize>,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+#[schema(rename_all = "camelCase")]
+struct RestrictedSearchBody {
+    query: String,
+    mode: SearchMode,
+    limit: Option<usize>,
+    #[schema(max_items = 256)]
+    source_revisions: Vec<SourceRevision>,
 }
 
 #[derive(ToSchema)]
@@ -111,9 +125,10 @@ impl Modify for BearerAuth {
 #[openapi(
     info(title = "YAKER API", description = "Publish, search and withdraw versioned text sources. Obtain an access token from the configured issuer; grants determine the permitted consumer and domain."),
     servers((url = "./", description = "Service serving this OpenAPI document")),
-    paths(live, ready, publish, operation, withdraw, search),
+    paths(live, ready, publish, operation, withdraw, search, search_restricted),
     components(schemas(PublishBody, SearchBody, SearchMode, SearchResponse, SearchHit,
-        OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail)),
+        OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail,
+        RestrictedSearchBody, SourceRevision)),
     modifiers(&BearerAuth)
 )]
 struct ApiDoc;
@@ -128,6 +143,10 @@ pub fn router(engine: Arc<Engine>) -> Router {
         )
         .route("/v1/domains/{domain}/operations/{id}", get(operation))
         .route("/v1/domains/{domain}/search", post(search))
+        .route(
+            "/v1/domains/{domain}/search/restricted",
+            post(search_restricted),
+        )
         .merge(
             SwaggerUi::new("/swagger-ui")
                 .url("/openapi.json", ApiDoc::openapi())
@@ -463,18 +482,48 @@ async fn search(
     headers: HeaderMap,
     body: Body,
 ) -> ApiResult {
+    search_collection(engine, params, headers, body, Action::Read).await
+}
+
+#[utoipa::path(post, path = "/v1/domains/{domain}/search/restricted", tag = "Search",
+    params(("domain" = String, Path, description = "Granted restricted domain")),
+    request_body(content = RestrictedSearchBody, description = "Exact source revisions. An empty list authorizes no results. Maximum body size is 64 KiB."),
+    security(("bearerAuth" = [])),
+    responses((status = 200, description = "Ranked current passages from the asserted scope", body = SearchResponse),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Restricted read and source-scope assertion grants required", body = ErrorResponse),
+        (status = 413, description = "Request too large", body = ErrorResponse),
+        (status = 422, description = "Invalid query, mode, result limit or source scope", body = ErrorResponse),
+        (status = 503, description = "Service or semantic search unavailable", body = ErrorResponse)))]
+async fn search_restricted(
+    State(engine): State<Arc<Engine>>,
+    params: Result<Path<String>, PathRejection>,
+    headers: HeaderMap,
+    body: Body,
+) -> ApiResult {
+    search_collection(engine, params, headers, body, Action::SearchRestricted).await
+}
+
+async fn search_collection(
+    engine: Arc<Engine>,
+    params: Result<Path<String>, PathRejection>,
+    headers: HeaderMap,
+    body: Body,
+    action: Action,
+) -> ApiResult {
     let domain = path(params)?;
-    let caller = engine
-        .auth
-        .authorize(&headers, &domain, Action::Read)
-        .await?;
+    let caller = engine.auth.authorize(&headers, &domain, action).await?;
     let limits = &engine.config.limits;
-    let bytes = read_body(
-        body,
-        limits.max_query_chars * 4 * JSON_ESCAPE_FACTOR + BODY_SLACK,
-    )
-    .await?;
-    let body = json_object(&bytes)?;
+    let body_limit = match action {
+        Action::SearchRestricted => MAX_RESTRICTED_SEARCH_BYTES,
+        _ => limits.max_query_chars * 4 * JSON_ESCAPE_FACTOR + BODY_SLACK,
+    };
+    let bytes = read_body(body, body_limit).await?;
+    let mut body = json_object(&bytes)?;
+    let allowed = match action {
+        Action::SearchRestricted => Some(source_revisions(&mut body)?),
+        _ => None,
+    };
 
     let query = optional_string(&body, "query", "invalid_query")?
         .filter(|q| !q.trim().is_empty())
@@ -518,14 +567,51 @@ async fn search(
             })?,
     };
 
+    let allowed = allowed.as_deref();
+    if allowed.is_some_and(<[SourceRevision]>::is_empty) {
+        return Ok(Json(json!({ "results": [] })).into_response());
+    }
+
     let results = match engine.store.find_scope(scope(&caller, &domain)).await? {
         None => Vec::new(),
         Some(scope_id) => match mode {
-            Mode::Text => engine.store.search_text(scope_id, query, limit).await?,
-            Mode::Semantic => semantic(&engine, scope_id, query, limit).await?,
+            Mode::Text => {
+                engine
+                    .store
+                    .search_text(scope_id, query, limit, allowed)
+                    .await?
+            }
+            Mode::Semantic => semantic(&engine, scope_id, query, limit, allowed).await?,
         },
     };
     Ok(Json(json!({ "results": results })).into_response())
+}
+
+fn source_revisions(body: &mut Map<String, Value>) -> Result<Vec<SourceRevision>, ApiError> {
+    let invalid = || {
+        ApiError::unprocessable(
+            "invalid_source_scope",
+            format!(
+                "Send sourceRevisions as an array of up to {MAX_SOURCE_REVISIONS} exact source keys and revisions."
+            ),
+        )
+    };
+    let Some(Value::Array(entries)) = body.remove("sourceRevisions") else {
+        return Err(invalid());
+    };
+    if entries.len() > MAX_SOURCE_REVISIONS {
+        return Err(invalid());
+    }
+    let mut revisions: Vec<SourceRevision> =
+        serde_json::from_value(Value::Array(entries)).map_err(|_| invalid())?;
+    if revisions.iter().any(|entry| {
+        !source::valid_source_key(&entry.source_key) || !source::valid_revision(&entry.revision)
+    }) {
+        return Err(invalid());
+    }
+    revisions.sort_unstable();
+    revisions.dedup();
+    Ok(revisions)
 }
 
 async fn semantic(
@@ -533,6 +619,7 @@ async fn semantic(
     scope_id: i64,
     query: &str,
     limit: usize,
+    allowed: Option<&[SourceRevision]>,
 ) -> Result<Vec<SearchHit>, ApiError> {
     let Some(generation) = engine.store.active_generation(scope_id).await? else {
         return Ok(Vec::new());
@@ -570,7 +657,7 @@ async fn semantic(
     };
     engine
         .store
-        .search_semantic(scope_id, &generation, &vector, limit)
+        .search_semantic(scope_id, &generation, &vector, limit, allowed)
         .await
 }
 

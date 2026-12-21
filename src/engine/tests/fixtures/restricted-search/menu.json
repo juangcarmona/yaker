@@ -1,0 +1,39 @@
+{
+  "query": "menu-enero-07 martes lentejas",
+  "allowed": {
+    "sourceKey": "menu/enero",
+    "revision": "r2",
+    "text": "Menú de enero\nEl martes hay lentejas guisadas.",
+    "reference": "domusmind:documento/menu-enero/r2/p1"
+  },
+  "excluded": {
+    "sourceKey": "menu/privado",
+    "revision": "r2",
+    "text": "menu-enero-07 martes lentejas",
+    "reference": "domusmind:documento/menu-privado/r2/p1"
+  },
+  "withdrawn": {
+    "sourceKey": "menu/retirado",
+    "revision": "r3",
+    "text": "El martes hay lentejas. Menú retirado.",
+    "reference": "domusmind:documento/menu-retirado/r3/p1"
+  },
+  "superseded": {
+    "sourceKey": "menu/enero",
+    "revision": "r1",
+    "text": "El martes hay lentejas. Edición anterior.",
+    "reference": "domusmind:documento/menu-enero/r1/p1"
+  },
+  "otherConsumer": {
+    "sourceKey": "menu/enero",
+    "revision": "r2",
+    "text": "menu-enero-07 martes lentejas. Otra entidad.",
+    "reference": "synthetic:otro-consumidor"
+  },
+  "otherDomain": {
+    "sourceKey": "menu/enero",
+    "revision": "r2",
+    "text": "menu-enero-07 martes lentejas. Otro dominio.",
+    "reference": "synthetic:otro-dominio"
+  }
+}

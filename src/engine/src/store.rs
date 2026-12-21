@@ -3,7 +3,7 @@
 use std::time::Duration;
 
 use chrono::Utc;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sqlx::{PgConnection, PgPool, Postgres, Transaction, postgres::PgPoolOptions};
 use uuid::Uuid;
@@ -23,6 +23,25 @@ pub struct ScopeRef<'a> {
     pub consumer: &'a str,
     pub domain: &'a str,
 }
+
+#[derive(Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord, utoipa::ToSchema)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[schema(rename_all = "camelCase")]
+pub struct SourceRevision {
+    pub source_key: String,
+    pub revision: String,
+}
+
+// These parameter positions are shared by both search modes.
+const RESTRICTED_REVISIONS: &str = "WITH allowed_revisions AS MATERIALIZED (
+    SELECT r.id
+    FROM unnest($5::text[], $6::text[]) AS allowed(source_key, revision)
+    JOIN sources s ON s.scope_id = $1 AND s.source_key = allowed.source_key
+    JOIN revisions r ON r.id = s.active_revision_id AND r.source_id = s.id
+                    AND r.revision = allowed.revision AND r.state = 'ready'
+)";
+
+const RESTRICTED_JOIN: &str = "JOIN allowed_revisions a ON a.id = r.id";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Expected {
@@ -531,6 +550,7 @@ impl Store {
         scope_id: i64,
         query: &str,
         limit: usize,
+        allowed: Option<&[SourceRevision]>,
     ) -> Result<Vec<SearchHit>, ApiError> {
         let parsed: String = sqlx::query_scalar("SELECT websearch_to_tsquery('simple', $1)::text")
             .bind(query)
@@ -549,23 +569,33 @@ impl Store {
         } else {
             parsed.replace(" & ", " | ")
         };
-        let hits = sqlx::query_as::<_, SearchHit>(
-            "SELECT p.body AS text, s.source_key, r.revision, r.reference, p.start_line, p.end_line
+        let (cte, join) = allowed.map_or(("", ""), |_| (RESTRICTED_REVISIONS, RESTRICTED_JOIN));
+        let sql = format!(
+            "{cte}
+             SELECT p.body AS text, s.source_key, r.revision, r.reference, p.start_line, p.end_line
              FROM passages p
              JOIN revisions r ON r.id = p.revision_id
              JOIN sources s ON s.active_revision_id = r.id
+             {join}
              WHERE s.scope_id = $1 AND p.lexemes @@ $2::tsquery
              ORDER BY (SELECT count(*) FROM unnest($4::text[]) AS identifier(term)
                        WHERE term = ANY(regexp_split_to_array(lower(p.body), '[^[:alnum:]_-]+')))
                       DESC, ts_rank_cd(p.lexemes, $2::tsquery) DESC, s.source_key, p.ordinal
-             LIMIT $3",
-        )
-        .bind(scope_id)
-        .bind(&tsquery)
-        .bind(limit as i64)
-        .bind(&identifiers)
-        .fetch_all(&self.pool)
-        .await?;
+             LIMIT $3"
+        );
+        let mut query = sqlx::query_as::<_, SearchHit>(&sql)
+            .bind(scope_id)
+            .bind(&tsquery)
+            .bind(limit as i64)
+            .bind(&identifiers);
+        if let Some(allowed) = allowed {
+            let (keys, revisions): (Vec<_>, Vec<_>) = allowed
+                .iter()
+                .map(|pair| (pair.source_key.as_str(), pair.revision.as_str()))
+                .unzip();
+            query = query.bind(keys).bind(revisions);
+        }
+        let hits = query.fetch_all(&self.pool).await?;
         Ok(hits)
     }
 
@@ -593,6 +623,7 @@ impl Store {
         generation: &Generation,
         vector: &[f32],
         limit: usize,
+        allowed: Option<&[SourceRevision]>,
     ) -> Result<Vec<SearchHit>, ApiError> {
         if vector.len() != generation.dimensions {
             return Err(ApiError::unavailable(
@@ -616,22 +647,32 @@ impl Store {
                 "The semantic index changed during the search. Retry the request.",
             ));
         }
-        let hits = sqlx::query_as::<_, SearchHit>(
-            "SELECT p.body AS text, s.source_key, r.revision, r.reference, p.start_line, p.end_line
+        let (cte, join) = allowed.map_or(("", ""), |_| (RESTRICTED_REVISIONS, RESTRICTED_JOIN));
+        let sql = format!(
+            "{cte}
+             SELECT p.body AS text, s.source_key, r.revision, r.reference, p.start_line, p.end_line
              FROM passage_vectors v
              JOIN passages p ON p.id = v.passage_id
              JOIN revisions r ON r.id = p.revision_id
              JOIN sources s ON s.active_revision_id = r.id
-             WHERE v.generation_id = $1 AND s.scope_id = $2
+             {join}
+             WHERE s.scope_id = $1 AND v.generation_id = $2
              ORDER BY v.embedding <=> $3::vector, s.source_key, p.ordinal
-             LIMIT $4",
-        )
-        .bind(generation.id)
-        .bind(scope_id)
-        .bind(to_pgvector(vector))
-        .bind(limit as i64)
-        .fetch_all(&mut *tx)
-        .await?;
+             LIMIT $4"
+        );
+        let mut query = sqlx::query_as::<_, SearchHit>(&sql)
+            .bind(scope_id)
+            .bind(generation.id)
+            .bind(to_pgvector(vector))
+            .bind(limit as i64);
+        if let Some(allowed) = allowed {
+            let (keys, revisions): (Vec<_>, Vec<_>) = allowed
+                .iter()
+                .map(|pair| (pair.source_key.as_str(), pair.revision.as_str()))
+                .unzip();
+            query = query.bind(keys).bind(revisions);
+        }
+        let hits = query.fetch_all(&mut *tx).await?;
         tx.commit().await?;
         Ok(hits)
     }

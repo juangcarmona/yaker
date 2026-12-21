@@ -16,6 +16,8 @@ description: Runtime behavior and important interactions between building blocks
 4. Authorize the reader. Text search needs no embedding. For semantic search, capture the active profile and generation, embed the query and recheck the generation in the search snapshot. If it changed, discard the vector and retry once against the new profile or return an explicit error.
 5. Rank only authorized, active passages and project their original text and locations. For the [handbook example](../../product/model/journeys/jrn-find-evidence.md), the reference resolves to `returns.md`, revision `r1`, line 2.
 
+The [restricted search proposal](restricted-source-search.md) adds an explicit source-revision scope for service readers of a restricted collection.
+
 ### Withdraw while work is pending
 
 Lock the scoped source, verify the expected revision and advance its generation. Clear the active pointer and invalidate pending jobs and staged copies in the same transaction. Acknowledge only after commit. A worker finishing late fails its generation check. A request that starts after acknowledgment cannot return the old text; an already delivered copy cannot be recalled. Purge unreachable data once the configured erasure period has passed. Without one, keep it hidden and stored.
