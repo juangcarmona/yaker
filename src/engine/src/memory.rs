@@ -14,6 +14,8 @@ use uuid::Uuid;
 
 use crate::{Engine, auth::Caller, error::ApiError};
 
+mod snapshots;
+
 type Result<T> = std::result::Result<T, ApiError>;
 type Tx<'a> = Transaction<'a, Postgres>;
 
@@ -37,6 +39,7 @@ pub fn routes() -> Router<Arc<Engine>> {
             "/v1/memory/spaces/{space}/handoffs/{handoff}/receipt",
             put(acknowledge),
         )
+        .merge(snapshots::routes())
         .layer(DefaultBodyLimit::max(16 * 1024))
 }
 

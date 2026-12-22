@@ -15,6 +15,7 @@ configuration. Revoking a handoff takes effect in its database transaction.
 | Create a private space | `POST /v1/memory/spaces` with `purpose` and `expiresAt` |
 | Create or replace an entry | `PUT /v1/memory/spaces/{space}/entries/{entry}` with `text` and `expectedRevision` |
 | Read current or retained revision | `GET` on the entry or its `/revisions/{revision}` |
+| List or filter current notes | `POST` on the space’s `/snapshots` with `{}` or a `query` string, then `GET` the returned snapshot with optional `after` and `limit` |
 | Withdraw an entry | `DELETE` on the entry |
 | Close a space to new writes | `PUT /v1/memory/spaces/{space}/close` |
 | Seal a handoff | `PUT /v1/memory/spaces/{space}/handoffs/{handoff}` with `recipient` and ordered `entries` of `entryId` and `revision` |
@@ -26,6 +27,10 @@ A new entry uses null `expectedRevision`. Subsequent writes use the observed
 revision. A repeated identical write or receipt is idempotent while its binding
 remains current. Replacing or withdrawing a required entry withholds the
 handoff. The recipient never gains access to the rest of the private space.
+
+Listing snapshots pin eligible revisions for ten minutes. New entries do not
+change an existing snapshot. Withdrawn entries disappear immediately. Optional
+queries perform text matching within the owned space without using embeddings.
 
 Each space requires a caller-selected expiry up to 30 days. This is a local pilot
 ceiling, not a production retention policy. The candidate bounds entries to 8

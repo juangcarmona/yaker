@@ -179,6 +179,73 @@ async fn private_revision_restart_complete_handoff_and_revocation() {
     assert_eq!(fetched["text"], original);
     assert_eq!(fetched["revision"], 1);
 
+    let snapshots = format!("{space}/snapshots");
+    let start = checked(
+        api.call("dolphin", Method::POST, &snapshots, Some(json!({})))
+            .await,
+        StatusCode::CREATED,
+    )
+    .await;
+    let snapshot = format!("{snapshots}/{}", start["id"].as_str().unwrap());
+    checked(
+        api.call("editorial-specialist", Method::GET, &snapshot, None)
+            .await,
+        StatusCode::NOT_FOUND,
+    )
+    .await;
+    let first_page = checked(
+        api.call("dolphin", Method::GET, &format!("{snapshot}?limit=1"), None)
+            .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(first_page["entries"].as_array().unwrap().len(), 1);
+    let after = first_page["nextAfter"].as_i64().unwrap();
+    let late = Uuid::new_v4();
+    checked(
+        api.call(
+            "dolphin",
+            Method::PUT,
+            &notes(late),
+            body("New note after the snapshot.", None),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let remaining = checked(
+        api.call(
+            "dolphin",
+            Method::GET,
+            &format!("{snapshot}?after={after}"),
+            None,
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(remaining["entries"].as_array().unwrap().len(), 2);
+    assert!(remaining["nextAfter"].is_null());
+    let filtered = checked(
+        api.call(
+            "dolphin",
+            Method::POST,
+            &snapshots,
+            Some(json!({"query": "regression evidence"})),
+        )
+        .await,
+        StatusCode::CREATED,
+    )
+    .await;
+    let filtered = format!("{snapshots}/{}", filtered["id"].as_str().unwrap());
+    let matched = checked(
+        api.call("dolphin", Method::GET, &filtered, None).await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(matched["entries"].as_array().unwrap().len(), 1);
+    assert_eq!(matched["entries"][0]["id"], extra.to_string());
+
     let handoff = format!("{space}/handoffs/{}", Uuid::new_v4());
     let manifest = |recipient| {
         Some(json!({"recipient": recipient, "entries": [
@@ -326,6 +393,12 @@ async fn private_revision_restart_complete_handoff_and_revocation() {
         StatusCode::NOT_FOUND,
     )
     .await;
+    let after_withdrawal = checked(
+        api.call("dolphin", Method::GET, &snapshot, None).await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(after_withdrawal["entries"].as_array().unwrap().len(), 2);
     service.stop().await;
     harness.finish().await;
 }

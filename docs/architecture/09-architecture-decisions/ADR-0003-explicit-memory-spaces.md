@@ -35,7 +35,8 @@ design before real data can be admitted.
 The existing API, grants and indexing can run with memory disabled for every
 client. Neither a new service nor a new model is needed. The first candidate
 covers exact private reads and writes, history, close and withdrawal, plus a
-complete bounded handoff. Stable listing, ranked recall, shared-space controls,
+complete bounded handoff and stable private text query snapshots. Semantic
+recall, shared-space controls,
 multi-recipient handoffs, accepted decisions and results, physical erasure and
 tested restore remain later increments. The applied product change retains all
 of them.
