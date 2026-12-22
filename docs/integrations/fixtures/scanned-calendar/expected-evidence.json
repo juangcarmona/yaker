@@ -1,0 +1,45 @@
+{
+  "pageCount": 1,
+  "referencePixels": [1200, 800],
+  "regions": {
+    "month": [55, 37, 500, 94],
+    "day21": [340, 140, 740, 240],
+    "day22": [740, 140, 1140, 240],
+    "general": [60, 240, 340, 460],
+    "vegetariano": [60, 460, 340, 680],
+    "general21": [340, 240, 740, 460],
+    "general22": [740, 240, 1140, 460],
+    "vegetariano21": [340, 460, 740, 680],
+    "vegetariano22": [740, 460, 1140, 680]
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "date": "2043-12-21",
+      "variant": "general",
+      "dish": "Arroz con setas",
+      "anchors": {"month": "month", "day": "day21", "variant": "general", "dish": "general21"}
+    },
+    {
+      "page": 1,
+      "date": "2043-12-22",
+      "variant": "general",
+      "dish": "Merluza al limón",
+      "anchors": {"month": "month", "day": "day22", "variant": "general", "dish": "general22"}
+    },
+    {
+      "page": 1,
+      "date": "2043-12-21",
+      "variant": "vegetariano",
+      "dish": "Garbanzos con espinacas",
+      "anchors": {"month": "month", "day": "day21", "variant": "vegetariano", "dish": "vegetariano21"}
+    },
+    {
+      "page": 1,
+      "date": "2043-12-22",
+      "variant": "vegetariano",
+      "dish": "Calabaza con lentejas",
+      "anchors": {"month": "month", "day": "day22", "variant": "vegetariano", "dish": "vegetariano22"}
+    }
+  ]
+}

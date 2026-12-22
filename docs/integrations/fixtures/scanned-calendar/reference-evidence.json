@@ -1,0 +1,53 @@
+{
+  "pageCount": 1,
+  "evidence": [
+    {
+      "page": 1,
+      "date": "2043-12-21",
+      "variant": "general",
+      "dish": "Arroz con setas",
+      "boxes": {
+        "month": [62, 47, 432, 83],
+        "day": [458, 176, 622, 204],
+        "variant": [131, 317, 269, 382],
+        "dish": [414, 335, 666, 363]
+      }
+    },
+    {
+      "page": 1,
+      "date": "2043-12-22",
+      "variant": "general",
+      "dish": "Merluza al limón",
+      "boxes": {
+        "month": [62, 47, 432, 83],
+        "day": [848, 176, 1031, 204],
+        "variant": [131, 317, 269, 382],
+        "dish": [807, 334, 1073, 363]
+      }
+    },
+    {
+      "page": 1,
+      "date": "2043-12-21",
+      "variant": "vegetariano",
+      "dish": "Garbanzos con espinacas",
+      "boxes": {
+        "month": [62, 47, 432, 83],
+        "day": [458, 176, 622, 204],
+        "variant": [90, 536, 310, 603],
+        "dish": [419, 536, 662, 605]
+      }
+    },
+    {
+      "page": 1,
+      "date": "2043-12-22",
+      "variant": "vegetariano",
+      "dish": "Calabaza con lentejas",
+      "boxes": {
+        "month": [62, 47, 432, 83],
+        "day": [848, 176, 1031, 204],
+        "variant": [90, 536, 310, 603],
+        "dish": [763, 555, 1117, 586]
+      }
+    }
+  ]
+}

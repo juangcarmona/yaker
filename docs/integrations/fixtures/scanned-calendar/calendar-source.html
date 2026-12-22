@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Calendario de comidas sintético</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1200px; height: 800px; background: #f9f8f2; color: #242424; font-family: "DejaVu Sans", sans-serif; }
+  h1 { position: absolute; top: 42px; left: 60px; margin: 0; font-size: 42px; }
+  p { position: absolute; top: 93px; left: 60px; margin: 0; font-size: 21px; }
+  .calendar { position: absolute; top: 140px; left: 60px; display: grid; grid-template-columns: 280px 400px 400px; grid-template-rows: 100px 220px 220px; outline: 2px solid #484848; }
+  .cell { display: grid; place-items: center; border: 1px solid #484848; text-align: center; padding: 20px; font-size: 32px; }
+  .header, .variant { background: #e6e5df; font-weight: bold; }
+  footer { position: absolute; bottom: 58px; left: 60px; font-size: 19px; }
+</style>
+<h1>Diciembre 2043</h1>
+<p>Calendario de comidas</p>
+<div class="calendar">
+  <div class="cell header">Menú</div>
+  <div class="cell header">Lunes 21</div>
+  <div class="cell header">Martes 22</div>
+  <div class="cell variant">Menú general</div>
+  <div class="cell">Arroz con setas</div>
+  <div class="cell">Merluza al limón</div>
+  <div class="cell variant">Menú vegetariano</div>
+  <div class="cell">Garbanzos con espinacas</div>
+  <div class="cell">Calabaza con lentejas</div>
+</div>
+<footer>Ejemplo ficticio · Comida del mediodía</footer>
+</html>
