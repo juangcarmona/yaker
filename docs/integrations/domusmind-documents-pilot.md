@@ -17,7 +17,9 @@ Run this project on the Bastion Linux host with Docker, Compose, BuildKit and ac
 
 The backend reads `domusmind.env` from the generated owner-only runtime directory. The private file supplies `Yaker__BaseUrl`, `Yaker__TokenEndpoint`, `Yaker__Domain` and both service credentials. The caller needs the restricted search operation from the candidate contract. A co-located process can use the loopback URLs directly. A backend on another host needs a trusted tunnel with both ports forwarded or a private route agreed in infra.homelab.
 
-## Build and start
+## Build and initialize a disposable pilot
+
+For the existing Bastion pilot, use the [durable startup](#persistent-local-operations) with its seeded identity volume. The base-only startup below is for initial provisioning on a host where the pilot listeners are free.
 
 Use a worktree containing the pilot. The command builds from the exact runtime revision using the Cargo lockfile and pinned base images. The Dockerfile can still build with its default bases for other environments.
 
