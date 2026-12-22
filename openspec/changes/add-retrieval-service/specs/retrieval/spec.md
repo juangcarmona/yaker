@@ -12,8 +12,8 @@ Lets independent applications publish, withdraw and search plain-text and Markdo
 
 The service SHALL authorize each request for exactly one collection scope from the caller's verified identity and configured grants, before it reads or changes any source. Read access SHALL permit search only. Publication, operation status and withdrawal SHALL require write access. A denied request SHALL change no state and SHALL disclose no source, revision, count or operation detail.
 
-<!-- pdac:cite id="BR-ISOLATION" digest="sha256:24636074dbea2f96804d2f54fd430fec7b10c9a56613e87c432b444b12516e0b" -->
-<!-- pdac:cite id="TERM-SCOPE" digest="sha256:11cc05e7bab195a9e5e625d71b05286fa515186163b52203eda84d160b5f73be" -->
+<!-- pdac:cite id="BR-ISOLATION" digest="sha256:de07be628c364e383d7455f8cb8065e5390a7f4f73d0d531d6d998241d103aaa" -->
+<!-- pdac:cite id="TERM-SCOPE" digest="sha256:307284826ed36a7e88366ef4d48bd6f4ad6888fcc9464584dc525a498123be00" -->
 <!-- pdac:cite id="FR-SOURCE-LIFECYCLE" digest="sha256:6cc896a8e20268c3ad5e48aac72f0776bb712ae92a32e1d3160fad056bb01b96" anchor="DENY" -->
 <!-- pdac:cite id="FR-TRACEABLE-SEARCH" digest="sha256:ac6f2de123b9d316b4fba4fdafcd0f1013617db235f33c9d35f3c70a5bca928e" anchor="SCOPE" -->
 
@@ -49,7 +49,7 @@ The service SHALL accept `text/plain` and `text/markdown` sources only, SHALL me
 The service SHALL treat a source key and revision as one publication, SHALL return the existing operation for an identical retry, and SHALL refuse reuse of a revision with different content. A replacement SHALL become searchable only when it is complete, and the previous revision SHALL remain the searchable one until then and after any failure.
 
 <!-- pdac:cite id="UC-PUBLISH" digest="sha256:8e64ee1391a5b9956ccd468e28eb641406f888d61280f67faecb3d1f59799dc9" -->
-<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:b809774f376afc12c8b6277298c57da625f58961ef76640a9b1323a1025565d6" -->
+<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:7f4eb41d234768ba80d394415e5cb7964d1321bca679ac84a1825149323eaad7" -->
 <!-- pdac:cite id="FR-SOURCE-LIFECYCLE" digest="sha256:6cc896a8e20268c3ad5e48aac72f0776bb712ae92a32e1d3160fad056bb01b96" anchor="REPLACE" -->
 
 #### Scenario: Identical retry
@@ -72,7 +72,7 @@ The service SHALL treat a source key and revision as one publication, SHALL retu
 The service SHALL remove a withdrawn source from both search modes at once, SHALL stop any pending publication of it from becoming searchable, and SHALL keep the withdrawal in force after the database is restored from an earlier backup.
 
 <!-- pdac:cite id="UC-WITHDRAW" digest="sha256:b767f4f55bb08467f24bc6741601ed83dd130efbb350b2acce10810dd80785d9" -->
-<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:b809774f376afc12c8b6277298c57da625f58961ef76640a9b1323a1025565d6" -->
+<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:7f4eb41d234768ba80d394415e5cb7964d1321bca679ac84a1825149323eaad7" -->
 <!-- pdac:cite id="FR-SOURCE-LIFECYCLE" digest="sha256:6cc896a8e20268c3ad5e48aac72f0776bb712ae92a32e1d3160fad056bb01b96" anchor="WITHDRAW" -->
 <!-- pdac:cite id="FR-SOURCE-LIFECYCLE" digest="sha256:6cc896a8e20268c3ad5e48aac72f0776bb712ae92a32e1d3160fad056bb01b96" anchor="RESTORE" -->
 
@@ -107,7 +107,7 @@ When the operator configures an erasure period, the service SHALL erase the text
 Search SHALL return only passages from the current revisions of the caller's collection. Each result SHALL carry its excerpt, source key, revision, reference and line range. The service SHALL enforce the configured query length in code points and the configured result counts, and SHALL refuse to start when a limit is zero or negative or when the default count exceeds the maximum.
 
 <!-- pdac:cite id="UC-SEARCH" digest="sha256:dcedc59aaee6f63f4afdfb29be91b18c9f60f9b6e7f733b6e8f3a5bc5d3d3793" -->
-<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:b809774f376afc12c8b6277298c57da625f58961ef76640a9b1323a1025565d6" -->
+<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:7f4eb41d234768ba80d394415e5cb7964d1321bca679ac84a1825149323eaad7" -->
 <!-- pdac:cite id="FR-TRACEABLE-SEARCH" digest="sha256:ac6f2de123b9d316b4fba4fdafcd0f1013617db235f33c9d35f3c70a5bca928e" anchor="LIMIT" -->
 
 #### Scenario: Default limits

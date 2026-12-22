@@ -13,10 +13,10 @@ The accepted product model describes a retrieval service that nobody can run yet
 <!-- pdac:cite id="UC-SEARCH" digest="sha256:dcedc59aaee6f63f4afdfb29be91b18c9f60f9b6e7f733b6e8f3a5bc5d3d3793" -->
 <!-- pdac:cite id="UC-WITHDRAW" digest="sha256:b767f4f55bb08467f24bc6741601ed83dd130efbb350b2acce10810dd80785d9" -->
 - Every request is checked against the caller's grants for one collection scope before anything is looked up.
-<!-- pdac:cite id="BR-ISOLATION" digest="sha256:24636074dbea2f96804d2f54fd430fec7b10c9a56613e87c432b444b12516e0b" -->
-<!-- pdac:cite id="TERM-SCOPE" digest="sha256:11cc05e7bab195a9e5e625d71b05286fa515186163b52203eda84d160b5f73be" -->
+<!-- pdac:cite id="BR-ISOLATION" digest="sha256:de07be628c364e383d7455f8cb8065e5390a7f4f73d0d531d6d998241d103aaa" -->
+<!-- pdac:cite id="TERM-SCOPE" digest="sha256:307284826ed36a7e88366ef4d48bd6f4ad6888fcc9464584dc525a498123be00" -->
 - Only the current complete revision of a source is searchable, and a withdrawal survives a database restore.
-<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:b809774f376afc12c8b6277298c57da625f58961ef76640a9b1323a1025565d6" -->
+<!-- pdac:cite id="BR-CURRENT-SOURCE" digest="sha256:7f4eb41d234768ba80d394415e5cb7964d1321bca679ac84a1825149323eaad7" -->
 <!-- pdac:cite id="FR-SOURCE-LIFECYCLE" digest="sha256:6cc896a8e20268c3ad5e48aac72f0776bb712ae92a32e1d3160fad056bb01b96" -->
 - Embeddings come from an operator-configured OpenAI-compatible endpoint. Each index generation records its profile and dimensions, and incompatible vectors are refused.
 <!-- pdac:cite id="CON-INDEPENDENCE" digest="sha256:dc18f42c83e7a4be5e9270ad5b8af9849934c9b739ee5211ea419dfa447c52bb" -->

@@ -1,23 +1,23 @@
 ---
 id: ACT-PUBLISHER
 type: actor
-title: Source publisher
+title: Source and memory publisher
 status: draft
 actor-kind: external-system
 ---
 
 ## Purpose
 
-A publishing application keeps a domain's searchable copy in step with its source of record.
+A publishing application maintains externally owned searchable documents or explicitly submits memory entries to YAKER as their durable record.
 
 ## Goals
 
-Know which revision readers can find, and correct or withdraw it without leaving stale passages behind.
+Know which content revision readers can retrieve, correct or withdraw it without stale passages, and prepare bounded work handoffs.
 
 ## Responsibilities
 
-Supply authorized content, a stable source key, a new revision and a reference that the reader can resolve. Check publication status and report failures to the source owner.
+Supply authorized content, stable identity, new revision, provenance and expected versions. Track readiness and report failures. For memory, declare structured kind and supporting references, including registered derivation links for copies and summaries.
 
 ## Boundaries
 
-Publishing rights do not confer read access or authority over another domain. The publisher cannot choose a vector space on a request.
+Writing does not confer reading, space management, approval or authority over another scope. Preparing a handoff does not authorize sharing private dependencies. The publisher cannot choose an embedding profile on a request or assert trusted author/instance identity through body text.
