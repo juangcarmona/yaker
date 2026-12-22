@@ -57,7 +57,19 @@ jobs:
         run: cargo fmt --all --check
       - name: Lint
         run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Build pinned predecessor for journal compatibility
+        env:
+          YAKER_PREDECESSOR_REVISION: a1a46d2b4253c003080b957c89957e42ce98014b
+        run: |
+          git fetch --no-tags --depth=1 origin "$YAKER_PREDECESSOR_REVISION"
+          predecessor_src="$RUNNER_TEMP/yaker-predecessor-src"
+          mkdir "$predecessor_src"
+          git archive "$YAKER_PREDECESSOR_REVISION" Cargo.toml Cargo.lock src/engine | tar -x -C "$predecessor_src"
+          cargo build --locked --manifest-path "$predecessor_src/Cargo.toml" --bin yaker --target-dir "$PWD/target"
+          cp target/debug/yaker "$RUNNER_TEMP/yaker-predecessor"
       - name: Test, including the PostgreSQL checks
+        env:
+          YAKER_PREDECESSOR_BINARY: ${{ runner.temp }}/yaker-predecessor
         run: cargo test --locked -- --include-ignored
 
   image:
