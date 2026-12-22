@@ -17,7 +17,7 @@ Exact withdrawal fences named revisions and work already associated with the sou
 
 Add an explicit, idempotent retirement resource for the literal source key under the authenticated consumer and granted domain. Keep the existing write grant and the ordinary exact-withdrawal route. A different credential for the same consumer cannot bypass the tombstone.
 
-Commit the PostgreSQL fence before appending the permanent journal record. This hides the active revision and invalidates pending work while a receipt is unresolved. Sync the record to the independent journal before marking the fence confirmed and returning the source-retirement receipt. Startup replays the journal before opening the API or starting workers.
+Commit the PostgreSQL fence before appending the permanent journal record. This hides the active revision and invalidates pending work while a receipt is unresolved. A failed append or sync leaves the database fence pending. Repeat requests can confirm only after a journal record is durable, even when the database already excludes the source. Mark the fence confirmed and commit before returning the source-retirement receipt. Startup replays the journal before opening the API or starting workers.
 
 Frame permanent records with a non-UTF-8 prefix followed by JSON metadata. The previous binary reads the entire file as UTF-8 before parsing any record, so even its permissive replay cannot silently skip a permanent retirement. Current readers preserve legacy revision records and reject malformed or unknown permanent frames.
 

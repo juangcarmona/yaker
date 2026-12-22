@@ -353,6 +353,137 @@ async fn failed_confirmation_stays_fenced_and_replays_into_a_pre_retirement_back
     harness.finish().await;
 }
 
+#[cfg(target_os = "linux")]
+#[tokio::test]
+#[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
+async fn journal_io_failure_never_confirms_a_pending_database_fence() {
+    use std::{path::Path, sync::Arc};
+
+    use axum::{body::Body, http::Request};
+    use tokio::sync::Notify;
+    use tower::ServiceExt;
+    use yaker::{
+        Engine,
+        auth::{Authenticator, Grants, Keys},
+        embeddings::Embedder,
+        journal::Journal,
+        store::{ProfileSpec, Store},
+    };
+
+    let mut harness = Harness::new().await;
+    let service = harness.start().await;
+    let cases = [(KEY, "/dev/full"), ("synthetic/other-menu", "/dev/null")];
+    for (key, _) in cases {
+        service
+            .publish_and_settle("writer-a", key, "r1", TEXT, None)
+            .await;
+    }
+    service
+        .publish_and_settle("writer-a", "surviving", "r1", TEXT, None)
+        .await;
+    service.stop().await;
+    let backup = harness.backup().await;
+
+    let service = harness.start().await;
+    let journal_path = harness.dir.join("withdrawals.jsonl");
+    // /dev/full fails the append. /dev/null accepts it and fails fdatasync.
+    for (key, device) in cases {
+        // Recreate the failed writer as well as retrying on the same writer.
+        // Neither the in-memory error nor a restart can turn "pending" into a receipt.
+        for _ in 0..2 {
+            let config = harness.config();
+            let keys = Keys::load(config.auth.keys.clone()).await.unwrap();
+            let grants = Grants::load(&config.auth.grants_file).unwrap();
+            let app = yaker::api::router(Arc::new(Engine {
+                store: Store::from_pool(service.running.engine.store.pool().clone()),
+                auth: Authenticator::new(&config.auth, keys, grants),
+                embedder: Embedder::new(config.embeddings.clone()).unwrap(),
+                profile: ProfileSpec::from_config(&config.embeddings),
+                journal: Journal::open(Path::new(device), false).await.unwrap(),
+                work: Notify::new(),
+                config,
+            }));
+            for _ in 0..2 {
+                let response = app
+                    .clone()
+                    .oneshot(
+                        Request::builder()
+                            .method(Method::PUT)
+                            .uri(format!("/v1/domains/docs/retired-sources/{key}"))
+                            .header(
+                                "authorization",
+                                format!("Bearer {}", harness.signer.token("writer-a")),
+                            )
+                            .body(Body::empty())
+                            .unwrap(),
+                    )
+                    .await
+                    .unwrap();
+                assert!(response.status().is_server_error());
+                assert!(!response.headers().contains_key(HEADER));
+                let pending: Option<bool> = sqlx::query_scalar(
+                    "SELECT retirement_confirmed FROM sources WHERE source_key = $1",
+                )
+                .bind(key)
+                .fetch_one(service.running.engine.store.pool())
+                .await
+                .unwrap();
+                assert_eq!(pending, Some(false));
+                assert_banned(service.publish("writer-a", key, "next", TEXT, None).await);
+            }
+        }
+    }
+    assert!(std::fs::read(&journal_path).unwrap().is_empty());
+    let expect_surviving = [("surviving".into(), "r1".into())];
+    for mode in ["text", "semantic"] {
+        assert_eq!(
+            service.hits("reader-a", "comedor arroz", mode).await,
+            expect_surviving
+        );
+    }
+    service.stop().await;
+
+    // Restart at the DB-first boundary with no durable permanent record.
+    let service = harness.start().await;
+    assert!(std::fs::read(&journal_path).unwrap().is_empty());
+    for (key, _) in cases {
+        assert_banned(service.publish("writer-a", key, "next", TEXT, None).await);
+    }
+    for mode in ["text", "semantic"] {
+        assert_eq!(
+            service.hits("reader-a", "comedor arroz", mode).await,
+            expect_surviving
+        );
+    }
+
+    for (index, (key, _)) in cases.into_iter().enumerate() {
+        assert_retired(retire(&service, "writer-a", key).await);
+        assert_retired(retire(&service, "writer-a", key).await);
+        let bytes = std::fs::read(&journal_path).unwrap();
+        assert_eq!(
+            bytes.iter().filter(|byte| **byte == b'\n').count(),
+            index + 1
+        );
+    }
+    service.stop().await;
+
+    harness.use_database(&backup);
+    let service = harness.start().await;
+    for (key, _) in cases {
+        for revision in ["r1", "next"] {
+            assert_banned(service.publish("writer-a", key, revision, TEXT, None).await);
+        }
+    }
+    for mode in ["text", "semantic"] {
+        assert_eq!(
+            service.hits("reader-a", "comedor arroz", mode).await,
+            expect_surviving
+        );
+    }
+    service.stop().await;
+    harness.finish().await;
+}
+
 #[tokio::test]
 #[ignore = "requires disposable PostgreSQL and YAKER_PREDECESSOR_BINARY built at a1a46d2"]
 async fn predecessor_refuses_permanent_journal_in_both_modes() {
