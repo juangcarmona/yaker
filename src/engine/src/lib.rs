@@ -65,7 +65,8 @@ impl Running {
 /// Validates the deployment, prepares storage and starts the API and background work.
 pub async fn start(config: Config) -> anyhow::Result<Running> {
     let grants = Grants::load(&config.auth.grants_file).context("cannot load grants")?;
-    let strict_replay = grants.has_restricted_collections();
+    let require_journal = config.retention.require_withdrawal_journal;
+    let strict_replay = require_journal || grants.has_restricted_collections();
     let keys = Keys::load(config.auth.keys.clone())
         .await
         .context("cannot load signing keys")?;
@@ -81,7 +82,9 @@ pub async fn start(config: Config) -> anyhow::Result<Running> {
     let profile = ProfileSpec::from_config(&config.embeddings);
     store.register_profile(&profile).await?;
 
-    let can_create_journal = !strict_replay || !store.has_collections().await?;
+    let can_create_journal = !require_journal
+        && (!strict_replay || !store.has_collections().await?)
+        && !store.has_source_retirements().await?;
     let journal = Journal::open(&config.retention.withdrawal_journal, can_create_journal)
         .await
         .with_context(|| {

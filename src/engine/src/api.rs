@@ -125,7 +125,7 @@ impl Modify for BearerAuth {
 #[openapi(
     info(title = "YAKER API", description = "Publish, search and withdraw versioned text sources. Obtain an access token from the configured issuer; grants determine the permitted consumer and domain."),
     servers((url = "./", description = "Service serving this OpenAPI document")),
-    paths(live, ready, publish, operation, withdraw, search, search_restricted),
+    paths(live, ready, publish, operation, withdraw, retire_source, search, search_restricted),
     components(schemas(PublishBody, SearchBody, SearchMode, SearchResponse, SearchHit,
         OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail,
         RestrictedSearchBody, SourceRevision)),
@@ -140,6 +140,10 @@ pub fn router(engine: Arc<Engine>) -> Router {
         .route(
             "/v1/domains/{domain}/sources/{*key}",
             put(publish).delete(withdraw),
+        )
+        .route(
+            "/v1/domains/{domain}/retired-sources/{*key}",
+            put(retire_source),
         )
         .route("/v1/domains/{domain}/operations/{id}", get(operation))
         .route("/v1/domains/{domain}/search", post(search))
@@ -459,6 +463,43 @@ async fn withdraw(
     Ok((
         StatusCode::NO_CONTENT,
         [("yaker-withdrawal-semantics", "revision-retirement-v1")],
+    )
+        .into_response())
+}
+
+#[utoipa::path(put, path = "/v1/domains/{domain}/retired-sources/{key}", tag = "Sources",
+    params(("domain" = String, Path, description = "Granted domain"),
+        ("key" = String, Path, description = "Literal source key; may contain slashes")),
+    security(("bearerAuth" = [])),
+    responses((status = 204, description = "The source key is permanently retired, even if it had not been published",
+        headers(("Yaker-Withdrawal-Semantics" = String, description = "source-retirement-v1"))),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Write grant required", body = ErrorResponse),
+        (status = 422, description = "Invalid source key", body = ErrorResponse),
+        (status = 503, description = "Service unavailable", body = ErrorResponse)))]
+async fn retire_source(
+    State(engine): State<Arc<Engine>>,
+    params: Result<Path<(String, String)>, PathRejection>,
+    headers: HeaderMap,
+) -> ApiResult {
+    let (domain, key) = path(params)?;
+    let caller = engine
+        .auth
+        .authorize(&headers, &domain, Action::Write)
+        .await?;
+    if !source::valid_source_key(&key) {
+        return Err(ApiError::unprocessable(
+            "invalid_source_key",
+            "The source key must be printable text of at most 512 bytes.",
+        ));
+    }
+    engine
+        .store
+        .retire_source(scope(&caller, &domain), &key, &engine.journal)
+        .await?;
+    Ok((
+        StatusCode::NO_CONTENT,
+        [("yaker-withdrawal-semantics", "source-retirement-v1")],
     )
         .into_response())
 }

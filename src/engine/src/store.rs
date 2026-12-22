@@ -1,6 +1,6 @@
 //! PostgreSQL storage: the source lifecycle, both search modes, index jobs and generations.
 
-use std::time::Duration;
+use std::{collections::HashSet, time::Duration};
 
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
@@ -12,7 +12,7 @@ use crate::{
     config::EmbeddingsConfig,
     embeddings::{from_pgvector, to_pgvector},
     error::ApiError,
-    journal::{Journal, Withdrawal},
+    journal::{Entry, Journal, SourceRetirement, Withdrawal},
     source::{self, MediaType},
     split::Passage,
 };
@@ -206,6 +206,14 @@ impl Store {
             .await
     }
 
+    pub(crate) async fn has_source_retirements(&self) -> Result<bool, sqlx::Error> {
+        sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM sources WHERE retirement_confirmed IS NOT NULL)",
+        )
+        .fetch_one(&self.pool)
+        .await
+    }
+
     // ----- Profiles -----
 
     /// Records the profile on first use and refuses a profile ID whose settings changed.
@@ -282,8 +290,14 @@ impl Store {
         let mut tx = self.pool.begin().await?;
         let scope_id = ensure_scope(&mut tx, scope).await?;
 
-        let (source_id, generation, active_id) =
+        let (source_id, generation, active_id, retirement) =
             lock_source(&mut tx, scope_id, publication.source_key).await?;
+        if retirement.is_some() {
+            return Err(ApiError::conflict(
+                "source_retired",
+                "This source key is permanently retired.",
+            ));
+        }
         if is_retired(&mut tx, source_id, publication.revision).await? {
             return Err(revision_reused(publication.revision));
         }
@@ -411,7 +425,8 @@ impl Store {
     ) -> Result<(), ApiError> {
         let mut tx = self.pool.begin().await?;
         let scope_id = ensure_scope(&mut tx, scope).await?;
-        let (source_id, generation, active_id) = lock_source(&mut tx, scope_id, source_key).await?;
+        let (source_id, generation, active_id, _) =
+            lock_source(&mut tx, scope_id, source_key).await?;
         if is_retired(&mut tx, source_id, expected).await? {
             return Ok(());
         }
@@ -476,41 +491,130 @@ impl Store {
         Ok(())
     }
 
-    /// Re-applies withdrawals even if the backup predates the collection or source.
-    pub async fn replay_withdrawals(&self, entries: &[Withdrawal]) -> anyhow::Result<usize> {
+    /// Commits the database fence before appending, so an interrupted request
+    /// leaves the source unavailable even if the process keeps serving.
+    pub async fn retire_source(
+        &self,
+        scope: ScopeRef<'_>,
+        source_key: &str,
+        journal: &Journal,
+    ) -> Result<(), ApiError> {
+        let mut tx = self.pool.begin().await?;
+        let scope_id = ensure_scope(&mut tx, scope).await?;
+        let (source_id, generation, _, retirement) =
+            lock_source(&mut tx, scope_id, source_key).await?;
+        if retirement == Some(true) {
+            return Ok(());
+        }
+        if retirement.is_none() {
+            sqlx::query("SET LOCAL synchronous_commit = on")
+                .execute(&mut *tx)
+                .await?;
+            fence_source(&mut tx, source_id, generation).await?;
+        }
+        tx.commit().await?;
+
+        // Repeat callers serialize here. Only a synced journal record can
+        // change the durable fence from pending to confirmed.
+        let mut tx = self.pool.begin().await?;
+        let (source_id, _, _, retirement) = lock_source(&mut tx, scope_id, source_key).await?;
+        if retirement == Some(true) {
+            return Ok(());
+        }
+        sqlx::query("SET LOCAL synchronous_commit = on")
+            .execute(&mut *tx)
+            .await?;
+        journal
+            .append_source_retirement(&SourceRetirement {
+                consumer: scope.consumer.to_string(),
+                domain: scope.domain.to_string(),
+                source_key: source_key.to_string(),
+                retired_at: Utc::now(),
+            })
+            .await
+            .map_err(ApiError::internal)?;
+        confirm_source_retirement(&mut tx, source_id).await?;
+        tx.commit().await?;
+        Ok(())
+    }
+
+    /// Re-applies retirements even if the backup predates the collection or source.
+    pub async fn replay_withdrawals(&self, entries: &[Entry]) -> anyhow::Result<usize> {
+        let permanent: HashSet<_> = entries
+            .iter()
+            .filter_map(|entry| match entry {
+                Entry::SourceRetirement(entry) => Some((
+                    entry.consumer.as_str(),
+                    entry.domain.as_str(),
+                    entry.source_key.as_str(),
+                )),
+                Entry::Withdrawal(_) => None,
+            })
+            .collect();
+        let confirmed: Vec<(String, String, String)> = sqlx::query_as(
+            "SELECT sc.consumer, sc.domain, s.source_key FROM sources s
+             JOIN scopes sc ON sc.id = s.scope_id WHERE s.retirement_confirmed",
+        )
+        .fetch_all(&self.pool)
+        .await?;
+        anyhow::ensure!(
+            confirmed.iter().all(|(consumer, domain, key)| {
+                permanent.contains(&(consumer.as_str(), domain.as_str(), key.as_str()))
+            }),
+            "the withdrawal journal is missing a confirmed source retirement"
+        );
+
         let mut reapplied = 0;
         for entry in entries {
-            let scope = ScopeRef {
-                consumer: &entry.consumer,
-                domain: &entry.domain,
+            let (consumer, domain, key) = match entry {
+                Entry::Withdrawal(entry) => (&entry.consumer, &entry.domain, &entry.source_key),
+                Entry::SourceRetirement(entry) => {
+                    (&entry.consumer, &entry.domain, &entry.source_key)
+                }
             };
+            let scope = ScopeRef { consumer, domain };
             let mut tx = self.pool.begin().await?;
             let scope_id = ensure_scope(&mut tx, scope).await?;
-            let (source_id, generation, _) =
-                lock_source(&mut tx, scope_id, &entry.source_key).await?;
-            let added = record_retirements(&mut tx, source_id, &entry.revisions).await?;
-            let ids: Vec<i64> = sqlx::query_scalar(
-                "SELECT id FROM revisions
-                 WHERE source_id = $1 AND state IN ('ready', 'pending')
-                   AND (revision = ANY($2) OR source_generation < $3)",
-            )
-            .bind(source_id)
-            .bind(&entry.revisions)
-            .bind(entry.generation)
-            .fetch_all(&mut *tx)
-            .await?;
+            let (source_id, generation, _, retirement) =
+                lock_source(&mut tx, scope_id, key).await?;
+            let changed = match entry {
+                Entry::Withdrawal(entry) => {
+                    let added = record_retirements(&mut tx, source_id, &entry.revisions).await?;
+                    let ids: Vec<i64> = sqlx::query_scalar(
+                        "SELECT id FROM revisions
+                         WHERE source_id = $1 AND state IN ('ready', 'pending')
+                           AND (revision = ANY($2) OR source_generation < $3)",
+                    )
+                    .bind(source_id)
+                    .bind(&entry.revisions)
+                    .bind(entry.generation)
+                    .fetch_all(&mut *tx)
+                    .await?;
 
-            let advances_generation = entry.generation.is_some_and(|fence| fence > generation);
-            if !ids.is_empty() || advances_generation {
-                apply_withdrawal(&mut tx, source_id, entry.generation, &ids).await?;
-            }
+                    let advances_generation =
+                        entry.generation.is_some_and(|fence| fence > generation);
+                    if !ids.is_empty() || advances_generation {
+                        apply_withdrawal(&mut tx, source_id, entry.generation, &ids).await?;
+                    }
+                    added > 0 || !ids.is_empty() || advances_generation
+                }
+                Entry::SourceRetirement(_) => {
+                    if retirement.is_none() {
+                        fence_source(&mut tx, source_id, generation).await?;
+                    }
+                    if retirement != Some(true) {
+                        confirm_source_retirement(&mut tx, source_id).await?;
+                    }
+                    retirement != Some(true)
+                }
+            };
             tx.commit().await?;
-            if added > 0 || !ids.is_empty() || advances_generation {
+            if changed {
                 reapplied += 1;
                 tracing::warn!(
-                    consumer = %entry.consumer,
-                    domain = %entry.domain,
-                    "re-applied a withdrawal that the database had lost"
+                    consumer = %consumer,
+                    domain = %domain,
+                    "re-applied a retirement that the database had lost"
                 );
             }
         }
@@ -879,14 +983,15 @@ impl Store {
         let revision_id = job.revision_id.unwrap_or_default();
         let mut tx = self.pool.begin().await?;
         lock_scope(&mut tx, job.scope_id).await?;
-        let (source_id, generation, active_id): (i64, i64, Option<i64>) = sqlx::query_as(
-            "SELECT s.id, s.generation, s.active_revision_id
+        let (source_id, generation, active_id, retirement): (i64, i64, Option<i64>, Option<bool>) =
+            sqlx::query_as(
+                "SELECT s.id, s.generation, s.active_revision_id, s.retirement_confirmed
              FROM sources s JOIN revisions r ON r.source_id = s.id
              WHERE r.id = $1 FOR UPDATE OF s",
-        )
-        .bind(revision_id)
-        .fetch_one(&mut *tx)
-        .await?;
+            )
+            .bind(revision_id)
+            .fetch_one(&mut *tx)
+            .await?;
 
         if !holds_lease(&mut tx, job).await? {
             return Ok(Finalize::Stale);
@@ -896,7 +1001,7 @@ impl Store {
                 .bind(revision_id)
                 .fetch_one(&mut *tx)
                 .await?;
-        if state != "pending" || published_at != generation {
+        if retirement.is_some() || state != "pending" || published_at != generation {
             sqlx::query("DELETE FROM jobs WHERE id = $1")
                 .bind(job.id)
                 .execute(&mut *tx)
@@ -1230,7 +1335,7 @@ async fn lock_source(
     tx: &mut Tx<'_>,
     scope_id: i64,
     source_key: &str,
-) -> Result<(i64, i64, Option<i64>), sqlx::Error> {
+) -> Result<(i64, i64, Option<i64>, Option<bool>), sqlx::Error> {
     sqlx::query(
         "INSERT INTO sources (scope_id, source_key) VALUES ($1, $2)
          ON CONFLICT (scope_id, source_key) DO NOTHING",
@@ -1240,7 +1345,7 @@ async fn lock_source(
     .execute(&mut **tx)
     .await?;
     sqlx::query_as(
-        "SELECT id, generation, active_revision_id FROM sources
+        "SELECT id, generation, active_revision_id, retirement_confirmed FROM sources
          WHERE scope_id = $1 AND source_key = $2 FOR UPDATE",
     )
     .bind(scope_id)
@@ -1372,6 +1477,31 @@ async fn insert_index_job(
     sqlx::query("INSERT INTO jobs (kind, scope_id, revision_id) VALUES ('index_revision', $1, $2)")
         .bind(scope_id)
         .bind(revision_id)
+        .execute(&mut **tx)
+        .await?;
+    Ok(())
+}
+
+async fn fence_source(tx: &mut Tx<'_>, source_id: i64, generation: i64) -> Result<(), sqlx::Error> {
+    let ids: Vec<i64> = sqlx::query_scalar(
+        "SELECT id FROM revisions WHERE source_id = $1 AND state IN ('ready', 'pending')",
+    )
+    .bind(source_id)
+    .fetch_all(&mut **tx)
+    .await?;
+    apply_withdrawal(tx, source_id, Some(generation + 1), &ids).await?;
+    sqlx::query(
+        "UPDATE sources SET active_revision_id = NULL, retirement_confirmed = false WHERE id = $1",
+    )
+    .bind(source_id)
+    .execute(&mut **tx)
+    .await?;
+    Ok(())
+}
+
+async fn confirm_source_retirement(tx: &mut Tx<'_>, source_id: i64) -> Result<(), sqlx::Error> {
+    sqlx::query("UPDATE sources SET retirement_confirmed = true WHERE id = $1")
+        .bind(source_id)
         .execute(&mut **tx)
         .await?;
     Ok(())

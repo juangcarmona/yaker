@@ -26,6 +26,12 @@ Record the exact retirement in PostgreSQL and synchronize the independent journa
 
 A search started after acknowledgement cannot return the withdrawn revision. An already delivered copy cannot be recalled. The configured erasure period controls unreachable text and vectors. The exact retirement contains only identity and remains after physical content erasure.
 
+### Permanently retire a source
+
+`PUT /v1/domains/{domain}/retired-sources/{key}` uses the ordinary scoped write grant. It permanently fences the literal source key, including a key never before published. YAKER first commits the database fence, then syncs the independent journal and confirms the fence. Success returns `204` with `Yaker-Withdrawal-Semantics: source-retirement-v1`. Every later valid publication at that key receives nonretryable `409 source_retired`.
+
+A pending fence hides content and blocks publication if journal sync or confirmation fails. Retry the same request. During restore, retain the current journal and set `YAKER_REQUIRE_WITHDRAWAL_JOURNAL=true` to require strict replay, even on an empty database or in a uniform domain. The predecessor rejects the new journal framing. Keep it out of service for any recovery requiring permanent records. [Proposed architecture decision](../09-architecture-decisions/ADR-0004-permanent-source-retirement.md)
+
 ### Change a profile without mixing vectors
 
 Keep the old index active while building a separate generation from current source text. Record the new immutable profile and dimension count, plus the source snapshot watermark. Replay later publications and withdrawals, then briefly serialize changes for that scope and verify that every current revision and only those revisions have complete, compatible vectors. Check the labelled query set before switching.
