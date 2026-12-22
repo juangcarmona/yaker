@@ -353,6 +353,147 @@ async fn failed_confirmation_stays_fenced_and_replays_into_a_pre_retirement_back
     harness.finish().await;
 }
 
+#[tokio::test]
+#[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
+async fn purge_preserves_retirement_fences_before_and_after_restore() {
+    const EXACT_KEY: &str = "synthetic/exact-withdrawal";
+    const REVISION: &str = "r1";
+
+    async fn assert_fences(service: &Service) {
+        assert_banned(service.publish("writer-a", KEY, "fresh", TEXT, None).await);
+        let exact = service
+            .publish("writer-a", EXACT_KEY, REVISION, TEXT, None)
+            .await;
+        assert_eq!(exact.status, StatusCode::CONFLICT);
+        assert_eq!(exact.code(), "revision_reused");
+        for mode in ["text", "semantic"] {
+            let restricted = service
+                .request(
+                    Some("reader-a"),
+                    Method::POST,
+                    "/v1/domains/docs/search/restricted",
+                    Some(&json!({
+                        "query": "comedor arroz",
+                        "mode": mode,
+                        "sourceRevisions": [
+                            {"sourceKey": KEY, "revision": REVISION},
+                            {"sourceKey": EXACT_KEY, "revision": REVISION}
+                        ]
+                    })),
+                )
+                .await;
+            assert_eq!(restricted.status, StatusCode::OK, "{}", restricted.body);
+            assert_eq!(restricted.body["results"], json!([]));
+            assert_eq!(
+                service.hits("writer-b", "comedor arroz", mode).await,
+                [(KEY.into(), REVISION.into())]
+            );
+        }
+    }
+
+    async fn derivatives(
+        db: &mut sqlx::PgConnection,
+        consumer: &str,
+        key: &str,
+    ) -> (bool, bool, bool, bool, bool) {
+        sqlx::query_as(
+            "SELECT r.content IS NOT NULL, r.reference IS NOT NULL, r.erased_at IS NOT NULL,
+                    EXISTS (SELECT 1 FROM passages p WHERE p.revision_id = r.id),
+                    EXISTS (SELECT 1 FROM passage_vectors v JOIN passages p ON p.id = v.passage_id
+                            WHERE p.revision_id = r.id)
+             FROM revisions r JOIN sources s ON s.id = r.source_id
+             JOIN scopes sc ON sc.id = s.scope_id
+             WHERE sc.consumer = $1 AND sc.domain = 'docs' AND s.source_key = $2 AND r.revision = $3",
+        )
+        .bind(consumer)
+        .bind(key)
+        .bind(REVISION)
+        .fetch_one(db)
+        .await
+        .unwrap()
+    }
+
+    let mut harness = Harness::new().await;
+    std::fs::write(harness.dir.join("grants.toml"), GRANTS).unwrap();
+    harness.set("YAKER_ERASURE_PERIOD", "1h");
+    harness.set("YAKER_PURGE_INTERVAL", "100ms");
+    let service = harness.start().await;
+    for (client, key) in [
+        ("writer-a", KEY),
+        ("writer-a", EXACT_KEY),
+        ("writer-b", KEY),
+    ] {
+        let operation = service
+            .publish_and_settle(client, key, REVISION, TEXT, None)
+            .await;
+        assert_eq!(operation["state"], "ready");
+    }
+    service.stop().await;
+    let backup = harness.backup().await;
+
+    let journal = harness.dir.join("withdrawals.jsonl");
+    let mut current_journal = Vec::new();
+    let present = (true, true, false, true, true);
+    let erased = (false, false, true, false, false);
+    for restoring in [false, true] {
+        if restoring {
+            harness.use_database(&backup);
+        }
+        let service = harness.start().await;
+        if !restoring {
+            assert_retired(retire(&service, "writer-a", KEY).await);
+            let exact = service.withdraw("writer-a", EXACT_KEY, REVISION).await;
+            assert_eq!(exact.status, StatusCode::NO_CONTENT, "{}", exact.body);
+            assert_eq!(exact.headers[HEADER], "revision-retirement-v1");
+            current_journal = std::fs::read(&journal).unwrap();
+            assert!(!current_journal.is_empty());
+        }
+
+        // On restore these are the first HTTP checks, before any purge or new withdrawal.
+        assert_fences(&service).await;
+        let mut db = harness.db().await;
+        for key in [KEY, EXACT_KEY] {
+            assert_eq!(derivatives(&mut db, "app-a", key).await, present);
+        }
+        assert_eq!(derivatives(&mut db, "app-b", KEY).await, present);
+
+        // Age only the two retired fixture rows in this disposable database.
+        // The configured worker, rather than a test SQL delete, must erase both.
+        let aged = sqlx::query(
+            "UPDATE revisions r SET hidden_at = now() - interval '2 hours'
+             FROM sources s JOIN scopes sc ON sc.id = s.scope_id
+             WHERE r.source_id = s.id AND sc.consumer = 'app-a' AND sc.domain = 'docs'
+               AND s.source_key IN ($1, $2) AND r.revision = $3 AND r.state = 'withdrawn'",
+        )
+        .bind(KEY)
+        .bind(EXACT_KEY)
+        .bind(REVISION)
+        .execute(&mut db)
+        .await
+        .unwrap();
+        assert_eq!(aged.rows_affected(), 2);
+
+        tokio::time::timeout(Duration::from_secs(8), async {
+            while derivatives(&mut db, "app-a", KEY).await != erased
+                || derivatives(&mut db, "app-a", EXACT_KEY).await != erased
+            {
+                tokio::time::sleep(Duration::from_millis(50)).await;
+            }
+        })
+        .await
+        .unwrap_or_else(|_| {
+            panic!("configured purge did not erase both rows (restore={restoring})")
+        });
+        assert_eq!(derivatives(&mut db, "app-b", KEY).await, present);
+        db.close().await.unwrap();
+
+        assert_fences(&service).await;
+        assert_eq!(std::fs::read(&journal).unwrap(), current_journal);
+        service.stop().await;
+    }
+    harness.finish().await;
+}
+
 #[cfg(target_os = "linux")]
 #[tokio::test]
 #[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
