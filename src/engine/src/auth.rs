@@ -67,6 +67,7 @@ struct Permissions {
 struct ClientGrants {
     consumer: String,
     domains: HashMap<String, Permissions>,
+    memory: bool,
 }
 
 /// Which consumer each client acts for and which domains it may read or write.
@@ -89,6 +90,8 @@ struct ClientEntry {
     consumer: String,
     #[serde(default)]
     grants: Vec<GrantEntry>,
+    #[serde(default)]
+    memory: bool,
 }
 
 #[derive(Deserialize)]
@@ -138,6 +141,7 @@ impl Grants {
                 ClientGrants {
                     consumer: entry.consumer,
                     domains,
+                    memory: entry.memory,
                 },
             );
             anyhow::ensure!(
@@ -316,6 +320,33 @@ impl Authenticator {
     ) -> Result<Caller, ApiError> {
         let client = self.authenticate(headers).await?;
         self.grants.check(&client, domain, action)
+    }
+
+    pub(crate) async fn authorize_memory(&self, headers: &HeaderMap) -> Result<Caller, ApiError> {
+        let client = self.authenticate(headers).await?;
+        let grants = self
+            .grants
+            .clients
+            .get(&client)
+            .filter(|grant| grant.memory)
+            .ok_or_else(|| {
+                ApiError::new(
+                    axum::http::StatusCode::FORBIDDEN,
+                    "forbidden",
+                    "This client has no memory grant.",
+                )
+            })?;
+        Ok(Caller {
+            client,
+            consumer: grants.consumer.clone(),
+        })
+    }
+
+    pub(crate) fn memory_recipient(&self, consumer: &str, client: &str) -> bool {
+        self.grants
+            .clients
+            .get(client)
+            .is_some_and(|grant| grant.memory && grant.consumer == consumer)
     }
 
     async fn authenticate(&self, headers: &HeaderMap) -> Result<String, ApiError> {

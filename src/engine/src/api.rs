@@ -128,6 +128,7 @@ pub fn router(engine: Arc<Engine>) -> Router {
         )
         .route("/v1/domains/{domain}/operations/{id}", get(operation))
         .route("/v1/domains/{domain}/search", post(search))
+        .merge(crate::memory::routes())
         .merge(
             SwaggerUi::new("/swagger-ui")
                 .url("/openapi.json", ApiDoc::openapi())
