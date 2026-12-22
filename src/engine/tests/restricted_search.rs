@@ -81,6 +81,101 @@ fn assert_retirement_receipt(reply: Reply) {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
+async fn document_readiness_requires_a_successful_embedding_batch() {
+    let mut harness = Harness::new().await;
+    std::fs::write(harness.dir.join("grants.toml"), GRANTS).unwrap();
+    harness.set("YAKER_SPLIT_TEXT_PLAIN_SIZE", "300");
+    harness.set("YAKER_SPLIT_TEXT_PLAIN_OVERLAP", "0");
+    harness.set("YAKER_EMBEDDINGS_BATCH_SIZE", "4");
+    harness.fake.set_max_request_words(128);
+    let service = harness.start().await;
+    harness.fake.hold(true);
+
+    let text = include_str!("fixtures/document-readiness/synthetic-menu.txt");
+    let mut publication = json!({
+        "revision": "batch-rejected", "mediaType": "text/plain", "text": text,
+        "reference": "fixture:synthetic-menu", "expectedRevision": null,
+    });
+    let request = json!({
+        "query": "merluza", "mode": "text", "limit": 1,
+        "sourceRevisions": [{"sourceKey": "menu", "revision": "batch-rejected"}],
+    });
+    let admission = service
+        .put_json(Some("writer-a"), "menu", &publication)
+        .await;
+    assert_eq!(admission.status, StatusCode::ACCEPTED, "{}", admission.body);
+    let id = admission.body["id"].as_str().unwrap();
+    let pending = service.operation("writer-a", id).await;
+    assert_eq!(pending.status, StatusCode::OK, "{}", pending.body);
+    assert_eq!(pending.body["state"], "pending");
+    assert!(pending.body["activeRevision"].is_null());
+    let result = restricted_search(&service, &request).await;
+    assert_eq!(result.status, StatusCode::OK, "{}", result.body);
+    assert_eq!(result.body["results"], json!([]));
+
+    harness.fake.hold(false);
+    let failed = service.settle("writer-a", id).await;
+    assert_eq!(failed["state"], "failed", "{failed}");
+    assert_eq!(failed["sourceKey"], "menu");
+    assert_eq!(failed["revision"], "batch-rejected");
+    assert_eq!(
+        failed["failure"],
+        json!({"code": "embedding_input_rejected", "retryable": false})
+    );
+    assert!(failed["activeRevision"].is_null());
+    let replay = service
+        .put_json(Some("writer-a"), "menu", &publication)
+        .await;
+    assert_eq!(replay.status, StatusCode::OK, "{}", replay.body);
+    assert_eq!(replay.body, failed);
+    service.stop().await;
+
+    // Keep text, splitter and profile fixed. Each two-passage request fits the fake budget.
+    harness.set("YAKER_EMBEDDINGS_BATCH_SIZE", "2");
+    let service = harness.start().await;
+    publication["revision"] = json!("batch-accepted");
+    let corrected = service
+        .put_json(Some("writer-a"), "menu", &publication)
+        .await;
+    assert_eq!(corrected.status, StatusCode::ACCEPTED, "{}", corrected.body);
+    let ready = service
+        .settle("writer-a", corrected.body["id"].as_str().unwrap())
+        .await;
+    assert_eq!(ready["state"], "ready", "{ready}");
+    assert_eq!(ready["activeRevision"], "batch-accepted");
+    assert!(ready["failure"].is_null());
+
+    let general_menu = text.lines().nth(1).unwrap();
+    let mut request = request;
+    for (mode, query) in [
+        ("text", "merluza"),
+        ("semantic", "merluza al horno con patatas"),
+    ] {
+        request["mode"] = json!(mode);
+        request["query"] = json!(query);
+        request["sourceRevisions"][0]["revision"] = json!("batch-rejected");
+        let failed_scope = restricted_search(&service, &request).await;
+        assert_eq!(failed_scope.status, StatusCode::OK, "{}", failed_scope.body);
+        assert_eq!(failed_scope.body["results"], json!([]));
+
+        request["sourceRevisions"][0]["revision"] = json!("batch-accepted");
+        let ready_scope = restricted_search(&service, &request).await;
+        assert_eq!(ready_scope.status, StatusCode::OK, "{}", ready_scope.body);
+        assert_eq!(
+            ready_scope.body["results"],
+            json!([{
+                "sourceKey": "menu", "revision": "batch-accepted",
+                "reference": "fixture:synthetic-menu", "text": general_menu,
+                "startLine": 2, "endLine": 2,
+            }])
+        );
+    }
+    service.stop().await;
+    harness.finish().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+#[ignore = "requires an isolated PostgreSQL with pgvector; set DATABASE_URL"]
 async fn restricted_search_filters_before_top_one_and_survives_restore() {
     let mut harness = Harness::new().await;
     let grants = harness.dir.join("grants.toml");

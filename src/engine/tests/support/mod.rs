@@ -86,6 +86,7 @@ struct FakeState {
     hold: AtomicBool,
     calls: AtomicUsize,
     dims: AtomicUsize,
+    max_request_words: AtomicUsize,
 }
 
 /// Answers `POST /v1/embeddings` with bag-of-words vectors, so that shared words mean similarity.
@@ -101,6 +102,7 @@ impl FakeEmbeddings {
             hold: AtomicBool::new(false),
             calls: AtomicUsize::new(0),
             dims: AtomicUsize::new(DIMENSIONS),
+            max_request_words: AtomicUsize::new(usize::MAX),
         });
         let app = Router::new()
             .route("/v1/embeddings", post(embed))
@@ -120,6 +122,13 @@ impl FakeEmbeddings {
 
     pub fn set_dimensions(&self, dims: usize) {
         self.state.dims.store(dims, Ordering::SeqCst);
+    }
+
+    /// Simulates an aggregate provider request budget without a tokenizer or model.
+    pub fn set_max_request_words(&self, max_words: usize) {
+        self.state
+            .max_request_words
+            .store(max_words, Ordering::SeqCst);
     }
 
     /// While held, requests wait before they are answered.
@@ -161,6 +170,13 @@ async fn embed(State(state): State<Arc<FakeState>>, Json(body): Json<Value>) -> 
                 .collect()
         })
         .unwrap_or_default();
+    let words: usize = inputs
+        .iter()
+        .map(|text| text.split_whitespace().count())
+        .sum();
+    if words > state.max_request_words.load(Ordering::SeqCst) {
+        return (StatusCode::BAD_REQUEST, Json(json!({}))).into_response();
+    }
     let data: Vec<Value> = inputs
         .iter()
         .enumerate()
