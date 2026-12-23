@@ -39,3 +39,7 @@ A retirement can precede the first publication. A retry confirms the same outcom
 ## Out of Scope
 
 Original-file deletion, human permissions, backup expiry, implementation and rollout.
+
+## Delivery tracking
+
+<https://github.com/juangcarmona/yaker/issues/6>

@@ -90,3 +90,7 @@ The [isolated Documents pilot](../../../../integrations/domusmind-documents-pilo
 ## Out of Scope
 
 End-user accounts, shared cross-consumer collections, ownership of originals, grant administration for external applications and new search modes.
+
+## Delivery tracking
+
+<https://github.com/juangcarmona/yaker/issues/6>
