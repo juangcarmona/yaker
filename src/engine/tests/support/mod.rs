@@ -484,10 +484,26 @@ impl Service {
     }
 
     pub async fn search_body(&self, client: Option<&str>, body: &Value) -> Reply {
-        let request = self
-            .http
-            .post(self.url("/v1/domains/docs/search"))
-            .json(body);
+        self.request(
+            client,
+            reqwest::Method::POST,
+            "/v1/domains/docs/search",
+            Some(body),
+        )
+        .await
+    }
+
+    pub async fn request(
+        &self,
+        client: Option<&str>,
+        method: reqwest::Method,
+        path: &str,
+        body: Option<&Value>,
+    ) -> Reply {
+        let mut request = self.http.request(method, self.url(path));
+        if let Some(body) = body {
+            request = request.json(body);
+        }
         self.send(request, client).await
     }
 

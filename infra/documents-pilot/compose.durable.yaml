@@ -1,0 +1,59 @@
+services:
+  postgres:
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" --no-password -Atqc 'SELECT 1' | grep -qx 1"]
+
+  identity:
+    restart: unless-stopped
+    volumes:
+      - identity:/opt/keycloak/data/h2
+      - type: bind
+        source: ${PILOT_RUNTIME:?run prepare.py}/health/busybox
+        target: /usr/local/bin/busybox
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./healthcheck.sh
+        target: /usr/local/libexec/pilot-healthcheck
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/busybox", "sh", "/usr/local/libexec/pilot-healthcheck", "identity"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  yaker:
+    restart: unless-stopped
+    stop_grace_period: 35s
+    volumes:
+      - type: bind
+        source: ${PILOT_RUNTIME:?run prepare.py}/health/busybox
+        target: /usr/local/bin/busybox
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./healthcheck.sh
+        target: /usr/local/libexec/pilot-healthcheck
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/busybox", "sh", "/usr/local/libexec/pilot-healthcheck", "yaker"]
+      interval: 10s
+      timeout: 4s
+      start_period: 10s
+      retries: 5
+    depends_on:
+      identity:
+        condition: service_healthy
+
+volumes:
+  identity:
+    external: true
+    name: yaker-documents-pilot_identity

@@ -26,12 +26,15 @@ use crate::{
     source::{self, MediaType},
     store::{
         Expected, FailureView, OperationView, Publication, PublishOutcome, ScopeRef, SearchHit,
+        SourceRevision,
     },
 };
 
 /// Room for JSON escaping of the largest accepted text plus the other fields.
 const BODY_SLACK: usize = 64 * 1024;
 const JSON_ESCAPE_FACTOR: usize = 6;
+const MAX_RESTRICTED_SEARCH_BYTES: usize = 64 * 1024;
+const MAX_SOURCE_REVISIONS: usize = 256;
 
 type ApiResult = Result<Response, ApiError>;
 
@@ -64,6 +67,17 @@ struct SearchBody {
     mode: SearchMode,
     #[schema(minimum = 1, example = 5)]
     limit: Option<usize>,
+}
+
+#[derive(ToSchema)]
+#[allow(dead_code)]
+#[schema(rename_all = "camelCase")]
+struct RestrictedSearchBody {
+    query: String,
+    mode: SearchMode,
+    limit: Option<usize>,
+    #[schema(max_items = 256)]
+    source_revisions: Vec<SourceRevision>,
 }
 
 #[derive(ToSchema)]
@@ -111,9 +125,10 @@ impl Modify for BearerAuth {
 #[openapi(
     info(title = "YAKER API", description = "Publish, search and withdraw versioned text sources. Obtain an access token from the configured issuer; grants determine the permitted consumer and domain."),
     servers((url = "./", description = "Service serving this OpenAPI document")),
-    paths(live, ready, publish, operation, withdraw, search),
+    paths(live, ready, publish, operation, withdraw, retire_source, search, search_restricted),
     components(schemas(PublishBody, SearchBody, SearchMode, SearchResponse, SearchHit,
-        OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail)),
+        OperationView, FailureView, HealthResponse, ErrorResponse, ErrorDetail,
+        RestrictedSearchBody, SourceRevision)),
     modifiers(&BearerAuth)
 )]
 struct ApiDoc;
@@ -126,8 +141,16 @@ pub fn router(engine: Arc<Engine>) -> Router {
             "/v1/domains/{domain}/sources/{*key}",
             put(publish).delete(withdraw),
         )
+        .route(
+            "/v1/domains/{domain}/retired-sources/{*key}",
+            put(retire_source),
+        )
         .route("/v1/domains/{domain}/operations/{id}", get(operation))
         .route("/v1/domains/{domain}/search", post(search))
+        .route(
+            "/v1/domains/{domain}/search/restricted",
+            post(search_restricted),
+        )
         .merge(
             SwaggerUi::new("/swagger-ui")
                 .url("/openapi.json", ApiDoc::openapi())
@@ -399,10 +422,10 @@ struct WithdrawQuery {
         ("key" = String, Path, description = "Source key; may contain slashes"),
         ("expectedRevision" = String, Query, description = "Revision to withdraw")),
     security(("bearerAuth" = [])),
-    responses((status = 204, description = "Source withdrawn"),
+    responses((status = 204, description = "The exact revision is durably retired, even if it had not been published",
+        headers(("Yaker-Withdrawal-Semantics" = String, description = "revision-retirement-v1"))),
         (status = 401, description = "Invalid or missing token", body = ErrorResponse),
         (status = 403, description = "Write grant required", body = ErrorResponse),
-        (status = 404, description = "Unknown source", body = ErrorResponse),
         (status = 409, description = "Conflicting revision", body = ErrorResponse),
         (status = 422, description = "Invalid source key or revision", body = ErrorResponse),
         (status = 503, description = "Service unavailable", body = ErrorResponse)))]
@@ -437,7 +460,48 @@ async fn withdraw(
         .store
         .withdraw(scope(&caller, &domain), &key, &expected, &engine.journal)
         .await?;
-    Ok(StatusCode::NO_CONTENT.into_response())
+    Ok((
+        StatusCode::NO_CONTENT,
+        [("yaker-withdrawal-semantics", "revision-retirement-v1")],
+    )
+        .into_response())
+}
+
+#[utoipa::path(put, path = "/v1/domains/{domain}/retired-sources/{key}", tag = "Sources",
+    params(("domain" = String, Path, description = "Granted domain"),
+        ("key" = String, Path, description = "Literal source key; may contain slashes")),
+    security(("bearerAuth" = [])),
+    responses((status = 204, description = "The source key is permanently retired, even if it had not been published",
+        headers(("Yaker-Withdrawal-Semantics" = String, description = "source-retirement-v1"))),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Write grant required", body = ErrorResponse),
+        (status = 422, description = "Invalid source key", body = ErrorResponse),
+        (status = 503, description = "Service unavailable", body = ErrorResponse)))]
+async fn retire_source(
+    State(engine): State<Arc<Engine>>,
+    params: Result<Path<(String, String)>, PathRejection>,
+    headers: HeaderMap,
+) -> ApiResult {
+    let (domain, key) = path(params)?;
+    let caller = engine
+        .auth
+        .authorize(&headers, &domain, Action::Write)
+        .await?;
+    if !source::valid_source_key(&key) {
+        return Err(ApiError::unprocessable(
+            "invalid_source_key",
+            "The source key must be printable text of at most 512 bytes.",
+        ));
+    }
+    engine
+        .store
+        .retire_source(scope(&caller, &domain), &key, &engine.journal)
+        .await?;
+    Ok((
+        StatusCode::NO_CONTENT,
+        [("yaker-withdrawal-semantics", "source-retirement-v1")],
+    )
+        .into_response())
 }
 
 // ----- Search -----
@@ -463,18 +527,48 @@ async fn search(
     headers: HeaderMap,
     body: Body,
 ) -> ApiResult {
+    search_collection(engine, params, headers, body, Action::Read).await
+}
+
+#[utoipa::path(post, path = "/v1/domains/{domain}/search/restricted", tag = "Search",
+    params(("domain" = String, Path, description = "Granted restricted domain")),
+    request_body(content = RestrictedSearchBody, description = "Exact source revisions. An empty list authorizes no results. Maximum body size is 64 KiB."),
+    security(("bearerAuth" = [])),
+    responses((status = 200, description = "Ranked current passages from the asserted scope", body = SearchResponse),
+        (status = 401, description = "Invalid or missing token", body = ErrorResponse),
+        (status = 403, description = "Restricted read and source-scope assertion grants required", body = ErrorResponse),
+        (status = 413, description = "Request too large", body = ErrorResponse),
+        (status = 422, description = "Invalid query, mode, result limit or source scope", body = ErrorResponse),
+        (status = 503, description = "Service or semantic search unavailable", body = ErrorResponse)))]
+async fn search_restricted(
+    State(engine): State<Arc<Engine>>,
+    params: Result<Path<String>, PathRejection>,
+    headers: HeaderMap,
+    body: Body,
+) -> ApiResult {
+    search_collection(engine, params, headers, body, Action::SearchRestricted).await
+}
+
+async fn search_collection(
+    engine: Arc<Engine>,
+    params: Result<Path<String>, PathRejection>,
+    headers: HeaderMap,
+    body: Body,
+    action: Action,
+) -> ApiResult {
     let domain = path(params)?;
-    let caller = engine
-        .auth
-        .authorize(&headers, &domain, Action::Read)
-        .await?;
+    let caller = engine.auth.authorize(&headers, &domain, action).await?;
     let limits = &engine.config.limits;
-    let bytes = read_body(
-        body,
-        limits.max_query_chars * 4 * JSON_ESCAPE_FACTOR + BODY_SLACK,
-    )
-    .await?;
+    let body_limit = match action {
+        Action::SearchRestricted => MAX_RESTRICTED_SEARCH_BYTES,
+        _ => limits.max_query_chars * 4 * JSON_ESCAPE_FACTOR + BODY_SLACK,
+    };
+    let bytes = read_body(body, body_limit).await?;
     let body = json_object(&bytes)?;
+    let allowed = match action {
+        Action::SearchRestricted => Some(source_revisions(&bytes)?),
+        _ => None,
+    };
 
     let query = optional_string(&body, "query", "invalid_query")?
         .filter(|q| !q.trim().is_empty())
@@ -518,14 +612,55 @@ async fn search(
             })?,
     };
 
+    let allowed = allowed.as_deref();
+    if allowed.is_some_and(<[SourceRevision]>::is_empty) {
+        return Ok(Json(json!({ "results": [] })).into_response());
+    }
+
     let results = match engine.store.find_scope(scope(&caller, &domain)).await? {
         None => Vec::new(),
         Some(scope_id) => match mode {
-            Mode::Text => engine.store.search_text(scope_id, query, limit).await?,
-            Mode::Semantic => semantic(&engine, scope_id, query, limit).await?,
+            Mode::Text => {
+                engine
+                    .store
+                    .search_text(scope_id, query, limit, allowed)
+                    .await?
+            }
+            Mode::Semantic => semantic(&engine, scope_id, query, limit, allowed).await?,
         },
     };
     Ok(Json(json!({ "results": results })).into_response())
+}
+
+fn source_revisions(bytes: &[u8]) -> Result<Vec<SourceRevision>, ApiError> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct ScopeBody {
+        source_revisions: Vec<SourceRevision>,
+    }
+
+    let invalid = || {
+        ApiError::unprocessable(
+            "invalid_source_scope",
+            format!(
+                "Send sourceRevisions as an array of up to {MAX_SOURCE_REVISIONS} exact source keys and revisions."
+            ),
+        )
+    };
+    let ScopeBody {
+        source_revisions: mut revisions,
+    } = serde_json::from_slice(bytes).map_err(|_| invalid())?;
+    if revisions.len() > MAX_SOURCE_REVISIONS {
+        return Err(invalid());
+    }
+    if revisions.iter().any(|entry| {
+        !source::valid_source_key(&entry.source_key) || !source::valid_revision(&entry.revision)
+    }) {
+        return Err(invalid());
+    }
+    revisions.sort_unstable();
+    revisions.dedup();
+    Ok(revisions)
 }
 
 async fn semantic(
@@ -533,6 +668,7 @@ async fn semantic(
     scope_id: i64,
     query: &str,
     limit: usize,
+    allowed: Option<&[SourceRevision]>,
 ) -> Result<Vec<SearchHit>, ApiError> {
     let Some(generation) = engine.store.active_generation(scope_id).await? else {
         return Ok(Vec::new());
@@ -570,7 +706,7 @@ async fn semantic(
     };
     engine
         .store
-        .search_semantic(scope_id, &generation, &vector, limit)
+        .search_semantic(scope_id, &generation, &vector, limit, allowed)
         .await
 }
 

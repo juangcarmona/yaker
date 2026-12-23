@@ -1,0 +1,32 @@
+{
+  "retirement": {
+    "method": "PUT",
+    "path": "/v1/domains/docs/retired-sources/synthetic/menu",
+    "body": null,
+    "status": 204,
+    "headers": {
+      "Yaker-Withdrawal-Semantics": "source-retirement-v1"
+    }
+  },
+  "publicationAfterRetirement": {
+    "method": "PUT",
+    "path": "/v1/domains/docs/sources/synthetic/menu",
+    "body": {
+      "revision": "next",
+      "mediaType": "text/plain",
+      "text": "El comedor sintético sirve arroz.",
+      "expectedRevision": null
+    },
+    "status": 409,
+    "error": {
+      "code": "source_retired",
+      "retryable": false
+    }
+  },
+  "olderServer": {
+    "status": 404,
+    "error": {
+      "code": "not_found"
+    }
+  }
+}

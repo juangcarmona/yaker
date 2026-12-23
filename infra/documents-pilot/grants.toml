@@ -1,0 +1,17 @@
+[[restricted_collections]]
+consumer = "domusmind"
+domain = "household-documents-pilot"
+
+[[clients]]
+id = "documents-publisher"
+consumer = "domusmind"
+[[clients.grants]]
+domain = "household-documents-pilot"
+actions = ["write"]
+
+[[clients]]
+id = "documents-reader"
+consumer = "domusmind"
+[[clients.grants]]
+domain = "household-documents-pilot"
+actions = ["read", "assert-source-scope"]

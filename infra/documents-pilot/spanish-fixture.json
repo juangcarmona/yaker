@@ -1,0 +1,73 @@
+{
+  "documents": {
+    "menu": {
+      "pages": [
+        "MENÚ ESCOLAR · ENERO 2027\nComedor del colegio ficticio. Semana del 11 al 15 de enero.\nLunes 11: crema de calabaza, tortilla de patata y mandarina.\nMartes 12: lentejas estofadas, merluza al horno y pera.\nMiércoles 13: pasta con tomate, pollo asado y yogur natural.\nJueves 14: arroz con verduras, albóndigas y plátano.\nViernes 15: sopa de fideos, empanada de verduras y naranja.\nCada comida incluye agua y pan. La fruta se sirve entera y se puede pedir cortada en el comedor.",
+        "ALÉRGENOS Y MENÚS ADAPTADOS\nEl martes la merluza del menú ordinario contiene pescado.\nLa alternativa sin pescado del martes es pollo a la plancha.\nLa adaptación sin gluten del miércoles sustituye la pasta por arroz.\nLas familias comunican las adaptaciones a la coordinación del comedor. La cocina confirma las raciones al inicio de cada semana."
+      ]
+    },
+    "lease": {
+      "pages": [
+        "CONTRATO DE ARRENDAMIENTO SINTÉTICO · AR-2027-008\nLa vivienda de ejemplo se arrienda con destino residencial desde el 1 de marzo de 2027.\nLa renta mensual es de 900 euros. Se abona por adelantado dentro de los cinco primeros días del mes.\nLa fianza equivale a una mensualidad. La parte arrendadora la devuelve tras la entrega de las llaves, una vez comprobados los suministros y la conservación del inmueble.\nEl inventario anexo identifica muebles y electrodomésticos entregados con la vivienda.",
+        "DURACIÓN, AVISOS Y ENTREGA\nEl plazo inicial del proyecto de contrato es de doce meses. El desistimiento del inquilino exige un preaviso de 30 días naturales.\nLa parte inquilina comunica por escrito la fecha en que dejará la vivienda e indica un contacto para acordar la devolución de las llaves.\nEl acta de salida recoge las lecturas de los contadores y el estado de cada estancia.",
+        "ANEXO DE INVENTARIO Y CONSERVACIÓN\nEl salón conserva una mesa extensible, cuatro sillas de madera y dos estanterías. La cocina incluye frigorífico, horno eléctrico, placa de inducción y lavadora. En el dormitorio principal quedan el somier, dos mesitas y un armario de tres puertas.\nEn la entrega inicial se documenta el estado de pintura, cerraduras, ventanas, grifos y aparatos. Las fotografías del inventario se custodian con el contrato original. El acta registra el número de juegos de llaves y las lecturas de agua, electricidad y gas.\nLas incidencias de conservación se comunican por escrito. Las partes acuerdan una cita para inspeccionar la vivienda al terminar el arrendamiento y firman un recibo por cada juego de llaves devuelto. Este anexo de ejemplo carece de nombres, direcciones y datos bancarios."
+      ]
+    },
+    "invoice": {
+      "pages": [
+        "FACTURA SINTÉTICA · FAC-2027-014\nConcepto: mantenimiento preventivo del ascensor de la comunidad ficticia durante enero de 2027.\nSe revisaron las puertas de planta, el nivelado de cabina y la alarma de emergencia. La visita no incluyó reparaciones extraordinarias.\nBase imponible: 35,37 EUR. Impuesto: 7,43 EUR. Total a pagar: 42,80 EUR.",
+        "VENCIMIENTO Y CONCILIACIÓN\nEl vencimiento del recibo es el 18 de febrero de 2027.\nEl concepto del pago debe incluir FAC-2027-014 para identificar esta factura.\nLa administración de la comunidad archiva el justificante junto con la factura y registra la fecha en que el cargo se hizo efectivo."
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "menu-first-course",
+      "document": "menu",
+      "page": 1,
+      "textQuery": "martes lentejas estofadas",
+      "semanticQuery": "¿Qué plato sirven de primero en el comedor el martes 12?",
+      "evidence": "Martes 12: lentejas estofadas"
+    },
+    {
+      "id": "menu-alternative",
+      "document": "menu",
+      "page": 2,
+      "textQuery": "alternativa sin pescado pollo a la plancha",
+      "semanticQuery": "¿Qué puede comer el martes quien no puede tomar pescado en el colegio?",
+      "evidence": "La alternativa sin pescado del martes es pollo a la plancha"
+    },
+    {
+      "id": "lease-rent",
+      "document": "lease",
+      "page": 1,
+      "textQuery": "renta mensual 900 euros",
+      "semanticQuery": "¿Cuánto paga cada mes por el alquiler de la vivienda?",
+      "evidence": "La renta mensual es de 900 euros"
+    },
+    {
+      "id": "lease-notice",
+      "document": "lease",
+      "page": 2,
+      "textQuery": "desistimiento preaviso 30 días naturales",
+      "semanticQuery": "Si el inquilino se va, ¿con cuánta antelación debe avisar?",
+      "evidence": "un preaviso de 30 días naturales"
+    },
+    {
+      "id": "invoice-total",
+      "document": "invoice",
+      "page": 1,
+      "textQuery": "FAC-2027-014 total a pagar 42,80",
+      "semanticQuery": "¿Cuánto hay que pagar por el mantenimiento del ascensor, impuestos incluidos?",
+      "evidence": "Total a pagar: 42,80 EUR"
+    },
+    {
+      "id": "invoice-due-date",
+      "document": "invoice",
+      "page": 2,
+      "textQuery": "vencimiento recibo 18 de febrero",
+      "semanticQuery": "¿Hasta qué día hay de plazo para abonar el recibo del ascensor?",
+      "evidence": "El vencimiento del recibo es el 18 de febrero de 2027"
+    }
+  ]
+}

@@ -111,6 +111,7 @@ pub struct RetentionConfig {
     pub erasure_period: Option<Duration>,
     pub purge_interval: Duration,
     pub withdrawal_journal: PathBuf,
+    pub require_withdrawal_journal: bool,
 }
 
 pub const MAX_DIMENSIONS: usize = 16_000;
@@ -182,6 +183,7 @@ impl Config {
         let retention = RetentionConfig {
             erasure_period: r.optional_duration("ERASURE_PERIOD")?,
             purge_interval: r.duration("PURGE_INTERVAL", Duration::from_secs(3600))?,
+            require_withdrawal_journal: r.flag("REQUIRE_WITHDRAWAL_JOURNAL")?,
             withdrawal_journal: PathBuf::from(
                 r.text("WITHDRAWAL_JOURNAL")
                     .unwrap_or_else(|| "var/withdrawals.jsonl".to_string()),

@@ -50,18 +50,10 @@ pub fn initialize() -> anyhow::Result<Option<Telemetry>> {
         matches!(base.scheme(), "http" | "https"),
         "OTLP requires HTTP"
     );
-    let mut resource = Resource::builder().with_attributes([
-        KeyValue::new("service.name", "yaker"),
-        KeyValue::new("service.namespace", "homelab"),
-        KeyValue::new("service.version", env!("CARGO_PKG_VERSION")),
-    ]);
-    if let Ok(node) = env::var("HOMELAB_NODE") {
-        resource = resource.with_attributes([
-            KeyValue::new("host.name", node.clone()),
-            KeyValue::new("node", node),
-        ]);
-    }
-    let resource = resource.build();
+    let resource = telemetry_resource(
+        env::var("OTEL_SERVICE_NAME").ok().as_deref(),
+        env::var("HOMELAB_NODE").ok(),
+    );
     let traces_endpoint = env::var("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")
         .unwrap_or_else(|_| format!("{}/v1/traces", endpoint.trim_end_matches('/')));
     let metrics_endpoint = env::var("OTEL_EXPORTER_OTLP_METRICS_ENDPOINT")
@@ -90,6 +82,25 @@ pub fn initialize() -> anyhow::Result<Option<Telemetry>> {
     global::set_tracer_provider(traces.clone());
     global::set_meter_provider(metrics.clone());
     Ok(Some(Telemetry { traces, metrics }))
+}
+
+fn telemetry_resource(service_name: Option<&str>, node: Option<String>) -> Resource {
+    let service_name = service_name
+        .filter(|name| !name.trim().is_empty())
+        .unwrap_or("yaker")
+        .to_owned();
+    let mut resource = Resource::builder().with_attributes([
+        KeyValue::new("service.name", service_name),
+        KeyValue::new("service.namespace", "homelab"),
+        KeyValue::new("service.version", env!("CARGO_PKG_VERSION")),
+    ]);
+    if let Some(node) = node {
+        resource = resource.with_attributes([
+            KeyValue::new("host.name", node.clone()),
+            KeyValue::new("node", node),
+        ]);
+    }
+    resource.build()
 }
 
 fn method_name(method: &str) -> &'static str {
@@ -190,6 +201,31 @@ impl Injector for OutgoingHeaders<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn resource_uses_configured_service_name_or_yaker_for_missing_and_blank_values() {
+        use opentelemetry::{Key, Value};
+
+        for (configured, expected) in [
+            (None, "yaker"),
+            (Some(""), "yaker"),
+            (Some(" \t"), "yaker"),
+            (Some("yaker-family"), "yaker-family"),
+        ] {
+            let resource = telemetry_resource(configured, Some("bastion".into()));
+            assert_eq!(
+                resource.get(&Key::new("service.name")),
+                Some(Value::from(expected))
+            );
+            assert_eq!(
+                resource.get(&Key::new("service.namespace")),
+                Some(Value::from("homelab"))
+            );
+            for key in ["host.name", "node"] {
+                assert_eq!(resource.get(&Key::new(key)), Some(Value::from("bastion")));
+            }
+        }
+    }
 
     #[test]
     fn arbitrary_http_methods_never_become_dimensions() {

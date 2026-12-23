@@ -16,9 +16,21 @@ description: Runtime behavior and important interactions between building blocks
 4. Authorize the reader. Text search needs no embedding. For semantic search, capture the active profile and generation, embed the query and recheck the generation in the search snapshot. If it changed, discard the vector and retry once against the new profile or return an explicit error.
 5. Rank only authorized, active passages and project their original text and locations. For the [handbook example](../../product/model/journeys/jrn-find-evidence.md), the reference resolves to `returns.md`, revision `r1`, line 2.
 
+The [restricted search proposal](restricted-source-search.md) adds an explicit source-revision scope for service readers of a restricted collection.
+
 ### Withdraw while work is pending
 
-Lock the scoped source, verify the expected revision and advance its generation. Clear the active pointer and invalidate pending jobs and staged copies in the same transaction. Acknowledge only after commit. A worker finishing late fails its generation check. A request that starts after acknowledgment cannot return the old text; an already delivered copy cannot be recalled. Purge unreachable data once the configured erasure period has passed. Without one, keep it hidden and stored.
+Lock the source within the authenticated consumer and granted domain. If the expected revision is the active revision, or the pending first publication, clear the active pointer, advance the source generation and invalidate its pending work. If the source has no live revision, retire just the expected revision. A different live revision keeps the existing conditional protection. A request to repeat an already recorded withdrawal succeeds without modifying later revisions.
+
+Record the exact retirement in PostgreSQL and synchronize the independent journal before acknowledging `204` with `Yaker-Withdrawal-Semantics: revision-retirement-v1`. Publication takes the same source lock and returns `409 revision_reused` for a retired pair, including a first publication sent late. On restore, replay records the retirement even when the backup predates the source, and preserves generation fences from earlier journal entries. With unknown publication admission, the consumer requires that exact response header even when the ordinary withdrawal request receives `204`. An earlier server can expose restricted search and still acknowledge a withdrawal without a durable record. Keep the revision excluded and retry with a server that returns the explicit confirmation.
+
+A search started after acknowledgement cannot return the withdrawn revision. An already delivered copy cannot be recalled. The configured erasure period controls unreachable text and vectors. The exact retirement contains only identity and remains after physical content erasure.
+
+### Permanently retire a source
+
+`PUT /v1/domains/{domain}/retired-sources/{key}` uses the ordinary scoped write grant. It permanently fences the literal source key, including a key never before published. YAKER first commits the database fence, then syncs the independent journal and confirms the fence. Success returns `204` with `Yaker-Withdrawal-Semantics: source-retirement-v1`. Every later valid publication at that key receives nonretryable `409 source_retired`.
+
+A pending fence hides content and blocks publication if journal sync or confirmation fails. Retry the same request. During restore, retain the current journal and set `YAKER_REQUIRE_WITHDRAWAL_JOURNAL=true` to require strict replay, even on an empty database or in a uniform domain. The predecessor rejects the new journal framing. Keep it out of service for any recovery requiring permanent records. [Proposed architecture decision](../09-architecture-decisions/ADR-0004-permanent-source-retirement.md)
 
 ### Change a profile without mixing vectors
 

@@ -1,0 +1,34 @@
+[[restricted_collections]]
+consumer = "app-a"
+domain = "docs"
+
+[[clients]]
+id = "writer-a"
+consumer = "app-a"
+[[clients.grants]]
+domain = "docs"
+actions = ["write"]
+[[clients.grants]]
+domain = "archive"
+actions = ["read", "write"]
+
+[[clients]]
+id = "reader-a"
+consumer = "app-a"
+[[clients.grants]]
+domain = "docs"
+actions = ["read", "assert-source-scope"]
+
+[[clients]]
+id = "writer-b"
+consumer = "app-b"
+[[clients.grants]]
+domain = "docs"
+actions = ["read", "write"]
+
+[[clients]]
+id = "stranger"
+consumer = "app-a"
+[[clients.grants]]
+domain = "docs"
+actions = ["read"]
